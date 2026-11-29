@@ -70,6 +70,28 @@
       },
       "sha256": "a86417f1ae148dc834c0d407a3ffa13b8e2c8a4a49681b42ed6217ba045997bb",
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-a86417f1ae148dc834c0d407.mp4"
+    },
+    "911b44c3843418e20e2af403ecd3be680695e6f9fb90964e3bc7a79896c68d07": {
+      "status": "INTENT_RECORDED_NO_RETRY",
+      "at": "2026-11-29T02:42:00.980647+00:00",
+      "spec": {
+        "editorial_id": "copos-secos",
+        "space": "Upsampler/wan-2-2-5b-video",
+        "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+        "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+        "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+        "prompt": "Photorealistic macro film of the inside bottom of one clear drinking tumbler, several clearly visible small water beads on the glass base, dry wooden kitchen worktop around the glass. Gentle continuous camera move, realistic transparent refraction, glass stays resting flat on the worktop. No water magically appearing, no people, hands, text or logos. Five seconds.",
+        "reference_kind": "authored_text_only",
+        "height": 1024,
+        "width": 576,
+        "duration_seconds": 5,
+        "negative_prompt": "text, watermark, logos, people, hands, distorted objects, flicker, frozen frames, impossible motion",
+        "steps": 8,
+        "guidance_scale": 0,
+        "seed": 160003,
+        "randomize_seed": false,
+        "episode_id": "mission16-copos-secos-photoreal-v1"
+      }
     }
   },
   "clips": [
