@@ -72,7 +72,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-a86417f1ae148dc834c0d407.mp4"
     },
     "911b44c3843418e20e2af403ecd3be680695e6f9fb90964e3bc7a79896c68d07": {
-      "status": "GENERATED_AWAITING_STORAGE",
+      "status": "GENERATED_DURABLE_PENDING_VISUAL_REVIEW",
       "at": "2026-11-29T02:42:00.980647+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -101,7 +101,9 @@
         "audio_codecs": [],
         "bytes": 877118,
         "sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547"
-      }
+      },
+      "sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-078ddc43ca6bebc546da119a.mp4"
     }
   },
   "clips": [
@@ -165,6 +167,39 @@
       "generation_evidence": {
         "request_sha256": "af739389696fe18b50605a547d0b1e15c5f3a1326433a4757d67bf36a68335d6",
         "provider_job_id": "15abd8afa90c420898e034a81f79858a",
+        "estimated_reserved_seconds": 110,
+        "observed_gpu_seconds": null,
+        "tier": "free",
+        "paid_endpoint_used": false
+      }
+    },
+    {
+      "slot": 2,
+      "episode_id": "mission16-copos-secos-photoreal-v1",
+      "sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-078ddc43ca6bebc546da119a.mp4",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 877118,
+        "sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547"
+      },
+      "prompt": "Photorealistic macro film of the inside bottom of one clear drinking tumbler, several clearly visible small water beads on the glass base, dry wooden kitchen worktop around the glass. Gentle continuous camera move, realistic transparent refraction, glass stays resting flat on the worktop. No water magically appearing, no people, hands, text or logos. Five seconds.",
+      "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+      "space": "Upsampler/wan-2-2-5b-video",
+      "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+      "reference_kind": "authored_text_only",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "publication_approved": false,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "commercial_license_clearance": true,
+      "generation_evidence": {
+        "request_sha256": "911b44c3843418e20e2af403ecd3be680695e6f9fb90964e3bc7a79896c68d07",
+        "provider_job_id": "1e0ede62b0054e8cac766c93cfbc7273",
         "estimated_reserved_seconds": 110,
         "observed_gpu_seconds": null,
         "tier": "free",
