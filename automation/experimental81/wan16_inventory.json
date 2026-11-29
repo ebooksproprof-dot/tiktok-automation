@@ -106,7 +106,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-078ddc43ca6bebc546da119a.mp4"
     },
     "f3444c36850233121c6ee44b35924ff34ea04bd5e02b76a61b150ee73b186131": {
-      "status": "GENERATED_AWAITING_STORAGE",
+      "status": "GENERATED_DURABLE_PENDING_VISUAL_REVIEW",
       "at": "2026-11-29T18:22:01.840574+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -135,7 +135,9 @@
         "audio_codecs": [],
         "bytes": 1355882,
         "sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24"
-      }
+      },
+      "sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-fbba77347b058edab46b4dff.mp4"
     }
   },
   "clips": [
@@ -232,6 +234,39 @@
       "generation_evidence": {
         "request_sha256": "911b44c3843418e20e2af403ecd3be680695e6f9fb90964e3bc7a79896c68d07",
         "provider_job_id": "1e0ede62b0054e8cac766c93cfbc7273",
+        "estimated_reserved_seconds": 110,
+        "observed_gpu_seconds": null,
+        "tier": "free",
+        "paid_endpoint_used": false
+      }
+    },
+    {
+      "slot": 3,
+      "episode_id": "mission16-copos-secos-photoreal-v1",
+      "sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-fbba77347b058edab46b4dff.mp4",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 1355882,
+        "sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24"
+      },
+      "prompt": "Photorealistic close low-angle film of one upside-down clear drinking tumbler drying on a flat horizontal metal dish rack. Its open mouth rests flat on the supported grid; its closed circular bottom faces upward. Natural domestic window light, stable support and stable glass geometry, slow camera movement only. No hands, leaning glasses, floating objects, text or logos. Five seconds.",
+      "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+      "space": "Upsampler/wan-2-2-5b-video",
+      "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+      "reference_kind": "authored_text_only",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "publication_approved": false,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "commercial_license_clearance": true,
+      "generation_evidence": {
+        "request_sha256": "f3444c36850233121c6ee44b35924ff34ea04bd5e02b76a61b150ee73b186131",
+        "provider_job_id": "2db08cf9b9b34407a3eac30ffab67242",
         "estimated_reserved_seconds": 110,
         "observed_gpu_seconds": null,
         "tier": "free",
