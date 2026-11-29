@@ -3505,52 +3505,91 @@
       "duration": 8.0,
       "bytes": 5018456,
       "acquired_at": 1795808074
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "388490",
+      "url": "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-388490/",
+      "author": "Suraajm20",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Suraajm20 / Pixabay — https://pixabay.com/videos/id-388490/",
+      "category": "limpeza",
+      "query": "cloth",
+      "selection_reason": "Provider tags: christmas, window, wiping, condensation, winter, tree, holiday, hand, foggy, cloth, cozy, snow, cottage, festive, indoor, lights, evening, cleaning, december",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4",
+      "sha256": "6eb3d45f87723ac89c4bf9fe198b0dde42b3848b1eb6fc448b5a200bcb1ff2b6",
+      "dhash": [
+        "3e1f6f6f6721251c",
+        "3f1f77776327240c",
+        "3e1f77776327260e",
+        "3e1f7565672b241c",
+        "3e1f65716327250d"
+      ],
+      "crop_dhash": {
+        "full": [
+          "3e1f6f6f6721251c",
+          "3f1f77776327240c",
+          "3e1f77776327260e",
+          "3e1f7565672b241c",
+          "3e1f65716327250d"
+        ],
+        "inner90": [
+          "3f776d4f67212534",
+          "3f7767736325262c",
+          "3f77677361252626",
+          "3f7765656769253c",
+          "3f77657961272726"
+        ],
+        "inner80": [
+          "3fb6cecee6632436",
+          "bfb6e6f2eb652636",
+          "bfb6e2f3e1652636",
+          "3fb6e6f6e6692534",
+          "3fb6e6faea672736"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 10.0,
+      "bytes": 24959922,
+      "acquired_at": 1795978124
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1795909864,
-    "acquired": 0,
+    "at": 1795978096,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 0,
-    "skipped_known": 0,
+    "download_attempts": 1,
+    "skipped_known": 1,
     "skipped_cooldown": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "organizacao",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 4,
         "response_source": "live_api",
         "filters": {
           "page": 4,
           "raw_hits": 15,
-          "total_hits": 384,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 6,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 70,
-          "context_rejected": 9,
+          "total_hits": 67,
+          "context_rejected": 11,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3558,7 +3597,31 @@
       },
       {
         "provider": "wikimedia",
-        "category": "organizacao",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 4,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
@@ -3566,15 +3629,15 @@
       },
       {
         "provider": "pixabay",
-        "category": "ferro3",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 1,
         "response_source": "live_api",
         "filters": {
-          "page": 6,
+          "page": 4,
           "raw_hits": 15,
-          "total_hits": 156,
-          "context_rejected": 15,
+          "total_hits": 74,
+          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3582,23 +3645,23 @@
       },
       {
         "provider": "wikimedia",
-        "category": "ferro3",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "live_api",
+        "response_source": "cache",
         "filters": {}
       },
       {
         "provider": "pixabay",
-        "category": "armario2",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 8,
         "response_source": "live_api",
         "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 97,
-          "context_rejected": 15,
+          "page": 2,
+          "raw_hits": 13,
+          "total_hits": 28,
+          "context_rejected": 5,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3606,7 +3669,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "armario2",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -3615,14 +3678,14 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing basket",
-      "arranging basket",
-      "ironing clothes",
-      "closet clothes"
+      "cloth",
+      "cleaning cloth",
+      "wiping cloth",
+      "sponge"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 86,
+    "unreviewed_media_count": 87,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
