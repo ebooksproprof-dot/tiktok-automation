@@ -104,6 +104,28 @@
       },
       "sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547",
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-078ddc43ca6bebc546da119a.mp4"
+    },
+    "f3444c36850233121c6ee44b35924ff34ea04bd5e02b76a61b150ee73b186131": {
+      "status": "INTENT_RECORDED_NO_RETRY",
+      "at": "2026-11-29T18:22:01.840574+00:00",
+      "spec": {
+        "editorial_id": "copos-secos",
+        "space": "Upsampler/wan-2-2-5b-video",
+        "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+        "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+        "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+        "prompt": "Photorealistic close low-angle film of one upside-down clear drinking tumbler drying on a flat horizontal metal dish rack. Its open mouth rests flat on the supported grid; its closed circular bottom faces upward. Natural domestic window light, stable support and stable glass geometry, slow camera movement only. No hands, leaning glasses, floating objects, text or logos. Five seconds.",
+        "reference_kind": "authored_text_only",
+        "height": 1024,
+        "width": 576,
+        "duration_seconds": 5,
+        "negative_prompt": "text, watermark, logos, people, hands, distorted objects, flicker, frozen frames, impossible motion",
+        "steps": 8,
+        "guidance_scale": 0,
+        "seed": 160004,
+        "randomize_seed": false,
+        "episode_id": "mission16-copos-secos-photoreal-v1"
+      }
     }
   },
   "clips": [
