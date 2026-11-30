@@ -15,11 +15,19 @@ from visual_library import history,source_identity
 
 QUERIES=[('copos','washing glass',['glass','kitchen']),('copos','dish drying rack',['dish','rack']),
          ('copos','kitchen glasses cabinet',['glasses','kitchen']),('copos','washing dishes',['dishes','washing'])]
+TOPIC_QUERIES={'cups':QUERIES,'cloths':[
+    ('panos','cleaning kitchen counter',['kitchen','cleaning']),
+    ('panos','microfiber cloth',['cloth']),
+    ('panos','wiping table',['table']),
+    ('toalhas','folding towels',['towels'])]}
 
 
-def run(folder):
+def run(folder,topic='cups',order='popular'):
+    if topic not in TOPIC_QUERIES or order not in ('popular','latest'):raise ValueError('BOUNDED_REVIEW_TOPIC_REQUIRED')
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
-    cache={};manifest={'status':'SOURCE_INTAKE_PENDING','providers':{},'candidates':[],
+    cache_path=Path('automation/media_search_cache.json')
+    cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    manifest={'status':'SOURCE_INTAKE_PENDING','topic':topic,'order':order,'providers':{},'candidates':[],
         'downloaded':[],'failures':[],'publication_approved':False}
     previous=history(json.loads(Path('automation/queue.json').read_text()),json.loads(Path('automation/state.json').read_text()))
     previous.append(json.loads(Path('automation/visual_history.json').read_text()))
@@ -28,10 +36,11 @@ def run(folder):
     else:manifest['providers']['pixabay']={'status':'API_KEY_UNAVAILABLE'}
     providers.append(WikimediaProvider(cache))
     for provider in providers:
+        if provider.name=='pixabay':provider.order=order
         provider.allow_full_frame=True
         provider.known_urls={r['source_id'] for p in previous for r in p.get('visual_sources',[])}
         count=0
-        for category,query,words in QUERIES[:4 if provider.name=='pixabay' else 2]:
+        for category,query,words in TOPIC_QUERIES[topic][:4 if provider.name=='pixabay' else 2]:
             try:
                 records=provider.search(category,query,words);count+=1
                 manifest['candidates'].extend(records)
@@ -87,4 +96,8 @@ def run(folder):
     print(json.dumps({'status':manifest['status'],'candidates':len(manifest['candidates']),'downloaded':len(manifest['downloaded']),'failures':len(manifest['failures'])}))
 
 
-if __name__=='__main__':run('tmp/mission16/sources')
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--topic',choices=list(TOPIC_QUERIES),default='cups')
+    p.add_argument('--order',choices=['popular','latest'],default='popular');a=p.parse_args()
+    run('tmp/mission16/sources',topic=a.topic,order=a.order)

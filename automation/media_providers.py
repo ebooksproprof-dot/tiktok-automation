@@ -77,7 +77,10 @@ class PixabayProvider(CachedProvider):
 
     def search(self, category, query, words):
         full_frame = getattr(self, 'allow_full_frame', False)
+        order=getattr(self,'order','popular')
+        if order not in ('popular','latest'):raise AcquisitionError('PROVIDER_ORDER_NOT_SUPPORTED')
         base = query+('|native-full-v1' if full_frame else '')
+        if order!='popular':base+='|order='+order
         # Advance only when the preceding small page has been reviewed/used.
         # At most one page per query/run, three pages total, same API budget.
         page = 1
@@ -109,6 +112,7 @@ class PixabayProvider(CachedProvider):
                 page = number+1
         params = dict(key=self.key, q=query[:100], video_type='film', safesearch='true',
                       min_width=1080, min_height=1080 if full_frame else 1920, per_page=15, page=page)
+        if order!='popular':params['order']=order
         cache_key = base+('' if page == 1 else '|page='+str(page))
         data = self.json(cache_key, 'https://pixabay.com/api/videos/?' + urlencode(params))
         self.last_diagnostics = {'page': page, 'raw_hits': len(data.get('hits', [])),
