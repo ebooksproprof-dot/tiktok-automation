@@ -138,6 +138,28 @@
       },
       "sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24",
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-fbba77347b058edab46b4dff.mp4"
+    },
+    "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44": {
+      "status": "INTENT_RECORDED_NO_RETRY",
+      "at": "2026-11-30T02:59:43.856196+00:00",
+      "spec": {
+        "editorial_id": "copos-secos",
+        "space": "Upsampler/wan-2-2-5b-video",
+        "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+        "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+        "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+        "prompt": "Photorealistic overhead film of two upside-down clear drinking tumblers standing securely on a flat horizontal dish drying grid, widely separated with empty space between them. Both open circular mouths rest on the grid and both closed bottoms face up. Clear domestic kitchen materials and stable supports. Slow camera move, no object motion, no people, no hands, no text. Five seconds.",
+        "reference_kind": "authored_text_only",
+        "height": 1024,
+        "width": 576,
+        "duration_seconds": 5,
+        "negative_prompt": "text, watermark, logos, people, hands, distorted objects, flicker, frozen frames, impossible motion",
+        "steps": 8,
+        "guidance_scale": 0,
+        "seed": 160005,
+        "randomize_seed": false,
+        "episode_id": "mission16-copos-secos-photoreal-v1"
+      }
     }
   },
   "clips": [
