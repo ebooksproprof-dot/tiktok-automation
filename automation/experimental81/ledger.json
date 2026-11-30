@@ -279,12 +279,21 @@
       "status": "RESERVED_NO_AUTO_RETRY",
       "profile": "wan16_576x1024_8steps_quality_trial",
       "space": "Upsampler/wan-2-2-5b-video"
+    },
+    {
+      "request_sha256": "f43e87855a9342d9cec78c01b230ec43c4995f1dcbb1674a01b90034cdcf83c3",
+      "claimed_at": "2026-11-30T22:57:27.265764+00:00",
+      "estimated_seconds": 110.0,
+      "status": "RESERVED_NO_AUTO_RETRY",
+      "profile": "wan16_576x1024_8steps_quality_trial",
+      "space": "Upsampler/wan-2-2-5b-video"
     }
   ],
   "schema_version": 1,
   "tier": "free",
   "window_claim_ids": [
-    "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44"
+    "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44",
+    "f43e87855a9342d9cec78c01b230ec43c4995f1dcbb1674a01b90034cdcf83c3"
   ],
   "window_start": "2026-11-30T02:59:42.952442+00:00"
 }
