@@ -140,7 +140,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-fbba77347b058edab46b4dff.mp4"
     },
     "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44": {
-      "status": "GENERATED_AWAITING_STORAGE",
+      "status": "GENERATED_DURABLE_PENDING_VISUAL_REVIEW",
       "at": "2026-11-30T02:59:43.856196+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -169,7 +169,9 @@
         "audio_codecs": [],
         "bytes": 1128869,
         "sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627"
-      }
+      },
+      "sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-0bea63ebe9e5c4c85fb5340c.mp4"
     }
   },
   "clips": [
@@ -299,6 +301,39 @@
       "generation_evidence": {
         "request_sha256": "f3444c36850233121c6ee44b35924ff34ea04bd5e02b76a61b150ee73b186131",
         "provider_job_id": "2db08cf9b9b34407a3eac30ffab67242",
+        "estimated_reserved_seconds": 110,
+        "observed_gpu_seconds": null,
+        "tier": "free",
+        "paid_endpoint_used": false
+      }
+    },
+    {
+      "slot": 4,
+      "episode_id": "mission16-copos-secos-photoreal-v1",
+      "sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-0bea63ebe9e5c4c85fb5340c.mp4",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 1128869,
+        "sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627"
+      },
+      "prompt": "Photorealistic overhead film of two upside-down clear drinking tumblers standing securely on a flat horizontal dish drying grid, widely separated with empty space between them. Both open circular mouths rest on the grid and both closed bottoms face up. Clear domestic kitchen materials and stable supports. Slow camera move, no object motion, no people, no hands, no text. Five seconds.",
+      "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+      "space": "Upsampler/wan-2-2-5b-video",
+      "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+      "reference_kind": "authored_text_only",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "publication_approved": false,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "commercial_license_clearance": true,
+      "generation_evidence": {
+        "request_sha256": "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44",
+        "provider_job_id": "3e2378967137412ba7f41c16895f0474",
         "estimated_reserved_seconds": 110,
         "observed_gpu_seconds": null,
         "tier": "free",
