@@ -140,7 +140,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W48/ai30-fbba77347b058edab46b4dff.mp4"
     },
     "933f3acfc2d1370a4e49dd5427f4e3f86902c4c74a9e2f0a7801ab83f1f7ad44": {
-      "status": "INTENT_RECORDED_NO_RETRY",
+      "status": "GENERATED_AWAITING_STORAGE",
       "at": "2026-11-30T02:59:43.856196+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -160,7 +160,16 @@
         "randomize_seed": false,
         "episode_id": "mission16-copos-secos-photoreal-v1"
       },
-      "provider_job_id": "3e2378967137412ba7f41c16895f0474"
+      "provider_job_id": "3e2378967137412ba7f41c16895f0474",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 1128869,
+        "sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627"
+      }
     }
   },
   "clips": [
