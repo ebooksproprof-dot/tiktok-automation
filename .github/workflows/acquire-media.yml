@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "30 10,18 * * *" # 07:30/15:30 America/Sao_Paulo, before production
   push:
+    # persist_main.py pushes HEAD to main: never run from unmerged branches.
+    branches: [main]
     paths:
       - 'automation/media_acquisition.py'
       - 'automation/media_providers.py'
