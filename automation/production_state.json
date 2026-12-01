@@ -100,7 +100,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/03/19/111280-690770681_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED",
       "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
       "license": {
         "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
@@ -220,6 +220,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1796111065.687335
+        },
+        {
+          "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "photoreal_source": {
@@ -231,7 +238,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:12:04.228305+00:00",
+        "reviewed_at": "2026-12-01T15:13:17.433811+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -284,12 +291,7 @@
           "The image shows a person's hand with the index finger extended upward. The hand is positioned near the bottom of a book, which is open. The book has a light yellow cover with yellow text printed on it. The text appears to be",
           "The image shows a book open to a page with text. The page is dark, likely due to the lighting conditions, and the text is in a serif font. The text is arranged in paragraphs, with each paragraph separated by a line"
         ]
-      },
-      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      }
     },
     "https://cdn.pixabay.com/video/2022/11/20/139804-773444500_large.mp4": {
       "status": "REJECTED",
@@ -6355,7 +6357,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
       "license": {
         "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
@@ -6492,6 +6494,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1796110743.7106297
+        },
+        {
+          "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "photoreal_source": {
@@ -6503,7 +6512,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:10:26.037240+00:00",
+        "reviewed_at": "2026-12-01T15:13:08.365345+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6557,11 +6566,7 @@
           "The image shows a shelf containing various books. The books are arranged in a way that suggests they are neatly stacked. The topmost books are predominantly black with white text, which might be the title or author of the book. Below these,"
         ]
       },
-      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2016/02/29/2348-157269986_large.mp4": {
       "status": "REJECTED",
@@ -8518,7 +8523,7 @@
       "retry_after": 1795767268.3698037
     },
     "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8533,6 +8538,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1796110535.8120651
+        },
+        {
+          "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
@@ -8606,7 +8618,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:03:30.678213+00:00",
+        "reviewed_at": "2026-12-01T15:10:01.026521+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8659,15 +8671,10 @@
           "A person is writing in a book with a pencil.",
           "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
         ]
-      },
-      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      }
     },
     "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8682,6 +8689,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1796110675.675552
+        },
+        {
+          "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
@@ -8755,7 +8769,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:08:46.081511+00:00",
+        "reviewed_at": "2026-12-01T15:10:14.903687+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8809,11 +8823,7 @@
           "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
         ]
       },
-      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS"
     },
     "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
       "status": "REJECTED",
@@ -9030,7 +9040,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:03:14.162342+00:00",
+        "reviewed_at": "2026-12-01T15:13:23.768857+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9086,7 +9096,7 @@
       }
     },
     "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
       "license": {
         "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
@@ -9158,7 +9168,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T09:03:20.220714+00:00",
+        "reviewed_at": "2026-12-01T15:13:31.413700+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9211,7 +9221,8 @@
           "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some with titles like \"The Great Gatsby\" and \"The Catcher in the Rye.\" The books are arranged",
           "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some that are labeled as \"Dover Children's Books.\" The books are arranged in a somewhat organized manner, with"
         ]
-      }
+      },
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     }
   },
   "outputs": {
@@ -9583,20 +9594,22 @@
       "public_urls": []
     },
     "casasem-2026-12-01-1": {
-      "status": "SCHEDULED",
+      "status": "PUBLISH_COMPLETE",
       "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
       "scheduled_at": "2026-12-01T10:00:00-03:00",
       "origin_draft_id": "resume-fogao-frente-20261130-v1",
-      "publicly_verified": false,
+      "publicly_verified": true,
       "provider_id": "6b0e1dcdec6227c37e11b2f2",
-      "public_urls": []
+      "public_urls": [
+        "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892"
+      ]
     }
   },
   "last_run": {
     "status": "NO_VALID_OUTPUT",
     "created": 0,
-    "ready_before": 1,
-    "ready_after": 1,
+    "ready_before": 0,
+    "ready_after": 0,
     "target": 4,
     "source": "licensed_stock_fallback",
     "new_generative_ai_calls": 0,
@@ -10268,6 +10281,99 @@
       "at": "2026-12-01T14:57:12.902718Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "acquire-media.yml"
+    }
+  },
+  "script_holds": {
+    "f691ad2ca69252ccbdd101b0136f07392fdb41c8f9f5e3011813448c79f133c3": {
+      "concept": "tip12-livro-retirar",
+      "reason": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "asr_mismatches": {
+        "primary": [
+          {
+            "operation": "replace",
+            "expected": [
+              "lombada"
+            ],
+            "recognized": [
+              "bombada"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "segure"
+            ],
+            "recognized": [
+              "segura"
+            ]
+          },
+          {
+            "operation": "delete",
+            "expected": [
+              "o"
+            ],
+            "recognized": []
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "na",
+              "estante"
+            ],
+            "recognized": [
+              "laestantes"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "salve"
+            ],
+            "recognized": [
+              "solve"
+            ]
+          }
+        ],
+        "secondary": [
+          {
+            "operation": "replace",
+            "expected": [
+              "lombada"
+            ],
+            "recognized": [
+              "bombada"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "segure"
+            ],
+            "recognized": [
+              "segura"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "na"
+            ],
+            "recognized": [
+              "da"
+            ]
+          },
+          {
+            "operation": "delete",
+            "expected": [
+              "a"
+            ],
+            "recognized": []
+          }
+        ],
+        "primary_transcript": "Você puxa o livro pela ponta da bombada, quando os volumes estão apertados fica difícil segurar a peça com firmeza. Abra um pequeno espaço ao lado e segura o livro pelas laterais, apoiando volume. Evite forçar a parte superior ou comprimir os outros livros laestantes. Deixe uma folga que permita retirar cada volume com cuidado. Solve esta dica para a sua estante."
+      },
+      "at": "2026-12-01T15:13:00.148776+00:00",
+      "note": "Deterministic narration failed this exact script; edit the script to retry."
     }
   }
 }
