@@ -80,5 +80,28 @@ class AsrEvidence(unittest.TestCase):
         self.assertTrue(any('ASR_MISMATCHES=' in str(call) for call in printed.call_args_list))
 
 
+class PublicCaptionHook(unittest.TestCase):
+    def test_reviewed_episode_caption_is_matched_by_media_hash(self):
+        import public_visibility as pv
+        queue = {'posts': [{'quality': {'sha256': 'a' * 64},
+                            'title': 'O fogão vai além da superfície: cuide da frente. #CasaSemEsforco'},
+                           {'quality': {'sha256': 'b' * 64}, 'title': 'Outro vídeo qualquer aqui.'}]}
+        entry = {'sha256': 'a' * 64, 'script_lines': ['Você limpa o fogão e esquece a parte da frente?']}
+        self.assertEqual(pv.expected_hooks(entry, queue),
+                         ['Você limpa o fogão e esquece a parte da frente?', 'O fogão vai além da superfície'])
+
+    def test_legacy_caption_still_uses_the_first_line(self):
+        import public_visibility as pv
+        entry = {'sha256': 'c' * 64, 'script_lines': ['Roupas esperando para guardar?']}
+        self.assertEqual(pv.expected_hooks(entry, {'posts': []}), ['Roupas esperando para guardar?'])
+
+    def test_ambiguous_or_missing_media_binding_adds_no_caption(self):
+        import public_visibility as pv
+        same = {'quality': {'sha256': 'd' * 64}, 'title': 'Legenda repetida para dois posts.'}
+        self.assertIsNone(pv.posted_title({'sha256': 'd' * 64}, {'posts': [same, dict(same)]}))
+        self.assertIsNone(pv.posted_title({}, {'posts': [same]}))
+        self.assertEqual(pv.caption_prefix('Curta. #tag'), 'Curta.')
+
+
 if __name__ == '__main__':
     unittest.main()
