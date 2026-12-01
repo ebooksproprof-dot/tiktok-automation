@@ -2875,7 +2875,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2017/06/03/9520-220204067_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "REJECTED",
       "source_sha256": "6afed17a4ea5a4fa739dbe283d1c6ca7c4a64477008095d8b46b25724e2d0edb",
       "license": {
         "source_sha256": "6afed17a4ea5a4fa739dbe283d1c6ca7c4a64477008095d8b46b25724e2d0edb",
@@ -2932,7 +2932,12 @@
         "decoder_pass": true,
         "freeze_intervals_over_1s": 0,
         "freeze_threshold_db": -50
-      }
+      },
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2017/09/07/11851-233049419_large.mp4": {
       "status": "REJECTED",
@@ -4862,7 +4867,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2026/01/01/325397_small.mp4": {
-      "status": "ACCEPTED",
+      "status": "REJECTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -4930,7 +4935,12 @@
         "decoder_pass": true,
         "freeze_intervals_over_1s": 0,
         "freeze_threshold_db": -50
-      }
+      },
+      "error": "PHOTOREAL_SOURCE_REVIEW_REQUIRED",
+      "error_type": "ValueError",
+      "error_stage": "license",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2026/01/01/325398_small.mp4": {
       "status": "QUEUED",
@@ -6719,7 +6729,7 @@
       "retry_after": 1795210180.4292705
     },
     "https://cdn.pixabay.com/video/2022/08/06/126966-737736581_medium.mp4": {
-      "status": "ACCEPTED",
+      "status": "REJECTED",
       "source_sha256": "6704dc5ae42fc3e767db1c2411e327bc2c33da5cdb59de1c7f378f48f28cce2b",
       "license": {
         "source_sha256": "6704dc5ae42fc3e767db1c2411e327bc2c33da5cdb59de1c7f378f48f28cce2b",
@@ -6801,7 +6811,12 @@
           "http_status": null,
           "retry_after": 1795379991.6864717
         }
-      ]
+      ],
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/11/20/139799-773444470_large.mp4": {
       "status": "QUEUED",
@@ -8363,6 +8378,30 @@
       "error_stage": "license",
       "http_status": null,
       "retry_after": 1795767244.6744971
+    },
+    "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
+      "status": "REJECTED",
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2018/05/22/16356-271607298_large.mp4": {
+      "status": "REJECTED",
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2022/08/23/128877-742397548_large.mp4": {
+      "status": "REJECTED",
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
     }
   },
   "outputs": {
@@ -8734,17 +8773,25 @@
       "public_urls": []
     },
     "casasem-2026-12-01-1": {
-      "status": "QUEUED",
+      "status": "SCHEDULED",
       "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
       "scheduled_at": "2026-12-01T10:00:00-03:00",
       "origin_draft_id": "resume-fogao-frente-20261130-v1",
-      "publicly_verified": false
+      "publicly_verified": false,
+      "provider_id": "6b0e1dcdec6227c37e11b2f2",
+      "public_urls": []
     }
   },
   "last_run": {
-    "status": "REVIEWED_PHOTOREAL_EPISODE_QUEUED",
-    "created": 1,
-    "publication_confirmed": false
+    "status": "NO_VALID_OUTPUT",
+    "created": 0,
+    "ready_before": 1,
+    "ready_after": 1,
+    "target": 4,
+    "source": "licensed_stock_fallback",
+    "new_generative_ai_calls": 0,
+    "paid_services_enabled": false,
+    "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
   },
   "refill_events": {
     "casasem-2026-11-07-1": {
