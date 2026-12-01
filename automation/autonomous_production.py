@@ -318,10 +318,17 @@ INFRA_CODES = {'ASR_REVIEW_FAILED_WITHOUT_EVIDENCE', 'ASR_REVIEW_PROCESS_FAILED'
                'ASR_SECONDARY_REVIEW_UNAVAILABLE', 'CHATTERBOX_V3_UNAVAILABLE'}
 
 
+def output_level(code):
+    """Final-render review failures do not prove the footage itself is unusable."""
+    return str(code).startswith('AUTOMATED_REVIEW_FAILED_') or code == 'AUTOMATED_REVIEW_SOURCE_BINDING_MISMATCH'
+
+
 def failure_status(code, controlled, local_cap):
     """Durable candidate status and retry delay (seconds) after a failure."""
     if code in INFRA_CODES:
         return 'RETRYABLE', 3600
+    if output_level(code):
+        return 'RETRYABLE', 6*3600
     if controlled:
         return 'REJECTED', 0
     return 'RETRYABLE', 0 if local_cap else 6*3600
@@ -331,7 +338,7 @@ def settled(prior, repair):
     """Already queued or genuinely rejected footage is not examined again."""
     if prior.get('status') == 'QUEUED':
         return True
-    script_only = prior.get('error') in SCRIPT_LEVEL_CODES
+    script_only = prior.get('error') in SCRIPT_LEVEL_CODES or output_level(prior.get('error'))
     return prior.get('status') == 'REJECTED' and not repair and not script_only
 
 
@@ -577,7 +584,9 @@ def run(stage=False, soon=False, limit=2):
                 if failure is not None and 'SOURCE_TOO_SHORT' not in str(failure):
                     raise ValueError('NO_SCRIPT_PASSED_NARRATION_CHECKS')
                 raise failure or ValueError('NO_VALID_NARRATION_PLAN')
-            motion(video)
+            # Keep the decoded-motion measurement of the final MP4: the automated
+            # receipt checks it, and media_quality.validate does not record it.
+            quality.update(motion(video))
             used_pool = [x for x in pool if x['record']['id'] in idea[1]]
             records = [x['record'] for x in used_pool]
             from photoreal_policy import automated_video_receipt
