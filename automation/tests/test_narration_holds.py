@@ -103,5 +103,20 @@ class PublicCaptionHook(unittest.TestCase):
         self.assertEqual(pv.caption_prefix('Curta. #tag'), 'Curta.')
 
 
+class FinalReviewFailures(unittest.TestCase):
+    def test_final_render_review_failures_never_reject_footage(self):
+        self.assertEqual(ap.failure_status('AUTOMATED_REVIEW_FAILED_MOTION', True, False), ('RETRYABLE', 6*3600))
+        # Sources wrongly rejected by the missing motion field (run 46679697960) are examined again.
+        self.assertFalse(ap.settled({'status': 'REJECTED', 'error': 'AUTOMATED_REVIEW_FAILED_MOTION'}, False))
+
+    def test_measured_motion_satisfies_the_automated_motion_criterion(self):
+        import photoreal_policy
+        validated = {'width': 1080, 'height': 1920, 'technical_pass': True, 'black_intervals_over_300ms': 0,
+                     'silence_intervals_over_800ms': 0, 'embedded_border_check_pass': True}
+        self.assertFalse(photoreal_policy.automated_video_checks(validated)['motion'])
+        validated.update({'decoder_pass': True, 'freeze_intervals_over_1s': 0, 'freeze_threshold_db': -50})
+        self.assertTrue(photoreal_policy.automated_video_checks(validated)['motion'])
+
+
 if __name__ == '__main__':
     unittest.main()
