@@ -22,13 +22,17 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
   está reprovado para sempre. Se faltar material bom, produzir menos.
 - Voz: Chatterbox Multilingual PT-BR com a referência **Lara** (Kyutai Unmute, CC0).
   A referência é privada: nunca commitar nem publicar. Nada de ElevenLabs.
-- **Nunca registrar aprovação humana fictícia.** A aprovação auditiva de Lara só existe
-  quando o proprietário executa o workflow `CasaSemEsforco Mission15 owner voice approval`
-  (ou pede explicitamente, por escrito, que seja executado em seu nome). O token `gh`
-  desta conta age como `ebooksproprof-dot`: disparar esse workflow sem a decisão dele
-  falsificaria a aprovação.
-- Revisões do assistente devem dizer `human_review: false`; método e revisor são campos
-  distintos. Teste de resolução ≠ avaliação visual.
+- **Nunca registrar aprovação humana fictícia.** Lara foi aprovada pelo dono em
+  01/12/2026 (pedido no chat; workflow executado em seu nome, run 46550459527). Ele
+  pretende trocar de voz depois: uma nova voz exige direitos comerciais e nova aprovação
+  explícita. O token `gh` age como `ebooksproprof-dot`: nunca disparar o workflow de
+  aprovação de voz sem decisão escrita do dono.
+- **Revisão automática autorizada pelo dono (01/12/2026)**: `automation/owner_review_policy.json`.
+  Filmagem real licenciada e cenas Wan podem receber recibo fotorrealista automático
+  (`method=automated_cpu_policy_review`, `human_review=false`), vinculado aos hashes da fonte
+  e do MP4. Reprovações explícitas em `photoreal_reviews.json`/`editorial_decisions.json`
+  sempre prevalecem; ampliação acima da definição nativa nunca é aprovada automaticamente.
+  Teste de resolução ≠ avaliação visual; não chamar recibo automático de revisão humana.
 - Não publicar material reprovado, repetitivo, sem voz aprovada ou com hash alterado.
 - Workflow verde ≠ geração ≠ aprovação ≠ agendamento ≠ publicação. Publicação só conta
   com `publicly_verified: true` em `automation/state.json`.
@@ -66,7 +70,7 @@ evite editar arquivos de estado à mão em branches de longa duração.
 ## Comandos
 
 ```bash
-python -m unittest discover -s automation/tests -v          # suíte completa (533 em 01/12/2026)
+python -m unittest discover -s automation/tests -v          # suíte completa (548 em 01/12/2026)
 cd automation && python reviewed_episode_stage.py \
   --pack resume-20261130-evidence/episode --audit-only      # auditoria somente leitura do fogão
 cd automation && python operational_health.py               # recalcula operational_health.json (escreve!)

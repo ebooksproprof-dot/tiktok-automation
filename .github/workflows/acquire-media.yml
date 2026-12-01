@@ -49,7 +49,7 @@ jobs:
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          MEDIA_PROVIDER_ORDER: ${{ vars.MEDIA_PROVIDER_ORDER || 'pixabay,wikimedia,pexels' }}
+          MEDIA_PROVIDER_ORDER: ${{ vars.MEDIA_PROVIDER_ORDER || 'pexels,pixabay,wikimedia' }}
           AUTONOMOUS_HOUSEHOLD_DISCOVERY: 'true'
         run: python automation/media_acquisition.py
       - name: Preserve provenance, API cache and deduplication history

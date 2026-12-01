@@ -3,6 +3,23 @@
 Atualizado em **01/12/2026** (sessão Claude Code, branch `claude/casasemesforco-handoff-5rh67i`).
 Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 
+## 0. Atualização — 01/12/2026, depois do handoff inicial
+
+- PR #5 integrado em `main` (`93f3412`).
+- **Lara aprovada pelo dono** (decisão no chat: "Aprova Lara, depois vou procurar outra voz,
+  mas no momento usaremos ela"). Workflow executado em seu nome: run 46550459527, commit
+  `11e16fd`. Recibo em `automation/voice_identity.json`.
+- **Fogão agendado no Buffer**: `casasem-2026-12-01-1`, Buffer `6b0e1dcdec6227c37e11b2f2`,
+  01/12/2026 10h BRT, SHA `9a0556b1…`. Publicação pública ainda precisa de `publicly_verified`.
+- **Dono autorizou revisão automática** para filmagem real e cenas Wan (sem revisão humana
+  por vídeo): `automation/owner_review_policy.json`; implementação em `photoreal_policy.py`
+  (`automated_source_receipt`, `automated_video_receipt`, recorte central de fontes 4K largas)
+  e `autonomous_production.py`. Isso substitui as opções da §3 abaixo.
+- Rota Wan: o recibo automático existe, mas cenas 576×1024 ainda não passam sem uma comparação
+  de ampliação, e não há montador automático de cenas Wan em episódios. Próximo trabalho.
+- Oferta de fontes: o Pexels (vertical 4K) exige o secret gratuito `PEXELS_API_KEY`; a ordem
+  padrão agora é `pexels,pixabay,wikimedia`.
+
 ## 1. Ponto de partida verificado
 
 - `main` HEAD: `89c7046ee8423f374dd223501f9967c836f8cf58` (01/12/2026 00:15 UTC, commit de bot

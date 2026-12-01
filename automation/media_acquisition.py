@@ -243,7 +243,9 @@ def candidates(videos, category, query, required_words):
                 license_url='https://www.pexels.com/license/',
                 attribution=f'Video: {author} / Pexels — {page}',
                 category=category, query=query,
-                selection_reason='Source-page keywords: ' + ', '.join(required_words),
+                # The whole public page slug gives semantic nomination real context.
+                selection_reason='Source-page keywords: ' + ', '.join(
+                    re.findall(r'[a-z]+', urllib.parse.urlsplit(page).path.lower().replace('/video/', ' '))),
                 semantic_verified=False, editorial_approved=False,
                 status='pending_visual_review'))
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
@@ -390,7 +392,8 @@ def run():
     if pending_count() >= 120:
         raise AcquisitionError('INBOX_REVIEW_CAPACITY_REACHED')
     providers = {}
-    for name in os.environ.get('MEDIA_PROVIDER_ORDER', 'pixabay,wikimedia,pexels').split(','):
+    # Pexels first: its portrait filter returns native vertical 1080x1920+ files.
+    for name in os.environ.get('MEDIA_PROVIDER_ORDER', 'pexels,pixabay,wikimedia').split(','):
         name = name.strip()
         if name in providers:
             continue

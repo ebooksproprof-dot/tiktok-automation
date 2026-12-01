@@ -265,7 +265,7 @@ def choose_slot(queue, state, now, soon=False):
 
 
 def candidate_records(inbox, cache):
-    records = {r['url']: r.copy() for r in inbox['items'] if r.get('provider') in ('pixabay', 'wikimedia')}
+    records = {r['url']: r.copy() for r in inbox['items'] if r.get('provider') in ('pixabay', 'wikimedia', 'pexels')}
     # Reuse official API discoveries rather than spending new calls for the same
     # files. Current item-page license is still checked before each acceptance.
     for key, entry in cache.items():
@@ -407,8 +407,15 @@ def run(stage=False, soon=False, limit=2):
             if candidate.get('sha256') and candidate['sha256'] != measured['sha256']:
                 raise ValueError('PREVIOUS_SOURCE_BYTES_CHANGED')
             from framing import full_frame_filter
-            from photoreal_policy import approved_crop_id
-            full_frame_filter(measured['width'], measured['height'],source_sha256=approved_crop_id(measured['sha256']))
+            from photoreal_policy import approved_crop_id, automated_crop_candidate
+            try:
+                full_frame_filter(measured['width'], measured['height'],source_sha256=approved_crop_id(measured['sha256']))
+            except ValueError as exc:
+                # A wide native source may use its centred portrait crop only after
+                # the CPU review of that exact crop yields an automated receipt.
+                if (str(exc) != 'FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE'
+                        or not automated_crop_candidate(measured['width'], measured['height'])):
+                    raise
             measured.update(id='auto-'+measured['provider']+'-'+measured['provider_id']+'-'+measured['sha256'][:12],
                             frame_mode='reviewed_portrait',
                             context='Illustrative real household footage, accepted by local CPU frame review.')
@@ -445,10 +452,19 @@ def run(stage=False, soon=False, limit=2):
                          license=license_proof, visual_review=review)
             # Content captions and a commercial license do not approve material
             # realism, physical continuity or the actual portrait crop.
-            from photoreal_policy import require_source
-            require_source(measured['sha256'])
+            from photoreal_policy import require_source, automated_source_receipt
+            try:
+                photoreal_source = require_source(measured['sha256'])
+            except ValueError:
+                # Owner-authorized automated receipt (2026-12-01); explicit
+                # rejections and missing definition/rights still fail closed.
+                from photoreal_policy import register_automated_source
+                photoreal_source = register_automated_source(
+                    automated_source_receipt(measured, review, license_proof))
+            entry['photoreal_source'] = photoreal_source
             pool = pools.setdefault(review['family'], [])
-            pool.append({'record': measured, 'visual_review': review, 'license': license_proof})
+            pool.append({'record': measured, 'visual_review': review, 'license': license_proof,
+                         'photoreal_source': photoreal_source})
             capacity = sum(x['record']['duration']-.05 for x in pool)
             if capacity < 29.9:
                 continue
@@ -489,6 +505,8 @@ def run(stage=False, soon=False, limit=2):
             motion(video)
             used_pool = [x for x in pool if x['record']['id'] in idea[1]]
             records = [x['record'] for x in used_pool]
+            from photoreal_policy import automated_video_receipt
+            quality.update(automated_video_receipt(quality, [x['photoreal_source'] for x in used_pool]))
             title, credits = caption_with_credits(' '.join(idea[2])+' #CasaSemEsforco #OrganizacaoDaCasa', records)
             quality.update(editorial_approved=True, required_public_credits=credits,
                 automated_review=True, review_policy='mission102_cpu_semantics_motion_licensed_source',
