@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "at": "2026-12-01T16:15:29.287313+00:00",
+  "at": "2026-12-01T18:14:06.841035+00:00",
   "stock": {
     "ready": 1,
     "held_uncertain": 0,
@@ -52,7 +52,7 @@
   "incidents": {
     "STOCK_BELOW_TARGET": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 323,
+      "occurrences": 324,
       "code": "STOCK_BELOW_TARGET",
       "details": {
         "ready": 1,
@@ -60,7 +60,7 @@
         "held_uncertain": 0
       },
       "active": true,
-      "last_seen": "2026-12-01T16:15:29.287313+00:00"
+      "last_seen": "2026-12-01T18:14:06.841035+00:00"
     },
     "SIMILAR_FUTURE_CONTENT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
@@ -82,7 +82,7 @@
     },
     "PRODUCTION_SOURCE_HOLDS": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 323,
+      "occurrences": 324,
       "code": "PRODUCTION_SOURCE_HOLDS",
       "details": {
         "SOURCE_FROZEN_OR_UNDECODABLE": 24,
@@ -94,7 +94,7 @@
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
       },
       "active": true,
-      "last_seen": "2026-12-01T16:15:29.287313+00:00"
+      "last_seen": "2026-12-01T18:14:06.841035+00:00"
     },
     "NO_APPROVED_PRODUCTION_OUTPUT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
