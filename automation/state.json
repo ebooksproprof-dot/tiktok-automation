@@ -2597,6 +2597,212 @@
       "buffer_status": "deleted",
       "buffer_external_link": null,
       "buffer_sent_at_present": false
+    },
+    "casasem-2026-12-01-1": {
+      "provider": "buffer",
+      "status": "SUBMISSION_UNKNOWN",
+      "submitted_at": "2026-12-01T01:07:22Z",
+      "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-01-1-9a0556b1e17c2795.mp4",
+      "concept": "fogao-frente-painel-frio",
+      "script_sha256": "6bcf278e391ba8f34c66e67f74c4c79b386111a9861bb6c85df93a9555f8d1a4",
+      "script_lines": [
+        "Você limpa o fogão e esquece a parte da frente?",
+        "Com ele desligado e frio, confira as orientações do fabricante.",
+        "Remova apenas as peças que o manual permite retirar.",
+        "Use pano macio e produto indicado para o fogão.",
+        "Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos.",
+        "Na próxima limpeza, confira também a frente do seu fogão."
+      ],
+      "editorial": {
+        "topic_id": "fogao-frente-painel-frio",
+        "problem_id": "fogao-frente-painel-frio",
+        "solution_id": "fogao-frente-painel-frio",
+        "narrative_id": "hook-problem-demonstration-solution-cta",
+        "hook_id": "voce limpa o fogao e esquece a parte da frente",
+        "environment": "unknown",
+        "objects": [],
+        "instruction_ids": []
+      },
+      "source_urls": [
+        "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+        "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+        "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+        "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4"
+      ],
+      "visual_sources": [
+        {
+          "source_id": "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+          "sha256": "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+          "dhash": [
+            "36f0f0b93b2e3703",
+            "3e24273f1e0e2f07",
+            "3eec063e1e1e5f07",
+            "bebc62e198c2470b",
+            "b6d838391a1e3f03"
+          ],
+          "crop_dhash": {
+            "full": [
+              "36f0f0b93b2e3703",
+              "3e24273f1e0e2f07",
+              "3eec063e1e1e5f07",
+              "bebc62e198c2470b",
+              "b6d838391a1e3f03"
+            ],
+            "inner90": [
+              "36f0f0b93b6e6707",
+              "3e26473f3f0e6f0f",
+              "3cce4e3f3f1e7d1f",
+              "3e0ec2f098c2c70f",
+              "96d83c3c3b1e7f1b"
+            ],
+            "inner80": [
+              "b2f0f038394f6f07",
+              "76034f3f3d0f660f",
+              "7c865f5f3d0e5e0d",
+              "7cc6c33018aa868f",
+              "9ab87c3c3b1f3f1f"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+          "sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+          "dhash": [
+            "030a1b0fec741a06",
+            "02071ef3c2f03302",
+            "0202126eec703200",
+            "021e3c73ec703322",
+            "020206e6ec703222"
+          ],
+          "crop_dhash": {
+            "full": [
+              "030a1b0fec741a06",
+              "02071ef3c2f03302",
+              "0202126eec703200",
+              "021e3c73ec703322",
+              "020206e6ec703222"
+            ],
+            "inner90": [
+              "0b0f1b0fecd23902",
+              "03071eb3c2d03102",
+              "0303332ffcd03102",
+              "033c3af3ccd03302",
+              "030307c6c4d23702"
+            ],
+            "inner80": [
+              "0f1d1b0dccd27508",
+              "030f3db181d2f019",
+              "032313addcd2f03b",
+              "133c73f1c4d2f133",
+              "030343c7c6d27603"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+          "sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+          "dhash": [
+            "1919c9e3e3296161",
+            "191989e363296963",
+            "1919cdc361292162",
+            "1b1b9ce7670a2062",
+            "1819d8c525292862"
+          ],
+          "crop_dhash": {
+            "full": [
+              "1919c9e3e3296161",
+              "191989e363296963",
+              "1919cdc361292162",
+              "1b1b9ce7670a2062",
+              "1819d8c525292862"
+            ],
+            "inner90": [
+              "181989e3c1296963",
+              "18198de3e1296962",
+              "18198de3e1282a60",
+              "1b189ea7470a2a62",
+              "191c99a745286a60"
+            ],
+            "inner80": [
+              "18188da3c1096a4a",
+              "18188da3c1096a6a",
+              "181a8cb3e1296a68",
+              "195bb6a347096a6a",
+              "1a1c98a644096a68"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4",
+          "sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+          "dhash": [
+            "4f1f8fc37319cc91",
+            "4f1f9f67c719ec91",
+            "4f9d8fc3c91decd1",
+            "4f1f8f597319ecd1",
+            "4f1f8fc9981cf6d1"
+          ],
+          "crop_dhash": {
+            "full": [
+              "4f1f8fc37319cc91",
+              "4f1f9f67c719ec91",
+              "4f9d8fc3c91decd1",
+              "4f1f8f597319ecd1",
+              "4f1f8fc9981cf6d1"
+            ],
+            "inner90": [
+              "1f1d8fc363118cb1",
+              "5f1fafe7c713acb7",
+              "1f1f8fc1dd1facf3",
+              "5f1d8fd97319ecd1",
+              "1f0d8f999818bcd1"
+            ],
+            "inner80": [
+              "1d1f8f83e3108c86",
+              "1f1fafc7c313acb6",
+              "1f0f8f81dc9f2c92",
+              "1d0f8ff97110bc92",
+              "1d0fc7999c1abc92"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        }
+      ],
+      "scheduled_at": "2026-12-01T10:00:00-03:00",
+      "publicly_verified": false,
+      "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying"
     }
   },
   "buffer_api_usage": [
@@ -2803,7 +3009,9 @@
     "2026-11-27T18:38:38.184398Z",
     "2026-11-27T18:50:20.861605Z",
     "2026-11-27T21:57:20.162408Z",
-    "2026-11-30T23:25:04.140932Z"
+    "2026-11-30T23:25:04.140932Z",
+    "2026-12-01T01:07:18.408171Z",
+    "2026-12-01T01:07:18.596650Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -2811,25 +3019,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 149,
-        "reset_at": "2026-11-30T23:40:05.438890Z",
-        "observed_at": "2026-11-30T23:25:05.438890Z"
+        "remaining": 148,
+        "reset_at": "2026-12-01T01:22:18.679845Z",
+        "observed_at": "2026-12-01T01:07:18.679845Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 599,
-        "reset_at": "2026-12-01T23:25:05.438890Z",
-        "observed_at": "2026-11-30T23:25:05.438890Z"
+        "remaining": 597,
+        "reset_at": "2026-12-01T23:25:05.679845Z",
+        "observed_at": "2026-12-01T01:07:18.679845Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 910,
-        "reset_at": "2026-12-17T01:30:14.438890Z",
-        "observed_at": "2026-11-30T23:25:05.438890Z"
+        "remaining": 908,
+        "reset_at": "2026-12-17T01:30:14.679845Z",
+        "observed_at": "2026-12-01T01:07:18.679845Z"
       }
     },
     "consecutive_errors": 0,
