@@ -307,19 +307,55 @@ def candidate_records(inbox, cache):
 SCRIPT_WORDS_30S = (54, 66)
 
 
+# Failures caused by the script/narration, not by the footage: the same
+# deterministic voice (fixed seed) would fail again, so the script is held and
+# the source stays eligible for another tip.
+SCRIPT_LEVEL_CODES = {'AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW', 'NO_SCRIPT_PASSED_NARRATION_CHECKS'}
+SCRIPT_RETRY_MARKERS = ('Narration length', 'SOURCE_TOO_SHORT', 'AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW')
+# Tooling failures say nothing about the footage: retry later, never reject it.
+MAX_NARRATION_ATTEMPTS = 4  # ~2.5 CPU minutes each; keeps the 55-minute job bounded.
+INFRA_CODES = {'ASR_REVIEW_FAILED_WITHOUT_EVIDENCE', 'ASR_REVIEW_PROCESS_FAILED',
+               'ASR_SECONDARY_REVIEW_UNAVAILABLE', 'CHATTERBOX_V3_UNAVAILABLE'}
+
+
+def failure_status(code, controlled, local_cap):
+    """Durable candidate status and retry delay (seconds) after a failure."""
+    if code in INFRA_CODES:
+        return 'RETRYABLE', 3600
+    if controlled:
+        return 'REJECTED', 0
+    return 'RETRYABLE', 0 if local_cap else 6*3600
+
+
+def settled(prior, repair):
+    """Already queued or genuinely rejected footage is not examined again."""
+    if prior.get('status') == 'QUEUED':
+        return True
+    script_only = prior.get('error') in SCRIPT_LEVEL_CODES
+    return prior.get('status') == 'REJECTED' and not repair and not script_only
+
+
+def hold_script(ledger, idea, exc, now=None):
+    held = ledger.setdefault('script_holds', {})
+    held[script_sha(idea[2])] = {'concept': idea[0], 'reason': str(exc)[:200],
+        'asr_mismatches': getattr(exc, 'asr_mismatches', None),
+        'at': (now or dt.datetime.now(dt.timezone.utc)).isoformat(),
+        'note': 'Deterministic narration failed this exact script; edit the script to retry.'}
+
+
 def fits_30s(lines):
     words = sum(len(str(line).split()) for line in lines)
     return SCRIPT_WORDS_30S[0] <= words <= SCRIPT_WORDS_30S[1]
 
 
-def scripts(pool, queue, state, reserved_topics=()):
+def scripts(pool, queue, state, reserved_topics=(), holds=()):
     from editorial_topics import ideas, BY_ID, matches_visual
     family = pool[0]['visual_review']['family']
     captions = [c for x in pool for c in x['visual_review']['captions']]
     result = []
     for concept, _, lines in ideas(queue, state, family, captions):
         if concept[6:] in reserved_topics: continue
-        if not fits_30s(lines): continue
+        if not fits_30s(lines) or script_sha(lines) in holds: continue
         tip = BY_ID[concept[6:]]
         # A shared family is insufficient: use only sources that support this
         # exact tip, preserving the other approved sources for future work.
@@ -401,6 +437,7 @@ def run(stage=False, soon=False, limit=2):
     render.OUT.mkdir(parents=True, exist_ok=True)
     reviewer = None
     pools, outputs, examined = {}, [], 0
+    narration_attempts = 0
     wan_plan = read_json(ROOT/'experimental81/wan104_inventory.json', {})
     reserved_topics = {wan_plan['editorial_id']} if wan_plan.get('editorial_id') else set()
     records = candidate_records(inbox, cache)
@@ -420,7 +457,7 @@ def run(stage=False, soon=False, limit=2):
         key = candidate['url']
         prior = ledger['candidates'].get(key, {})
         repair = repaired_context(prior, candidate)
-        if prior.get('status') == 'QUEUED' or prior.get('status') == 'REJECTED' and not repair:
+        if settled(prior, repair):
             continue
         known_rights = read_json(RIGHTS_CACHE, {'sources': {}})['sources']
         new_evidence = prior.get('error_type') == 'HTTPError' and (key in known_rights or bool(os.getenv('PIXABAY_API_KEY')))
@@ -511,7 +548,7 @@ def run(stage=False, soon=False, limit=2):
                     shutil.copyfile(src, dest)
                 if hashlib.sha256(dest.read_bytes()).hexdigest() != record['sha256']:
                     raise ValueError('RENDER_SOURCE_COPY_HASH_MISMATCH')
-            if not scripts(pool, queue, state, reserved_topics):
+            if not scripts(pool, queue, state, reserved_topics, ledger.get('script_holds', {})):
                 entry.update(status='ACCEPTED_AWAITING_NEW_EDITORIAL', editorial_hold='NO_COHERENT_NOVEL_TIP')
                 pools[review['family']] = []
                 continue
@@ -520,16 +557,25 @@ def run(stage=False, soon=False, limit=2):
             reviewer = None  # Free 500M reviewer before the isolated 5GB TTS worker.
             import gc
             gc.collect()
-            for idea in scripts(pool, queue, state, reserved_topics)[:3]:
+            budget = min(3, MAX_NARRATION_ATTEMPTS - narration_attempts)
+            if budget <= 0:
+                print('NARRATION_ATTEMPT_BUDGET_REACHED; remaining sources stay eligible', flush=True)
+                break
+            for idea in scripts(pool, queue, state, reserved_topics, ledger.get('script_holds', {}))[:budget]:
                 post_id, when = choose_slot(queue, state, dt.datetime.now(dt.timezone.utc), soon and not outputs)
+                narration_attempts += 1
                 try:
                     video, quality = render_with_voice_fallback(idea, post_id)
                     break
                 except ValueError as exc:
-                    if not any(t in str(exc) for t in ('Narration length', 'SOURCE_TOO_SHORT')):
+                    if not any(t in str(exc) for t in SCRIPT_RETRY_MARKERS):
                         raise
+                    if 'SOURCE_TOO_SHORT' not in str(exc):
+                        hold_script(ledger, idea, exc)
                     failure = exc
             else:
+                if failure is not None and 'SOURCE_TOO_SHORT' not in str(failure):
+                    raise ValueError('NO_SCRIPT_PASSED_NARRATION_CHECKS')
                 raise failure or ValueError('NO_VALID_NARRATION_PLAN')
             motion(video)
             used_pool = [x for x in pool if x['record']['id'] in idea[1]]
@@ -577,11 +623,17 @@ def run(stage=False, soon=False, limit=2):
             sampled = read_json(review_path, {}) if review_path.exists() else {}
             if sampled.get('source_sha256') and sampled['source_sha256'] == entry.get('source_sha256'):
                 entry['visual_review'] = sampled
-            entry.update({'status': 'REJECTED' if controlled else 'RETRYABLE',
+            if code in SCRIPT_LEVEL_CODES:
+                # The footage passed its gates; only the tip's narration failed.
+                entry.update(status='ACCEPTED_AWAITING_NEW_EDITORIAL', editorial_hold=code)
+                print('AUTONOMOUS_SCRIPT_HELD='+candidate['provider_id']+'; REASON='+code)
+                continue
+            status, delay = failure_status(code, controlled, local_cap)
+            entry.update({'status': status,
                 'error': code, 'error_type': type(exc).__name__,
                 'error_stage': phase,
                 'http_status': getattr(exc, 'code', None),
-                'retry_after': time.time()+6*3600 if not controlled and not local_cap else 0})
+                'retry_after': time.time()+delay if delay else 0})
             print('AUTONOMOUS_CANDIDATE_HELD='+candidate['provider_id']+'; REASON='+code)
         finally:
             if stage:

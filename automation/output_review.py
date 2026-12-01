@@ -26,7 +26,15 @@ def review(folder, lines, timings, duration):
         audio['independent_confirmation']=evidence
         audio['audio_content_verified']=evidence['decision']['audio_content_verified']
         if not audio['audio_content_verified']:
-            raise ValueError('AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW')
+            # Observable evidence for the script hold; the script and the synthetic
+            # speech transcript carry no secrets. Neither transcript is ground truth.
+            summary={'primary':audio.get('mismatches',[])[:8],
+                     'secondary':(evidence.get('secondary') or {}).get('mismatches',[])[:8],
+                     'primary_transcript':str(audio.get('transcript',''))[:500]}
+            print('ASR_MISMATCHES='+json.dumps(summary,ensure_ascii=False),flush=True)
+            error=ValueError('AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW')
+            error.asr_mismatches=summary
+            raise error
     from caption_layout import layout
     if not timings or any(start<0 or end>duration+.01 or end<=start for start,end,text in timings):
         raise ValueError('CAPTION_TIMING_INVALID')
