@@ -43,9 +43,14 @@ def fetch(url):
 
 def browser_fetch(url):
     """Ordinary public rendering for JavaScript pages; no login, no challenge solving."""
+    import shutil
     from playwright.sync_api import sync_playwright
+    executable = next((shutil.which(x) for x in ('google-chrome', 'chromium', 'chromium-browser') if shutil.which(x)), None)
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=['--no-sandbox'])
+        options = {'headless': True, 'args': ['--no-sandbox']}
+        if executable:
+            options['executable_path'] = executable  # Runner image browser (ubuntu 26.04).
+        browser = p.chromium.launch(**options)
         try:
             page = browser.new_page()
             page.goto(url, wait_until='networkidle', timeout=60000)
