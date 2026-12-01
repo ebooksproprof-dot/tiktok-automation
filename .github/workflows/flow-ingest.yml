@@ -1,0 +1,64 @@
+name: CasaSemEsforco Flow Episode Ingest
+# Primary source since 2026-12-01 (owner decision): Google Flow/Veo episodes
+# delivered by the owner's Chrome agent to Drive casasemesforco-flow/entrada/.
+# Free tools only (service account, ffmpeg, tesseract, faster-whisper on CPU).
+on:
+  schedule:
+    - cron: '41 */3 * * *'  # Every 3 h; GitHub may delay scheduled runs.
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: casasemesforco-flow-ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free video, OCR and speech tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core tesseract-ocr tesseract-ocr-por
+          python -m pip install 'Pillow==12.3.0' 'numpy==1.26.4' 'google-auth==2.38.0' 'requests==2.32.3' 'playwright==1.51.0'
+          python -m playwright install --with-deps chromium
+          python -m venv "$RUNNER_TEMP/casasem-asr"
+          "$RUNNER_TEMP/casasem-asr/bin/pip" install 'faster-whisper==1.2.1'
+          echo "ASR_PYTHON=$RUNNER_TEMP/casasem-asr/bin/python" >> "$GITHUB_ENV"
+      - name: Test publishing safeguards
+        env:
+          GITHUB_STEP_SUMMARY: ""
+        run: python -m unittest discover -s automation/tests
+      - name: Serialize shared state without cancelling other workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python automation/cloud_lease.py
+          git pull --ff-only origin main
+      - name: Ingest Flow episodes (validate, assemble, queue; never deletes Drive files)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          FLOW_DRIVE_FOLDER_ID: ${{ vars.FLOW_DRIVE_FOLDER_ID }}
+          MEDIA_STORAGE: release
+        run: python automation/flow_ingest.py
+      - name: Persist current Google Flow rights evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add automation/flow_rights.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m 'Refresh Google Flow rights evidence'
+          python automation/persist_main.py
+      - name: Release shared state lease
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/cloud_lease.py --release

@@ -37,5 +37,16 @@
     "engine_name": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
     "inference_sha256": "fb4f36ba2e417d97995114de204919b4a0b10b0e7f2f2b87577a8af09ad21351",
     "scope": "Female Brazilian identity, naturalness and clarity; episode content still independently validated"
+  },
+  "approved_sources": {
+    "google_flow_veo": {
+      "status": "APPROVED",
+      "decided_at": "2026-12-01",
+      "origin": "decisão escrita do dono no chat, 01/12/2026",
+      "approval_basis": "owner_written_decision",
+      "scope": "Narração PT-BR gerada pelo Veo dentro dos episódios do Google Flow (4 cenas de 8 s). Não autoriza outra voz nem substitui Lara no pipeline atual.",
+      "listening_receipt": null,
+      "note": "Decisão escrita sem amostra vinculada por hash; cada episódio ainda passa por transcrição, idioma PT-BR e comparação com o roteiro."
+    }
   }
 }

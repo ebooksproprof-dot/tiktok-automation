@@ -33,6 +33,14 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
   e do MP4. Reprovações explícitas em `photoreal_reviews.json`/`editorial_decisions.json`
   sempre prevalecem; ampliação acima da definição nativa nunca é aprovada automaticamente.
   Teste de resolução ≠ avaliação visual; não chamar recibo automático de revisão humana.
+- **Google Flow é a fonte principal (decisão escrita do dono, 01/12/2026)**: episódios de 4 cenas de
+  8 s com narração PT-BR do Veo, entregues no Drive `casasemesforco-flow/entrada/`. A narração do
+  Veo está aprovada **só** para esses episódios (`voice_identity.json > approved_sources.google_flow_veo`).
+  Ampliação abaixo de 1080×1920 fica `HELD_UPSCALE_DECISION` enquanto `flow_upscale_allowed=false`;
+  sem evidência vigente de uso comercial, `HELD_FLOW_RIGHTS_UNVERIFIED`. O pipeline de filmagem
+  licenciada + Lara continua como reserva. Formato: `docs/FLOW_EPISODE_FORMAT.md`;
+  credencial: `docs/FLOW_SETUP.md` (secret `GDRIVE_SERVICE_ACCOUNT_JSON`).
+- Sem teto de MB nos vídeos (decisão do dono, 01/12/2026); só o piso de 100 KB contra arquivo vazio.
 - Não publicar material reprovado, repetitivo, sem voz aprovada ou com hash alterado.
 - Workflow verde ≠ geração ≠ aprovação ≠ agendamento ≠ publicação. Publicação só conta
   com `publicly_verified: true` em `automation/state.json`.
@@ -54,12 +62,13 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 | Montagem | `experimental81/render.py`, `render_daily.py`, `caption_layout.py`, `caption_alignment.py`, `media_quality.py` |
 | Contrato de saída | `mission14_policy.require_output` (voz aprovada + recibo fotorrealista + 30 s) |
 | Episódio revisado → fila | `reviewed_episode_stage.py`, `mission15_stage.register_output` |
-| Produção automática | `autonomous_production.py`, `stock_runner.py`, `video_stock.py` |
+| **Google Flow (principal)** | `flow_ingest.py` (orquestra), `flow_drive.py`, `flow_episode.py`, `flow_validate.py`, `flow_asr.py`, `flow_assemble.py`, `flow_rights.py`, inventário `flow_inventory.json` |
+| Produção automática (reserva) | `autonomous_production.py`, `stock_runner.py`, `video_stock.py` |
 | Publicação | `buffer_runner.py` (rota ativa), `buffer_quota.py`, `tiktok_runner.py` (comum/legado) |
 | Estado durável (CAS via API GitHub) | `queue.json`, `state.json`, `production_state.json`, `video_stock.json`, `cloud_lease.py`, `persist_main.py` |
 | Monitoramento | `operational_health.py` → `operational_health.json`, `operational_audit.py`, `notify_failure.py` |
 
-Workflows (`.github/workflows/`): `casasemesforco-daily.yml` (produção),
+Workflows (`.github/workflows/`): `flow-ingest.yml` (Flow, a cada 3 h), `casasemesforco-daily.yml` (produção de reserva),
 `video-stock.yml` (monitor de estoque), `tiktok-online-runner.yml` (Buffer),
 `acquire-media.yml` (Pixabay/Wikimedia/Pexels), `mission16-wan.yml` (1 cena Wan/execução),
 `mission15-approve-identity.yml` (aprovação de voz pelo dono) →
@@ -70,7 +79,7 @@ evite editar arquivos de estado à mão em branches de longa duração.
 ## Comandos
 
 ```bash
-python -m unittest discover -s automation/tests -v          # suíte completa (548 em 01/12/2026)
+python -m unittest discover -s automation/tests -v          # suíte completa; só integrar com saída 0
 cd automation && python reviewed_episode_stage.py \
   --pack resume-20261130-evidence/episode --audit-only      # auditoria somente leitura do fogão
 cd automation && python operational_health.py               # recalcula operational_health.json (escreve!)

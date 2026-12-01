@@ -18,9 +18,43 @@ def allowed_slot(when, reservations):
                for end in times if when<=end<when+dt.timedelta(days=7))
 
 
+FLOW_ORIGIN = 'google_flow_veo'
+FLOW_MISSION = 'flow-1'
+FLOW_VOICE = 'google-flow-veo'
+
+
+def require_flow_output(quality):
+    """Google Flow episodes: Veo narration approved by the owner (2026-12-01)."""
+    from chatterbox_v3 import IDENTITY
+    identity = json.loads(IDENTITY.read_text())
+    source = (identity.get('approved_sources') or {}).get(FLOW_ORIGIN) or {}
+    if source.get('status') != 'APPROVED' or not source.get('origin'):
+        raise ValueError('FLOW_VEO_VOICE_NOT_APPROVED')
+    from photoreal_policy import require_photoreal, POLICY
+    policy = json.loads(POLICY.read_text()).get('google_flow') or {}
+    if policy.get('enabled') is not True:
+        raise ValueError('FLOW_SOURCE_NOT_ENABLED')
+    rights = quality.get('flow_rights') or {}
+    if rights.get('status') != 'VERIFIED' or not rights.get('evidence_sha256'):
+        raise ValueError('HELD_FLOW_RIGHTS_UNVERIFIED')
+    native = quality.get('flow_native_min') or [0, 0]
+    if (native[0] < 1080 or native[1] < 1920) and policy.get('flow_upscale_allowed') is not True:
+        raise ValueError('HELD_UPSCALE_DECISION')
+    require_photoreal(quality)
+    if (quality.get('mission') != FLOW_MISSION or quality.get('voice') != FLOW_VOICE
+            or quality.get('audio_content_verified') is not True
+            or quality.get('full_frame_reviewed') is not True
+            or quality.get('captions_reviewed') is not True
+            or quality.get('technical_pass') is not True
+            or abs(quality.get('duration', 0)-30) > .15):
+        raise ValueError('FLOW_30S_SPEECH_FRAMING_CAPTIONS_REVIEW_REQUIRED')
+
+
 def require_output(quality):
     from photoreal_policy import reject_incompatible
     reject_incompatible(quality)
+    if quality.get('video_origin') == FLOW_ORIGIN:
+        return require_flow_output(quality)
     from chatterbox_v3 import NAME, IDENTITY
     identity = json.loads(IDENTITY.read_text())
     if identity.get('status') != 'APPROVED' or identity.get('perceptual_review_approved') is not True or identity.get('commercial_synthesis_authorized') is not True or not identity.get('rights_evidence') or not identity.get('holder'):
