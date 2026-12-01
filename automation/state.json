@@ -2802,7 +2802,8 @@
       ],
       "scheduled_at": "2026-12-01T10:00:00-03:00",
       "publicly_verified": false,
-      "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying"
+      "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
+      "buffer_post_id": "6b0e1dcdec6227c37e11b2f2"
     }
   },
   "buffer_api_usage": [
@@ -3011,7 +3012,8 @@
     "2026-11-27T21:57:20.162408Z",
     "2026-11-30T23:25:04.140932Z",
     "2026-12-01T01:07:18.408171Z",
-    "2026-12-01T01:07:18.596650Z"
+    "2026-12-01T01:07:18.596650Z",
+    "2026-12-01T01:07:23.518722Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3019,25 +3021,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 148,
-        "reset_at": "2026-12-01T01:22:18.679845Z",
-        "observed_at": "2026-12-01T01:07:18.679845Z"
+        "remaining": 147,
+        "reset_at": "2026-12-01T01:22:20.185250Z",
+        "observed_at": "2026-12-01T01:07:25.185250Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 597,
-        "reset_at": "2026-12-01T23:25:05.679845Z",
-        "observed_at": "2026-12-01T01:07:18.679845Z"
+        "remaining": 596,
+        "reset_at": "2026-12-01T23:25:07.185250Z",
+        "observed_at": "2026-12-01T01:07:25.185250Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 908,
-        "reset_at": "2026-12-17T01:30:14.679845Z",
-        "observed_at": "2026-12-01T01:07:18.679845Z"
+        "remaining": 907,
+        "reset_at": "2026-12-17T01:30:16.185250Z",
+        "observed_at": "2026-12-01T01:07:25.185250Z"
       }
     },
     "consecutive_errors": 0,
