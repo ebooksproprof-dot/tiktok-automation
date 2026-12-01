@@ -60,6 +60,33 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.1 Google Flow como fonte principal — 01/12/2026 (Prompt B do dono)
+
+Decisões escritas do dono no chat: episódios do Google Flow (Veo, plano gratuito, gerados por um
+agente no Chrome) são a fonte principal; 4 cenas de 8 s com narração PT-BR do Veo; essa narração
+está aprovada como voz do canal **para os episódios do Flow** (Lara continua no pipeline atual);
+formato de saída inalterado; sem teto de MB (PR #19).
+
+Implementado (`automation/flow_*.py`, workflow `flow-ingest.yml`, testes `tests/test_flow.py`):
+- Drive por conta de serviço (secret `GDRIVE_SERVICE_ACCOUNT_JSON`), lista `entrada/`, processa só
+  `status: completo` com 4 cenas, move para `processados/`/`reprovados/` com o motivo; nunca apaga.
+- Validação automática por cena (SHA-256, resolução, fps, duração, áudio, congelamento, OCR leve
+  com tesseract, Whisper com detecção de idioma e comparação com a fala do roteiro), originalidade
+  pela política editorial existente, direitos (`flow_rights.json`, coletado no runner).
+- Montagem: corta só trechos sem fala até 30 s, −14 LUFS, legendas do roteiro sincronizadas pela
+  transcrição; recibo automático `flow_generated` (`human_review=false`); contrato
+  `mission14_policy.require_flow_output`; fila/Release/Buffer existentes; runner acionado ao final.
+
+Fatos verificados nesta data:
+- A pasta `casasemesforco-flow` **não existe** no Drive da conta conectada; nenhum episódio real
+  foi entregue ainda. A credencial do Drive ainda não existe nos Secrets.
+- Páginas oficiais do Google (labs.google, support.google.com, policies.google.com) não abrem a
+  partir da sessão do Claude; a busca confirmou só que o Google "won't claim ownership" do conteúdo
+  gerado e que toda saída do Flow tem SynthID. Uso comercial no plano gratuito e marca d'água
+  visível **não confirmados**: o runner coleta as páginas e, sem afirmação oficial nem confirmação
+  do dono, os episódios ficam `HELD_FLOW_RIGHTS_UNVERIFIED`.
+- Resolução do plano gratuito não confirmada (fontes indicam 720p); `flow_upscale_allowed=false`.
+
 ## 1. Ponto de partida verificado
 
 - `main` HEAD: `89c7046ee8423f374dd223501f9967c836f8cf58` (01/12/2026 00:15 UTC, commit de bot

@@ -110,6 +110,7 @@ POLICY = Path(__file__).with_name('owner_review_policy.json')
 AUTOMATED_METHOD = 'automated_cpu_policy_review'
 REAL_PROVIDERS = {'pexels', 'pixabay', 'wikimedia'}
 WAN_PROVIDERS = {'wan104_generated', 'wan16_generated'}
+FLOW_PROVIDERS = {'google_flow_veo'}
 SOURCE_CRITERIA = ('photorealism', 'clarity', 'physical_coherence', 'motion')
 
 
@@ -125,6 +126,7 @@ def source_scope(record):
     provider = record.get('provider')
     if provider in REAL_PROVIDERS: return 'licensed_real_footage'
     if provider in WAN_PROVIDERS: return 'wan_generated'
+    if provider in FLOW_PROVIDERS: return 'flow_generated'
     raise ValueError('AUTOMATED_REVIEW_SOURCE_ORIGIN_UNSUPPORTED')
 
 

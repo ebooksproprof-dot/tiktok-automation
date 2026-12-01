@@ -5,7 +5,8 @@
     "method": "automated_cpu_policy_review",
     "scopes": [
       "licensed_real_footage",
-      "wan_generated"
+      "wan_generated",
+      "flow_generated"
     ],
     "decided_at": "2026-12-01T01:03:00+00:00",
     "decided_by": "Owner ebooksproprof-dot, decision given in the Claude Code chat and recorded by the assistant session",
@@ -22,5 +23,18 @@
     "current": "unmute-lara",
     "decided_at": "2026-12-01T01:03:00+00:00",
     "note": "Owner approved Lara for current use and intends to look for another voice later; a replacement needs commercial rights and a new explicit owner approval."
+  },
+  "google_flow": {
+    "enabled": true,
+    "primary_source": true,
+    "decided_at": "2026-12-01",
+    "decided_by": "decisão escrita do dono no chat, 01/12/2026",
+    "statement": "Episódios gerados no Google Flow (Veo, plano gratuito) por um agente no Chrome passam a ser a fonte principal; 4 cenas de 8 s com narração PT-BR do Veo; validação automática sem revisão humana.",
+    "flow_upscale_allowed": false,
+    "flow_upscale_note": "Pendente de decisão do dono. Enquanto false, episódio com resolução nativa abaixo de 1080x1920 fica HELD_UPSCALE_DECISION e não é publicado.",
+    "commercial_use_confirmed_by_owner": false,
+    "commercial_use_note": "Direitos comerciais exigem evidência oficial vigente (consultada no runner) ou confirmação explícita do dono; sem isso o episódio fica HELD_FLOW_RIGHTS_UNVERIFIED.",
+    "loudness_lufs": -14,
+    "fallback_pipeline": "filmagem licenciada + Lara (autonomous_production) continua como reserva"
   }
 }
