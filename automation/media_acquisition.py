@@ -410,7 +410,7 @@ def run():
     folder = ROOT.parent/'tmp'/'media-inbox'
     folder.mkdir(parents=True, exist_ok=True)
     acquired, attempts = 0, 0
-    skipped_known, skipped_cooldown = 0, 0
+    skipped_known, skipped_cooldown, skipped_semantic = 0, 0, 0
     known = {x['provider'] + ':' + x['provider_id'] for x in inbox['items']}
     if automatic and 'wikimedia' in providers:
         providers['wikimedia'].allow_full_frame = True
@@ -459,6 +459,7 @@ def run():
                     if automatic and name == 'pixabay':
                         from semantic_review import nominate
                         if not nominate(record):
+                            skipped_semantic += 1  # Visible: not a rights or download rejection.
                             continue
                     identity = name + ':' + record['provider_id']
                     if identity in known:
@@ -503,6 +504,7 @@ def run():
         inbox['last_run'] = dict(at=now, acquired=acquired, rejected=len(errors),
                                 download_attempts=attempts, skipped_known=skipped_known,
                                 skipped_cooldown=skipped_cooldown,
+                                skipped_semantic_nomination=skipped_semantic,
                                 diagnostics=diagnostics, editorial_approved=0,
                                 query_plan=[query for _, query, _ in selected_topics],
                                 query_bank_size=len(discovery_bank() if automatic else TOPICS),
@@ -518,6 +520,8 @@ def run():
         review_folder.mkdir(parents=True, exist_ok=True)
         (review_folder/'CREDITS.txt').write_text(credits(inbox['items']))
     print(f'ACQUIRED={acquired}; REJECTED={len(errors)}; EDITORIAL_APPROVED=0')
+    print(f'SKIPPED_KNOWN={skipped_known}; SKIPPED_COOLDOWN={skipped_cooldown}; '
+          f'SKIPPED_SEMANTIC_NOMINATION={skipped_semantic}')
     from editorial_drafts import main as draft_from_media
     draft_from_media(ROOT)
     if not acquired:

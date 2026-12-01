@@ -98,6 +98,12 @@ def register_output(post,token):
     old=outputs.get(post['id'])
     if old:
         if old['sha256']!=post['quality']['sha256']:raise ValueError('DURABLE_EPISODE_HASH_CHANGED')
+        if (old.get('status')=='QUEUED' and old.get('publicly_verified') is not True
+                and post.get('schedule_recovery') and old.get('scheduled_at')!=post['scheduled_at']):
+            # Mirror a pre-submission reslot; reconciled receipts never change.
+            old.setdefault('original_scheduled_at',old.get('scheduled_at'))
+            old.update(scheduled_at=post['scheduled_at'],schedule_recovery=post['schedule_recovery'])
+            store.save(ledger,revision)
         return  # Never downgrade an already reconciled publication receipt.
     outputs[post['id']]={'status':'QUEUED','sha256':post['quality']['sha256'],
         'scheduled_at':post['scheduled_at'],'origin_draft_id':post.get('origin_draft_id',DRAFT_ID),'publicly_verified':False}
