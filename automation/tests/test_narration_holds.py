@@ -118,5 +118,16 @@ class FinalReviewFailures(unittest.TestCase):
         self.assertTrue(photoreal_policy.automated_video_checks(validated)['motion'])
 
 
+class HookOverlayText(unittest.TestCase):
+    def test_hook_lines_are_drawn_without_newline_glyphs(self):
+        from composition_style import overlay
+        with tempfile.TemporaryDirectory() as folder:
+            filters = overlay(Path(folder), 'Você puxa o livro pela parte de cima?', 30)
+            files = sorted(Path(folder).glob('hook-v4-*.txt'))
+            self.assertEqual([f.read_text(encoding='utf8') for f in files], ['Você puxa o livro pela parte', 'de cima?'])
+            self.assertFalse(any('\n' in f.read_text(encoding='utf8') for f in files))
+            self.assertEqual(sum(f.startswith('drawtext=') for f in filters), 2)
+
+
 if __name__ == '__main__':
     unittest.main()
