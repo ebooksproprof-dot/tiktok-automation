@@ -10,17 +10,19 @@
   },
   "last_run": {
     "additional_paid_services_enabled": false,
-    "at": "2026-12-01T16:10:13.861036Z",
-    "channel_verified": null,
-    "cloud_probe": null,
+    "at": "2026-12-01T18:12:42.681100Z",
+    "channel_verified": true,
+    "cloud_probe": {
+      "cloud_readback": true,
+      "publication_attempted": false,
+      "stale_writer_rejected": true
+    },
     "generation_enabled": true,
     "legacy_inventory_preserved": 0,
     "mode": "AUTOMATIC_LICENSED_STOCK",
     "refill": {
       "publication_ids": [],
-      "status": "DISPATCHED",
-      "target_workflow": "casasemesforco-daily.yml",
-      "trigger": "LOW_STOCK_MAINTENANCE"
+      "status": "CHECK_ONLY"
     },
     "stock": {
       "held_ids": [],
