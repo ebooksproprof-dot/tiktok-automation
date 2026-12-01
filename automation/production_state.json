@@ -6401,13 +6401,83 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1795658646.753782
+        },
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 1795744051.5444367
         }
       ],
+      "photoreal_source": {
+        "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T01:38:01.963109+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "f146c3c7b3c58291e050bf8b6bc6f8ded785f00e733d6ea7f39e8d2e83bf6241",
+            "6d23860c15abe6fede7ac92d43dc74147344969af0854f02c1179171116c6864",
+            "5d7a677140aab470965eb40c5e8d98de9fb6df43d2bfd71ecfea9bd8b1b013ba"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 6.92,
+          "sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "The image shows a shelf containing various items. The shelf appears to be metallic and has a rectangular shape. On the shelf, there are several blue binders. The binders are of different sizes and shapes, suggesting they might be used for",
+          "The image shows a store shelf with a blue sign with a white circle and the letter \"O\" inside it. The sign is positioned at the top of the shelf, and the shelf appears to be part of a larger display area. The",
+          "The image shows a shelf containing various books. The books are arranged in a way that suggests they are neatly stacked. The topmost books are predominantly black with white text, which might be the title or author of the book. Below these,"
+        ]
+      },
       "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "ValueError",
+      "error_type": "CalledProcessError",
       "error_stage": "render",
       "http_status": null,
-      "retry_after": 1795744051.5444367
+      "retry_after": 1796110743.7106297
     },
     "https://cdn.pixabay.com/video/2016/02/29/2348-157269986_large.mp4": {
       "status": "REJECTED",
@@ -8365,19 +8435,287 @@
     },
     "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4": {
       "status": "RETRYABLE",
+      "hold_history": [
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "TimeoutError",
+          "error_stage": "license",
+          "http_status": null,
+          "retry_after": 1795767203.7758086
+        }
+      ],
+      "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+      "license": {
+        "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+        "source_url": "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-139803/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "e2815131ea52258dc4d5c9002f732bf423fc73d602f30e673155852a9420d4b1",
+        "author": "Sang_Soi",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T01:29:36.357422+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "e2815131ea52258dc4d5c9002f732bf423fc73d602f30e673155852a9420d4b1",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 13.99
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "A person is sitting at a desk writing something with a pencil.",
+          "A person is writing in a book with a pencil.",
+          "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
+        ],
+        "frame_sha256": [
+          "0a86140b84ea4e64a02eb0d6ee076c6e92fab25aec72f8ff754aa70968cca5f1",
+          "79153d1b40d2f55436f6c2aaa4bc586e0f836bc21bdbdb3a2abfdc9be3dc29f8",
+          "a02faf96d22c073fd02c7b8c445ff0a7e51d214a6883f1c1fa8cf1696788c361"
+        ],
+        "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 68.064,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T01:30:49.411903+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "0a86140b84ea4e64a02eb0d6ee076c6e92fab25aec72f8ff754aa70968cca5f1",
+            "79153d1b40d2f55436f6c2aaa4bc586e0f836bc21bdbdb3a2abfdc9be3dc29f8",
+            "a02faf96d22c073fd02c7b8c445ff0a7e51d214a6883f1c1fa8cf1696788c361"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 17.535,
+          "sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "A person is sitting at a desk writing something with a pencil.",
+          "A person is writing in a book with a pencil.",
+          "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
+        ]
+      },
       "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "TimeoutError",
-      "error_stage": "license",
+      "error_type": "CalledProcessError",
+      "error_stage": "render",
       "http_status": null,
-      "retry_after": 1795767203.7758086
+      "retry_after": 1796110535.8120651
     },
     "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4": {
       "status": "RETRYABLE",
+      "hold_history": [
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "TimeoutError",
+          "error_stage": "license",
+          "http_status": null,
+          "retry_after": 1795767244.6744971
+        }
+      ],
+      "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+      "license": {
+        "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+        "source_url": "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-139801/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "b835107ef6be98809a487acd79e4d7e432384cc38c479b7b8aa70184c7ab676a",
+        "author": "Sang_Soi",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T01:35:47.422490+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "b835107ef6be98809a487acd79e4d7e432384cc38c479b7b8aa70184c7ab676a",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 13.99
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "A person is sitting at a desk reading a book. The person is wearing a grey shirt and has short black hair. The book is open and the person is holding a pen.",
+          "A person is sitting at a desk writing something.",
+          "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
+        ],
+        "frame_sha256": [
+          "206a12c957be3c767c8daf30dfd0a24b471db9e45f6db0014cc2119a38d956fc",
+          "21879449da3cb10668ea244677ef096fcff6132cafbce621cc2d5b8e9daf440e",
+          "8883bc0c318fe8c135ce90d5353a2fa6264fe0079761f6569cceeec55c4c9107"
+        ],
+        "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 68.051,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T01:37:00.252883+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "206a12c957be3c767c8daf30dfd0a24b471db9e45f6db0014cc2119a38d956fc",
+            "21879449da3cb10668ea244677ef096fcff6132cafbce621cc2d5b8e9daf440e",
+            "8883bc0c318fe8c135ce90d5353a2fa6264fe0079761f6569cceeec55c4c9107"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 15.018333,
+          "sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "A person is sitting at a desk reading a book. The person is wearing a grey shirt and has short black hair. The book is open and the person is holding a pen.",
+          "A person is sitting at a desk writing something.",
+          "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
+        ]
+      },
       "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "TimeoutError",
-      "error_stage": "license",
+      "error_type": "CalledProcessError",
+      "error_stage": "render",
       "http_status": null,
-      "retry_after": 1795767244.6744971
+      "retry_after": 1796110675.675552
     },
     "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
       "status": "REJECTED",
@@ -8450,6 +8788,332 @@
       "error_stage": "license",
       "http_status": null,
       "retry_after": 1796109689.411565
+    },
+    "https://cdn.pixabay.com/video/2024/06/03/215189_large.mp4": {
+      "status": "REJECTED",
+      "source_sha256": "976d5ae400e8a8f4cb6f21c6415f0bacb544b1a5897b8240b7f5e3152e5906ae",
+      "license": {
+        "source_sha256": "976d5ae400e8a8f4cb6f21c6415f0bacb544b1a5897b8240b7f5e3152e5906ae",
+        "source_url": "https://cdn.pixabay.com/video/2024/06/03/215189_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-215189/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "df38ff64b94fdb61340c5c35b7bbd1dace8a5afa009fb125c5ae5f9549e7546c",
+        "author": "conte_public",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T01:25:12.229682+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "df38ff64b94fdb61340c5c35b7bbd1dace8a5afa009fb125c5ae5f9549e7546c",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 13.99
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "A man wearing glasses is sitting in front of a laptop. He is looking at the screen.",
+          "The man is wearing glasses and has a beard. He is leaning over a laptop.",
+          "The man is wearing glasses. He has his chin resting on his hand. He is looking at a laptop."
+        ],
+        "frame_sha256": [
+          "098693a5ab750bd36af66f2c851cb4493a855f473d99dec08b1338614df8bd73",
+          "ad39660c51f8cce1cc6fe711183d3719bf36628aa6c98399eda2a6f5043d6219",
+          "4a81ed5ce2a9dc4a1beee69bcd607a7305f2c645a64d85517fbadd2585b3cf2f"
+        ],
+        "source_sha256": "976d5ae400e8a8f4cb6f21c6415f0bacb544b1a5897b8240b7f5e3152e5906ae",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": false,
+        "review_seconds": 69.022,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "error": "PORTRAIT_VISUAL_CONTEXT_REJECTED",
+      "error_type": "ValueError",
+      "error_stage": "semantic_review",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4": {
+      "status": "ACCEPTED",
+      "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
+      "license": {
+        "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
+        "source_url": "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4",
+        "source_page": "https://pixabay.com/videos/id-215473/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "7ba0f2a5fcf9da5035215eff1ab7848fd95f697f602bef957c886cda8839b8e0",
+        "author": "Vacampbe",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T01:26:50.096483+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "7ba0f2a5fcf9da5035215eff1ab7848fd95f697f602bef957c886cda8839b8e0",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 13.99
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "A person is pointing their finger at a book on a shelf.",
+          "A person is pointing at a book with a pink and white cover. The book is titled \"TROIS SENTINELS\". The book is in a library shelf.",
+          "The image shows a shelf containing a variety of books. The books are arranged in a neat and orderly fashion, with each book occupying its own vertical space within the shelf. The shelf is made of a light-colored material, possibly wood,"
+        ],
+        "frame_sha256": [
+          "4c86b3d8ede858de25c9e48cac95eddddb42be7c49dc616be4e314a88ac884f7",
+          "06c433b227251edce7e23b106e65398dc5bc94428146be1f4313852703d99032",
+          "1e8aeb893cde39a5368f3abdd75f07c5d62eacadde764d312b0f10c1e524550e"
+        ],
+        "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 69.791,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T01:28:00.872938+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          1080,
+          2048
+        ],
+        "portrait_crop": [
+          0,
+          64,
+          1080,
+          1920
+        ],
+        "definition": {
+          "native_crop_width": 1080,
+          "native_crop_height": 1920,
+          "upscale_factor": 1.0,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "4c86b3d8ede858de25c9e48cac95eddddb42be7c49dc616be4e314a88ac884f7",
+            "06c433b227251edce7e23b106e65398dc5bc94428146be1f4313852703d99032",
+            "1e8aeb893cde39a5368f3abdd75f07c5d62eacadde764d312b0f10c1e524550e"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 1080,
+          "height": 2048,
+          "duration": 16.8,
+          "sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "A person is pointing their finger at a book on a shelf.",
+          "A person is pointing at a book with a pink and white cover. The book is titled \"TROIS SENTINELS\". The book is in a library shelf.",
+          "The image shows a shelf containing a variety of books. The books are arranged in a neat and orderly fashion, with each book occupying its own vertical space within the shelf. The shelf is made of a light-colored material, possibly wood,"
+        ]
+      }
+    },
+    "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
+      "status": "ACCEPTED",
+      "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
+      "license": {
+        "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
+        "source_url": "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-41505/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "15c87449337973150e1f15ac3ef34cc0002258613620bfa06ffa70df3d57faf7",
+        "author": "AlexKopeykin",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T01:28:07.040456+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "15c87449337973150e1f15ac3ef34cc0002258613620bfa06ffa70df3d57faf7",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 13.99
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some with titles that are not entirely clear. The bookshelf is positioned against a wall, and there are some plants",
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some with titles like \"The Great Gatsby\" and \"The Catcher in the Rye.\" The books are arranged",
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some that are labeled as \"Dover Children's Books.\" The books are arranged in a somewhat organized manner, with"
+        ],
+        "frame_sha256": [
+          "c11c855ce816cc47033552035bb7bec66e84dd069fec4f39c08062bda3d7cfd5",
+          "bdb55e999f40d2c760f6f3f7a525b9b124bdc07729b687e4b715ffb729f0fc4c",
+          "350ff4827bbf6b7d4bc9d0c0366dd03517c4208400e91e7bce3748912bca47bb"
+        ],
+        "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 73.653,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T01:29:22.978668+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "c11c855ce816cc47033552035bb7bec66e84dd069fec4f39c08062bda3d7cfd5",
+            "bdb55e999f40d2c760f6f3f7a525b9b124bdc07729b687e4b715ffb729f0fc4c",
+            "350ff4827bbf6b7d4bc9d0c0366dd03517c4208400e91e7bce3748912bca47bb"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 10.24,
+          "sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some with titles that are not entirely clear. The bookshelf is positioned against a wall, and there are some plants",
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some with titles like \"The Great Gatsby\" and \"The Catcher in the Rye.\" The books are arranged",
+          "The image shows a glass window with a blurred view of a bookshelf. The bookshelf is filled with various books, including some that are labeled as \"Dover Children's Books.\" The books are arranged in a somewhat organized manner, with"
+        ]
+      }
     }
   },
   "outputs": {
