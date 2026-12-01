@@ -19,6 +19,19 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   de ampliação, e não há montador automático de cenas Wan em episódios. Próximo trabalho.
 - Oferta de fontes: o Pexels (vertical 4K) exige o secret gratuito `PEXELS_API_KEY`; a ordem
   padrão agora é `pexels,pixabay,wikimedia`.
+- Bloqueios da produção automática encontrados em execuções reais e corrigidos (PRs #7–#9):
+  1. `acquire-media.yml` rodava em push de qualquer branch e `persist_main.py` empurrava `HEAD:main`
+     (agora só `main`).
+  2. Termos do Pixabay: a renovação semanal expira a partir do runner (~90 s por candidato);
+     os últimos termos verificados valem até 30 dias, com marcação, e a renovação é tentada
+     uma vez por processo. A verificação por ativo na API não mudou.
+  3. Fontes 1920×1080 eram baixadas só para falhar no recorte; agora são puladas pela geometria.
+     Fontes 4K largas usam o recorte central 9:16 sem ampliação, após o recibo automático.
+  4. Nenhum roteiro do catálogo cabia em 30 s com Lara (~2 palavras/s). 37 tópicos disponíveis
+     foram reescritos (56–64 palavras, `script_format=30s-lara-v1`, original em
+     `legacy_script_lines`); `fits_30s` evita síntese inútil.
+- Cadência: depois do fogão (01/12 10h), o próximo horário permitido é 03/12 10h BRT
+  (48 h); no máximo 3 em 7 dias móveis.
 
 ## 1. Ponto de partida verificado
 
