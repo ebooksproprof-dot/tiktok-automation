@@ -18,12 +18,18 @@ def overlay(folder, hook, duration):
     lines = textwrap.wrap(hook, width=29, break_long_words=False)
     if not 1 <= len(lines) <= 2 or any(len(line)>29 for line in lines):
         return []  # Do not truncate meaning or draw overflowing headlines.
-    title = folder/'hook-v4.txt'
-    title.write_text('\n'.join(lines), encoding='utf8')
     font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    # One drawtext per line: FFmpeg's shaped drawtext renders a newline inside a
+    # textfile as a visible .notdef box (seen as "parte□" in casasem-2026-12-03-1).
+    texts = []
+    for index, line in enumerate(lines):
+        title = folder/f'hook-v4-{index}.txt'
+        title.write_text(line, encoding='utf8')
+        texts.append(f'drawtext=fontfile={font}:textfile={title}:fontsize=43:fontcolor=0x8EF0D0:'
+                     f'x=(w-text_w)/2:y={290+index*54}:enable=lt(t\\,3)')
     return [
         'drawbox=x=54:y=265:w=972:h=140:color=black@0.70:t=fill:enable=lt(t\\,3)',
-        f'drawtext=fontfile={font}:textfile={title}:fontsize=43:fontcolor=0x8EF0D0:x=(w-text_w)/2:y=290:enable=lt(t\\,3)',
+        *texts,
         'drawbox=x=54:y=1480:w=972:h=8:color=white@0.28:t=fill',
         f'drawbox=x=54:y=1480:w=972:h=8:color=0x8EF0D0:t=fill:enable=gte(t\\,{duration*.75:.4f})',
     ]
