@@ -16,10 +16,18 @@
       "containers"
     ],
     "script_lines": [
+      "Seu pote fecha torto e a tampa não encaixa?",
+      "Antes de guardar, observe a borda e a tampa com boa iluminação.",
+      "Separe peças rachadas, deformadas ou que não fecham por completo.",
+      "Use somente pares íntegros e compatíveis, e confira se a tampa assenta em toda a volta.",
+      "Assim fica mais fácil encontrar o conjunto certo. Salve esta inspeção para a próxima arrumação."
+    ],
+    "legacy_script_lines": [
       "Pote fecha torto?",
       "Observe a borda e a tampa antes de guardar. Separe peças rachadas ou que não encaixam.",
       "Use somente pares íntegros e compatíveis. Salve esta inspeção."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "escorredor-estavel",
@@ -79,10 +87,18 @@
       "countertop"
     ],
     "script_lines": [
+      "Falta espaço na bancada na hora de cozinhar?",
+      "Antes de começar, reserve uma faixa contínua e livre para o preparo.",
+      "Guarde os aparelhos e os objetos que não participam dessa tarefa.",
+      "Deixe por perto apenas os utensílios que você vai usar e mantenha essa área limpa e seca.",
+      "Com o espaço definido, o preparo fica mais organizado. Salve para testar na próxima refeição."
+    ],
+    "legacy_script_lines": [
       "Falta apoio para preparar comida?",
       "Reserve uma faixa contínua da bancada. Guarde aparelhos que não participam da tarefa.",
       "Deixe apenas o necessário nessa faixa. Salve para testar."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "puxador-laterais",
@@ -100,9 +116,17 @@
     ],
     "script_lines": [
       "O puxador parece limpo só de frente?",
+      "As laterais e a parte de trás também recebem o contato das mãos.",
+      "Use um pano macio com o produto adequado ao acabamento, conforme a orientação do fabricante.",
+      "Passe por todos os lados do puxador e troque para uma parte limpa do pano quando precisar.",
+      "Finalize secando bem a peça. Salve este detalhe para a próxima limpeza."
+    ],
+    "legacy_script_lines": [
+      "O puxador parece limpo só de frente?",
       "As laterais também recebem contato. Passe um pano adequado ao acabamento, conforme o fabricante.",
       "Use uma parte limpa do pano. Salve este detalhe."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "utensilios-peso",
@@ -171,10 +195,18 @@
       "sponge"
     ],
     "script_lines": [
+      "Sua esponja fica parada numa poça na pia?",
+      "Depois do uso, enxágue e retire o excesso de água conforme a orientação do fabricante.",
+      "Deixe a esponja num suporte que permita a drenagem, longe da água acumulada.",
+      "Mantenha esse apoio limpo e troque a esponja quando ela estiver desgastada.",
+      "Esse cuidado simples deixa a pia mais organizada. Salve este ajuste."
+    ],
+    "legacy_script_lines": [
       "Sua esponja fica numa poça?",
       "Após o uso, siga a orientação de lavagem. Um suporte drenado evita deixá-la mergulhada em água.",
       "Mantenha o apoio limpo. Salve este ajuste."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "espelho-fiapos",
@@ -190,10 +222,18 @@
       "mirror"
     ],
     "script_lines": [
+      "Seu pano deixa fiapos no espelho?",
+      "Escolha um pano macio que não solte fibras e use o produto indicado para vidro.",
+      "Passe em movimentos uniformes, sem encharcar a superfície nem as bordas.",
+      "Depois, confira o resultado com uma luz lateral, que revela marcas e fiapos esquecidos.",
+      "Se precisar, troque para uma parte limpa do pano e repasse. Salve esta checagem."
+    ],
+    "legacy_script_lines": [
       "Seu pano espalha fiapos no espelho?",
       "Escolha um pano macio que não solte fibras. Verifique o resultado com luz lateral.",
       "Troque a parte suja do pano. Salve esta checagem."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "torneira-base",
@@ -210,10 +250,18 @@
       "tap"
     ],
     "script_lines": [
+      "A água fica acumulada na base da torneira?",
+      "Depois da limpeza permitida pelo fabricante, observe com atenção a junção com a bancada.",
+      "Esse cantinho costuma reter água e resíduos que passam despercebidos.",
+      "Seque a base e a junção com um pano macio e limpo, sem usar materiais ásperos.",
+      "Repetir esse cuidado ajuda a conservar o acabamento. Salve para a próxima limpeza."
+    ],
+    "legacy_script_lines": [
       "Água acumulada na base da torneira?",
       "Depois da limpeza permitida pelo fabricante, observe a junção com a bancada.",
       "Seque com pano macio e limpo. Salve este acabamento."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "panos-separados",
@@ -230,10 +278,18 @@
       "microfiber"
     ],
     "script_lines": [
+      "O mesmo pano limpa a casa inteira?",
+      "Separe os panos do banheiro dos que são usados na cozinha.",
+      "Use cores ou lugares diferentes para identificar cada grupo sem confusão.",
+      "Guarde os panos limpos longe dos usados e lave cada grupo conforme a etiqueta.",
+      "Com essa separação, cada ambiente recebe o material certo na hora da limpeza. Salve esta organização."
+    ],
+    "legacy_script_lines": [
       "O mesmo pano vai para todo lugar?",
       "Separe os materiais do banheiro dos usados na cozinha. Guarde os limpos longe dos usados.",
       "Defina um lugar para cada grupo. Salve esta separação."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "embalagem-original",
@@ -316,10 +372,18 @@
       "ironing"
     ],
     "script_lines": [
+      "Uma única temperatura serve para toda roupa?",
+      "A etiqueta orienta o cuidado de cada tecido, inclusive a temperatura do ferro.",
+      "Separe as peças em grupos antes de ligar o aparelho.",
+      "Comece pelos tecidos que pedem menos calor e ajuste aos poucos, seguindo o manual do ferro.",
+      "Assim você evita marcas e trabalha numa ordem mais tranquila. Salve esta sequência para a próxima vez."
+    ],
+    "legacy_script_lines": [
       "Uma temperatura serve para toda roupa?",
       "A etiqueta orienta o cuidado de cada tecido. Separe as peças antes de ajustar o ferro.",
       "Respeite também o manual do aparelho. Salve esta ordem."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "toalhas-revezamento",
@@ -338,9 +402,17 @@
     ],
     "script_lines": [
       "Só a toalha de cima sai da pilha?",
+      "Quando as peças recém-lavadas vão para o topo, as de baixo quase nunca são usadas.",
+      "Guarde as toalhas que acabaram de secar atrás ou embaixo das que já estavam prontas.",
+      "Antes de guardar, confira se todas estão completamente secas.",
+      "Com esse revezamento, as peças são usadas de forma mais equilibrada. Salve esta dica para o armário."
+    ],
+    "legacy_script_lines": [
+      "Só a toalha de cima sai da pilha?",
       "Coloque as peças recém-lavadas atrás das que já estavam prontas. Mantenha todas totalmente secas.",
       "Assim o acesso segue uma ordem. Salve o revezamento."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "cabides-formato",
@@ -357,10 +429,18 @@
       "hangers"
     ],
     "script_lines": [
+      "O cabide deixa marca no ombro da roupa?",
+      "Compare o formato do cabide com o tamanho e o caimento da peça.",
+      "Cabides estreitos ou inadequados podem deformar alguns tecidos com o tempo.",
+      "Escolha um apoio que acompanhe os ombros e siga as orientações da etiqueta.",
+      "Pendure a peça centralizada, sem esticar a gola. Salve esta dica antes de arrumar o armário."
+    ],
+    "legacy_script_lines": [
       "O cabide marca o ombro da peça?",
       "Compare o apoio com o formato da roupa. Cabides inadequados podem deformar tecidos.",
       "Siga a orientação da peça. Salve antes de pendurar."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "porta-sem-prender",
@@ -399,10 +479,18 @@
       "socks"
     ],
     "script_lines": [
+      "Meia sem par ocupando espaço na gaveta?",
+      "Na hora de guardar, reúna os pares logo depois de separar a roupa lavada.",
+      "Deixe as meias ainda sem par num espaço separado e fácil de encontrar.",
+      "Na próxima lavagem, confira esse espaço e junte as peças que aparecerem.",
+      "Assim a gaveta fica organizada e você encontra o par certo mais rápido. Salve este método."
+    ],
+    "legacy_script_lines": [
       "Meia sem par ocupa a gaveta?",
       "Reúna os pares antes de guardar. Deixe os itens ainda sem par em um espaço separado.",
       "Revise esse espaço na próxima lavagem. Salve este método."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "gaveta-limite",
@@ -464,11 +552,19 @@
     ],
     "script_lines": [
       "Livros tombando na ponta da prateleira?",
+      "Um apoio adequado mantém os volumes em pé e estáveis na prateleira.",
+      "Antes de instalar, confira a carga permitida pelo móvel.",
+      "Organize os livros sem apertar demais e sem comprimir as capas.",
+      "Assim fica mais fácil retirar cada volume com cuidado e manter a estante em ordem. Salve este cuidado."
+    ],
+    "required_visual_pattern": "\\b(?:bookends?|book\\s+supports?)\\b",
+    "visual_subject": "books held upright by visible bookends on a shelf",
+    "legacy_script_lines": [
+      "Livros tombando na ponta da prateleira?",
       "Um apoio adequado mantém os volumes estáveis. Confira a carga permitida pelo móvel.",
       "Não comprima as capas. Salve este cuidado."
     ],
-    "required_visual_pattern": "\\b(?:bookends?|book\\s+supports?)\\b",
-    "visual_subject": "books held upright by visible bookends on a shelf"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "piso-saida",
@@ -504,9 +600,17 @@
     ],
     "script_lines": [
       "A sujeira escapa antes de chegar à pá?",
+      "Primeiro, reúna os resíduos num pequeno monte, sem espalhar pelo ambiente.",
+      "Aproxime bem a pá do chão e do monte antes de começar a recolher.",
+      "Puxe a sujeira aos poucos, com movimentos curtos, em vez de empurrar pela casa toda.",
+      "Termine essa área antes de avançar para a próxima. Salve esta sequência para a sua faxina."
+    ],
+    "legacy_script_lines": [
+      "A sujeira escapa antes de chegar à pá?",
       "Aproxime a pá do pequeno monte. Recolha aos poucos em vez de empurrar pela casa.",
       "Termine essa área antes de avançar. Salve a sequência."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "superficie-rotulo",
@@ -524,10 +628,18 @@
     ],
     "script_lines": [
       "Esse produto combina com o acabamento?",
+      "Antes de aplicar, leia no rótulo quais superfícies são permitidas.",
+      "A aparência do móvel nem sempre revela o material, e um produto inadequado pode manchar.",
+      "Na dúvida, consulte o fabricante do móvel e o do produto antes de começar.",
+      "Escolher com atenção ajuda a proteger o acabamento por mais tempo. Salve esta checagem."
+    ],
+    "required_visual_pattern": "\\b(?:spray(?:er)?|cleaning|detergent)\\b",
+    "legacy_script_lines": [
+      "Esse produto combina com o acabamento?",
       "Confira no rótulo as superfícies permitidas. A aparência do móvel não identifica seu material.",
       "Consulte o fabricante quando houver dúvida. Salve a checagem."
     ],
-    "required_visual_pattern": "\\b(?:spray(?:er)?|cleaning|detergent)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "pano-particulas",
@@ -544,10 +656,18 @@
       "microfiber"
     ],
     "script_lines": [
+      "Um grão preso no pano pode riscar?",
+      "Antes de passar o pano, observe se há partículas ou resíduos presos nas fibras.",
+      "Se encontrar sujeira, troque por um pano limpo e adequado à superfície.",
+      "Evite materiais ásperos e passe com movimentos leves, sem pressionar demais.",
+      "Esse cuidado ajuda a proteger acabamentos delicados no dia a dia. Salve esta inspeção."
+    ],
+    "legacy_script_lines": [
       "Um grão no pano pode riscar?",
       "Antes de passar, observe se há partículas presas. Troque o pano sujo por um limpo e adequado.",
       "Evite materiais ásperos. Salve a inspeção."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "tampas-sem-empilhar",
@@ -564,10 +684,18 @@
       "lids"
     ],
     "script_lines": [
+      "A tampa certa some no meio da pilha?",
+      "Agrupe as tampas compatíveis num apoio estável, como um organizador ou uma divisória.",
+      "Deixe visível o formato ou o tamanho que identifica cada uma.",
+      "Separe peças trincadas ou deformadas e guarde apenas tampas íntegras.",
+      "Assim fica mais rápido encontrar o par de cada pote na correria. Salve esta disposição."
+    ],
+    "legacy_script_lines": [
       "A tampa certa some na pilha?",
       "Agrupe tampas compatíveis em um apoio estável. Deixe visível o formato que identifica cada uma.",
       "Guarde apenas peças íntegras. Salve essa disposição."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "cestos-passagem",
@@ -584,10 +712,18 @@
       "baskets"
     ],
     "script_lines": [
+      "O cesto de roupa atrapalha a passagem?",
+      "Escolha um lugar de apoio fora da área de circulação da casa.",
+      "Não deixe roupas, alças ou objetos avançando sobre o caminho.",
+      "Se o cesto encher, leve as peças para a lavagem antes que elas transbordem.",
+      "Manter a rota livre deixa o ambiente mais seguro e organizado. Salve este ajuste para a sua rotina."
+    ],
+    "legacy_script_lines": [
       "O cesto bloqueia sua passagem?",
       "Reserve um apoio fora da circulação. Não deixe roupa ou alças avançando sobre o caminho.",
       "Mantenha a rota livre. Salve este ajuste."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "utensilios-cortantes",
@@ -626,9 +762,17 @@
     ],
     "script_lines": [
       "A prateleira está cedendo no meio?",
+      "Esse é um sinal de alerta. Retire a carga com cuidado e segurança.",
+      "Consulte a capacidade do móvel e não acrescente mais peso.",
+      "Verifique os suportes e siga a orientação do fabricante antes de recolocar os itens.",
+      "Distribua melhor o peso e mantenha o que é mais pesado embaixo. Salve este alerta."
+    ],
+    "legacy_script_lines": [
+      "A prateleira está cedendo no meio?",
       "Retire a carga com segurança e consulte a capacidade do móvel. Não acrescente mais peso.",
       "Siga a orientação do fabricante. Salve o sinal de alerta."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "louca-sem-atrito",
@@ -647,11 +791,19 @@
       "dishes"
     ],
     "script_lines": [
+      "Prato delicado raspando em outra peça na pia?",
+      "Durante a lavagem, separe as peças frágeis das mais pesadas.",
+      "O contato entre as bordas pode lascar ou riscar o acabamento de alguns materiais.",
+      "Lave uma peça de cada vez e use apoios adequados no escorredor, sem empilhar.",
+      "Esse cuidado ajuda a conservar a louça por mais tempo. Salve para a próxima lavagem."
+    ],
+    "required_visual_pattern": "\\b(?:plates?|dishes|dish\\s*racks?|drainers?)\\b",
+    "legacy_script_lines": [
       "Prato delicado raspando em outra peça?",
       "Separe as peças frágeis durante a lavagem. O contato entre bordas pode danificar o acabamento.",
       "Use apoios adequados ao material. Salve este cuidado."
     ],
-    "required_visual_pattern": "\\b(?:plates?|dishes|dish\\s*racks?|drainers?)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "panela-resfriar",
@@ -670,6 +822,14 @@
       "pots"
     ],
     "script_lines": [
+      "Panela quente direto na água fria?",
+      "A mudança brusca de temperatura pode danificar alguns materiais e revestimentos.",
+      "Depois de cozinhar, deixe a panela esfriar num apoio estável, com o cabo longe da borda.",
+      "Quando estiver na condição indicada, lave com esponja e produto compatíveis com a peça.",
+      "Cada material tem suas instruções. Salve para consultar antes da próxima lavagem."
+    ],
+    "target_seconds": 30,
+    "legacy_script_lines": [
       "Panela quente direto na água fria? Confira a orientação do fabricante antes.",
       "A mudança brusca de temperatura pode danificar alguns materiais e revestimentos.",
       "Depois de cozinhar, desligue a fonte de calor e deixe a panela esfriar em um apoio estável e adequado.",
@@ -677,7 +837,7 @@
       "Mantenha o cabo longe da borda do apoio e fora da passagem de outras pessoas.",
       "Evite improvisar esse cuidado: cada material tem suas instruções. Salve para consultar antes da próxima lavagem."
     ],
-    "target_seconds": 30
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "madeira-molho",
@@ -694,12 +854,20 @@
       "spoons"
     ],
     "script_lines": [
+      "Colher de madeira esquecida de molho na pia?",
+      "Confira as instruções do utensílio, porque a madeira pode exigir cuidados próprios.",
+      "Quando a orientação permitir, faça uma lavagem rápida, sem deixar a peça submersa por muito tempo.",
+      "Depois, enxágue e seque com cuidado antes de guardar num local arejado.",
+      "Assim o utensílio conserva melhor o formato e o acabamento. Salve esse cuidado."
+    ],
+    "visual_subject": "wooden cooking spoons",
+    "required_visual_pattern": "\\b(?:wooden|wood|bamboo)\\s+(?:cooking\\s+)?(?:spoons?|utensils?)\\b",
+    "legacy_script_lines": [
       "Colher de madeira esquecida no molho?",
       "Confira as instruções do utensílio. Madeira pode exigir lavagem rápida e secagem cuidadosa.",
       "Não deixe submersa sem orientação. Salve esse cuidado."
     ],
-    "visual_subject": "wooden cooking spoons",
-    "required_visual_pattern": "\\b(?:wooden|wood|bamboo)\\s+(?:cooking\\s+)?(?:spoons?|utensils?)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "cabo-panela",
@@ -719,9 +887,17 @@
     ],
     "script_lines": [
       "O cabo da panela está frouxo?",
+      "Antes de cozinhar, observe a fixação do cabo e a firmeza da peça.",
+      "Se houver folga, rachadura ou dano, separe a panela e não use até resolver.",
+      "Procure a manutenção ou a orientação indicada pelo fabricante para aquele modelo.",
+      "Essa checagem rápida ajuda a evitar acidentes com recipientes quentes. Salve esta inspeção."
+    ],
+    "legacy_script_lines": [
+      "O cabo da panela está frouxo?",
       "Observe a fixação antes de usar. Separe a peça se houver folga ou dano.",
       "Procure a manutenção indicada pelo fabricante. Salve a inspeção."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "vidro-trinca",
@@ -741,11 +917,19 @@
       "tumblers"
     ],
     "script_lines": [
+      "Essa linha no copo pode ser uma trinca?",
+      "Examine a peça com boa iluminação, girando devagar para observar a borda e o corpo.",
+      "Separe copos trincados ou com lascas para evitar acidentes durante o uso.",
+      "Faça o descarte de forma protegida, embalando o vidro antes de colocar no lixo.",
+      "Conferir as peças com frequência deixa o armário mais seguro. Salve esta checagem."
+    ],
+    "required_visual_pattern": "\\b(?:cups?|tumblers?|glasses)\\b",
+    "legacy_script_lines": [
       "Essa linha no copo é uma trinca?",
       "Examine a peça com boa iluminação. Separe vidros trincados ou com lascas para evitar acidentes.",
       "Faça o descarte adequado e protegido. Salve esta checagem."
     ],
-    "required_visual_pattern": "\\b(?:cups?|tumblers?|glasses)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "escorredor-bandeja",
@@ -762,6 +946,15 @@
       "rack"
     ],
     "script_lines": [
+      "A bandeja do escorredor continua cheia de água?",
+      "Confira se o seu modelo permite remover a bandeja e siga as instruções do fabricante.",
+      "Retire as peças com segurança, descarte a água acumulada e limpe os cantos.",
+      "Deixe tudo secar e monte de novo numa superfície firme, sem bloquear a saída da água.",
+      "Esse cuidado completa a lavagem da louça. Salve para a próxima lavagem."
+    ],
+    "required_visual_pattern": "\\b(?:plates?|dishes|dish\\s*racks?|drainers?)\\b",
+    "target_seconds": 30,
+    "legacy_script_lines": [
       "Tirou a louça, mas a bandeja do escorredor continua cheia de água?",
       "Confira se o modelo permite remover a bandeja e siga as instruções do fabricante.",
       "Depois de retirar as peças com segurança, descarte a água acumulada e faça a limpeza indicada para o material.",
@@ -769,8 +962,7 @@
       "Observe também os cantos da bandeja, onde pequenos resíduos podem ficar presos depois do uso.",
       "Essa pequena conferência entra junto com o cuidado da louça. Salve para a próxima lavagem."
     ],
-    "required_visual_pattern": "\\b(?:plates?|dishes|dish\\s*racks?|drainers?)\\b",
-    "target_seconds": 30
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "fogao-frio",
@@ -808,10 +1000,18 @@
       "bottle"
     ],
     "script_lines": [
+      "Para onde aponta o seu borrifador?",
+      "Antes de usar, leia o modo de aplicação no rótulo do produto.",
+      "Direcione o jato para a superfície, longe do rosto, e evite respirar a névoa.",
+      "Mantenha crianças e animais afastados durante a aplicação e guarde o frasco bem fechado.",
+      "Esse cuidado deixa a limpeza mais segura para todos em casa. Salve esta dica."
+    ],
+    "legacy_script_lines": [
       "Para onde aponta seu borrifador?",
       "Leia o modo de aplicação do rótulo. Afaste o jato do rosto e evite a névoa nos olhos.",
       "Mantenha crianças fora da aplicação. Salve este cuidado."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "produto-diluir",
@@ -829,10 +1029,18 @@
     ],
     "script_lines": [
       "Mais produto significa limpeza melhor?",
+      "Nem sempre. A dosagem correta é a que aparece no rótulo de cada produto.",
+      "Use o medidor indicado e siga a diluição recomendada, sem adivinhar a quantidade.",
+      "E nunca misture produtos diferentes no mesmo recipiente.",
+      "Assim você evita desperdício e resíduos na superfície que acabou de limpar. Salve a medida certa."
+    ],
+    "required_visual_pattern": "\\b(?:spray(?:er)?|cleaning|detergent)\\b",
+    "legacy_script_lines": [
+      "Mais produto significa limpeza melhor?",
       "A dosagem correta é a do rótulo. Use o medidor indicado, sem adivinhar a diluição.",
       "Não misture produtos. Salve a medida certa."
     ],
-    "required_visual_pattern": "\\b(?:spray(?:er)?|cleaning|detergent)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "espelho-bordas",
@@ -848,10 +1056,18 @@
       "mirror"
     ],
     "script_lines": [
+      "A borda do espelho fica encharcada na limpeza?",
+      "O excesso de líquido pode escorrer e atingir partes sensíveis da peça.",
+      "Siga as instruções e, quando indicado, aplique o produto no pano em vez de direto no espelho.",
+      "Passe com atenção perto das bordas, sem deixar acúmulo nos cantos.",
+      "Finalize com um pano seco e macio. Salve este detalhe para a próxima limpeza."
+    ],
+    "legacy_script_lines": [
       "A borda do espelho fica encharcada?",
       "Excesso de líquido pode atingir partes sensíveis da peça. Consulte as instruções antes de aplicar o produto.",
       "Evite acúmulo nas bordas. Salve este detalhe."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "janela-trilho",
@@ -868,10 +1084,18 @@
       "windows"
     ],
     "script_lines": [
+      "O trilho da janela acumula resíduos?",
+      "Com a janela em posição segura, retire primeiro a sujeira solta.",
+      "Use o acessório ou o pano permitido pelo fabricante para alcançar os cantos.",
+      "Não force a folha para passar por cima de obstáculos no trilho.",
+      "Um trilho limpo ajuda a janela a deslizar melhor no dia a dia. Salve esse cuidado para a próxima faxina."
+    ],
+    "legacy_script_lines": [
       "O trilho da janela junta resíduos?",
       "Com a janela segura, retire sujeira solta usando o acessório permitido pelo fabricante.",
       "Não force a folha para vencer obstáculos. Salve esse cuidado."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "pano-lavagem",
@@ -888,10 +1112,18 @@
       "microfiber"
     ],
     "script_lines": [
+      "O pano limpo ainda guarda resíduos?",
+      "Lave os panos conforme a etiqueta e enxágue bem, como orientado.",
+      "Restos de produto podem passar para a próxima superfície que você limpar.",
+      "Deixe os panos secarem completamente antes de guardar num lugar arejado.",
+      "Com essa rotina, eles ficam prontos para o próximo uso sem surpresas. Salve esta dica de limpeza."
+    ],
+    "legacy_script_lines": [
       "O pano limpo ainda tem resíduos?",
       "Lave conforme a etiqueta e enxágue como orientado. Restos de produto podem passar para outra superfície.",
       "Deixe secar antes de guardar. Salve essa rotina."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "roupa-reparo",
@@ -911,9 +1143,17 @@
     ],
     "script_lines": [
       "O botão solto voltou para o armário?",
+      "Ao guardar a roupa, separe as peças que precisam de reparo.",
+      "Use um local identificado para elas não voltarem ao uso por engano.",
+      "Reserve um momento da semana para costurar ou levar ao conserto.",
+      "Só guarde a peça no armário depois de resolver o defeito. Salve esta triagem para a sua rotina."
+    ],
+    "legacy_script_lines": [
+      "O botão solto voltou para o armário?",
       "Separe a peça que precisa de reparo. Use um local identificado para ela não voltar ao uso por engano.",
       "Guarde depois de resolver o defeito. Salve esta triagem."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "ziper-etiqueta",
@@ -929,10 +1169,18 @@
       "zipper"
     ],
     "script_lines": [
+      "O zíper pode prender outra roupa na lavagem?",
+      "Antes de lavar, confira na etiqueta como preparar cada peça.",
+      "Fechos, ganchos e partes soltas costumam exigir cuidados próprios.",
+      "Siga a orientação, como fechar o zíper ou separar a peça, antes de juntar tecidos delicados.",
+      "Essa preparação ajuda a proteger as suas roupas. Salve para a próxima lavagem."
+    ],
+    "legacy_script_lines": [
       "O zíper pode prender outra roupa?",
       "Confira na etiqueta como preparar a peça para lavar. Fechos e partes soltas exigem cuidados próprios.",
       "Siga a orientação antes de juntar tecidos. Salve essa preparação."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "varal-peso",
@@ -949,11 +1197,19 @@
       "rack"
     ],
     "script_lines": [
+      "O seu varal está cedendo com o peso?",
+      "Verifique a capacidade indicada e o estado das fixações e dos fios.",
+      "Distribua as peças pelo varal, respeitando a carga permitida pelo fabricante.",
+      "Se houver dano ou folga, não use o apoio até fazer o reparo.",
+      "Assim a roupa seca com segurança e o varal dura mais. Salve esta inspeção."
+    ],
+    "required_visual_pattern": "\\b(?:clotheslines?|drying\\s+racks?)\\b",
+    "legacy_script_lines": [
       "Seu varal está cedendo com o peso?",
       "Verifique a capacidade e o estado das fixações. Distribua somente a carga permitida pelo fabricante.",
       "Não use um apoio danificado. Salve esta inspeção."
     ],
-    "required_visual_pattern": "\\b(?:clotheslines?|drying\\s+racks?)\\b"
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "varal-sol",
@@ -973,9 +1229,17 @@
     ],
     "script_lines": [
       "Toda roupa pode secar ao sol?",
+      "A etiqueta indica os cuidados de cada tecido, inclusive a forma de secagem.",
+      "Algumas peças precisam secar à sombra para conservar a cor e o formato.",
+      "Antes de estender, separe as roupas de acordo com essa indicação.",
+      "Escolher o local certo ajuda as peças a durarem mais. Salve esta dica antes de estender."
+    ],
+    "legacy_script_lines": [
+      "Toda roupa pode secar ao sol?",
       "A etiqueta indica os cuidados do tecido. Algumas peças precisam secar à sombra.",
       "Escolha o local conforme essa indicação. Salve antes de estender."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "ferro-fio",
@@ -992,10 +1256,18 @@
       "ironing"
     ],
     "script_lines": [
+      "O fio do ferro cruza a sua passagem?",
+      "Prepare o apoio para trabalhar sem puxar ou esticar o cabo.",
+      "Antes de ligar, confira se o fio e a tomada estão íntegros.",
+      "Siga o manual do aparelho e interrompa o uso se perceber qualquer dano.",
+      "Ao terminar, desligue o ferro e deixe esfriar fora do alcance de crianças. Salve este preparo."
+    ],
+    "legacy_script_lines": [
       "O fio do ferro cruza sua passagem?",
       "Prepare o apoio para trabalhar sem puxar o cabo. Confira se o fio e a tomada estão íntegros.",
       "Siga o manual e pare se houver dano. Salve este preparo."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "cabide-malha",
@@ -1013,9 +1285,17 @@
     ],
     "script_lines": [
       "A malha pesada estica no cabide?",
+      "O próprio peso pode deformar algumas peças quando elas ficam penduradas.",
+      "Consulte a etiqueta para escolher a melhor forma de guardar.",
+      "Muitas malhas ficam melhor dobradas e apoiadas numa prateleira, sem compressão.",
+      "Respeitar o tecido ajuda a manter o caimento da peça por mais tempo. Salve essa decisão para o seu armário."
+    ],
+    "legacy_script_lines": [
+      "A malha pesada estica no cabide?",
       "O peso pode deformar algumas peças penduradas. Consulte a etiqueta para escolher a forma de guardar.",
       "Use uma disposição que respeite o tecido. Salve essa decisão."
-    ]
+    ],
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "livro-retirar",
@@ -1032,6 +1312,14 @@
       "books"
     ],
     "script_lines": [
+      "Você puxa o livro pela ponta da lombada?",
+      "Quando os volumes estão apertados, fica difícil segurar a peça com firmeza.",
+      "Abra um pequeno espaço ao lado e segure o livro pelas laterais, apoiando o volume.",
+      "Evite forçar a parte superior ou comprimir os outros livros na estante.",
+      "Deixe uma folga que permita retirar cada volume com cuidado. Salve esta dica para a sua estante."
+    ],
+    "target_seconds": 30,
+    "legacy_script_lines": [
       "Você puxa o livro pela ponta da lombada? Experimente mudar esse gesto.",
       "Quando os volumes estão apertados, fica difícil segurar a peça com firmeza.",
       "Abra um pequeno espaço ao lado do livro e segure pelas laterais da lombada, apoiando o volume durante a retirada.",
@@ -1039,7 +1327,7 @@
       "Se o apoio estiver instável, organize uma parte menor da estante antes de mexer no restante.",
       "Deixe uma folga que permita retirar cada volume com cuidado. Salve para organizar sua estante."
     ],
-    "target_seconds": 30
+    "script_format": "30s-lara-v1"
   },
   {
     "id": "vassoura-cerdas",
@@ -1055,6 +1343,14 @@
       "broom"
     ],
     "script_lines": [
+      "Sua vassoura fica apoiada sobre as cerdas?",
+      "Antes de guardar, retire os resíduos presos e confira as orientações do fabricante.",
+      "Use um suporte firme, que deixe as cerdas livres e fora da passagem.",
+      "Se a vassoura foi lavada, espere secar completamente antes de guardar num local fechado.",
+      "Assim as cerdas conservam o formato por mais tempo. Salve para revisar seu cantinho de limpeza."
+    ],
+    "target_seconds": 30,
+    "legacy_script_lines": [
       "Sua vassoura fica guardada com todo o peso sobre as cerdas?",
       "Antes de guardar, retire os resíduos presos e confira as orientações de limpeza do fabricante.",
       "Escolha um suporte firme, adequado ao cabo, que deixe as cerdas livres e fora da passagem.",
@@ -1062,6 +1358,6 @@
       "Confira se o suporte está bem preso antes de pendurar novamente o material nesse lugar.",
       "Manter o material bem apoiado ajuda a conservar o formato das cerdas. Salve para revisar seu cantinho de limpeza."
     ],
-    "target_seconds": 30
+    "script_format": "30s-lara-v1"
   }
 ]

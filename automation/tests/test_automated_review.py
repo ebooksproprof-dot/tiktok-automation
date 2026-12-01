@@ -270,5 +270,25 @@ class CandidateGeometry(unittest.TestCase):
         self.assertTrue(geometry_viable({}))  # Unknown dimensions are measured.
 
 
+class ThirtySecondScripts(unittest.TestCase):
+    def test_available_catalog_fits_the_measured_30s_voice_window(self):
+        from autonomous_production import fits_30s
+        from editorial_topics import TOPICS
+        rewritten = [t for t in TOPICS if t.get('script_format') == '30s-lara-v1']
+        self.assertGreaterEqual(len(rewritten), 30)
+        for tip in rewritten:
+            with self.subTest(tip=tip['id']):
+                self.assertTrue(fits_30s(tip['script_lines']))
+                self.assertTrue(tip['script_lines'][0].endswith('?'))  # Hook first.
+                self.assertIn('Salve', tip['script_lines'][-1])
+                self.assertTrue(tip['legacy_script_lines'])  # Original wording preserved.
+
+    def test_out_of_window_scripts_are_not_synthesized(self):
+        from autonomous_production import fits_30s
+        self.assertFalse(fits_30s(['Pote fecha torto?', 'Observe a borda.', 'Salve esta inspeção.']))
+        self.assertFalse(fits_30s(['palavra'] * 70))
+        self.assertTrue(fits_30s(['palavra ' * 20, 'palavra ' * 20, 'palavra ' * 20]))
+
+
 if __name__ == '__main__':
     unittest.main()
