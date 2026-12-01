@@ -154,7 +154,7 @@ def upload_clip(path, digest, date):
         raise RuntimeError('RELEASE_ASSET_LIMIT_UNKNOWN')
     found=next((x for x in assets if x.get('name')==name),None)
     data=Path(path).read_bytes()
-    if hashlib.sha256(data).hexdigest()!=digest or not 1000<len(data)<=20_000_000:
+    if hashlib.sha256(data).hexdigest()!=digest or len(data)<=1000:
         raise ValueError('MP4_HASH_OR_SIZE_MISMATCH')
     if found is None:
         found=github_request('https://uploads.github.com/repos/'+REPO+

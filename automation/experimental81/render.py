@@ -307,7 +307,7 @@ def _compose_locked(manifest, folder, requested='auto', target_seconds=30):
         graph.append('[sequence]fps=30,'+','.join(caption_filters)+'[final]')
         call(['ffmpeg','-v','error','-nostdin','-y','-filter_complex_threads','1',*inputs,'-i',str(audio),
               '-filter_complex',';'.join(graph),'-map','[final]','-map',f'{len(shots)}:a:0','-t',str(target_seconds),'-c:v','libx264',
-              '-preset','veryfast','-crf','22','-maxrate','3M','-bufsize','6M','-threads','2','-pix_fmt','yuv420p',
+              '-preset','veryfast','-crf','22','-threads','2','-pix_fmt','yuv420p',
               '-r','30','-fps_mode','cfr',
               '-c:a','aac','-b:a','128k','-ar','48000','-map_metadata','-1','-metadata:s:v:0','rotate=0','-movflags','+faststart',str(temporary)],240)
         from experimental81.quality import Policy

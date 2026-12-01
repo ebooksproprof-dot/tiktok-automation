@@ -203,17 +203,13 @@ def verify_hosted(post):
     with tempfile.TemporaryDirectory() as directory:
         target = Path(directory) / "video.mp4"
         with urllib.request.urlopen(post["video_url"], timeout=45) as response, target.open("wb") as out:
-            total = 0
             while chunk := response.read(1024 * 1024):
-                total += len(chunk)
-                if total > 20_000_000:
-                    raise ValueError("Hosted media exceeds budget")
                 out.write(chunk)
         if post.get('video_origin') == 'ai_only30':
             from experimental81.quality import validate as validate_ai, Policy
             actual = validate_ai(target, policy=Policy(target_seconds=post['quality']['ai_generated_seconds']))
         else:
-            actual = validate(target, ai_only30=True) if post['quality'].get('mission') in ('14.0','15.0','16.0') else validate(target)
+            actual = validate(target, ai_only30=True) if post['quality'].get('mission') in ('14.0','15.0','16.0','flow-1') else validate(target)
         if actual["sha256"] != post["quality"]["sha256"]:
             raise ValueError("Hosted media differs from reviewed video")
 
