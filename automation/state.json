@@ -2600,7 +2600,7 @@
     },
     "casasem-2026-12-01-1": {
       "provider": "buffer",
-      "status": "AWAITING_PUBLIC_VERIFICATION",
+      "status": "PUBLISH_COMPLETE",
       "submitted_at": "2026-12-01T01:07:22Z",
       "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-01-1-9a0556b1e17c2795.mp4",
@@ -2801,21 +2801,24 @@
         }
       ],
       "scheduled_at": "2026-12-01T10:00:00-03:00",
-      "publicly_verified": false,
+      "publicly_verified": true,
       "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
       "buffer_post_id": "6b0e1dcdec6227c37e11b2f2",
-      "last_checked_at": "2026-12-01T14:54:01Z",
+      "last_checked_at": "2026-12-01T14:57:37Z",
       "buffer_status": "sent",
       "buffer_external_link": "https://tiktok.com/@.casasemesforo/video/7714320496191343892",
       "buffer_sent_at_present": true,
       "buffer_sent_at": "2026-12-01T13:05:26.041000+00:00",
-      "verification_source": "Buffer API sent + automatic + exact-account externalLink",
+      "verification_source": "Buffer API sent + automatic + exact-account externalLink + unauthenticated public TikTok playback",
       "public_visibility_evidence": {
-        "checked_at": "2026-12-01T14:54:12.205943+00:00",
+        "checked_at": "2026-12-01T14:57:54.251543+00:00",
         "url": "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892",
         "video_id": "7714320496191343892",
-        "public_playback_verified": false,
-        "caption_hook_matches": false,
+        "public_playback_verified": true,
+        "caption_hook_matches": true,
+        "caption_hook_matched": [
+          "O fogão vai além da superfície"
+        ],
         "playback_progressed": true,
         "media_duration": 30.155804,
         "width": 576,
@@ -2827,7 +2830,13 @@
       "candidate_public_urls": [
         "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892"
       ],
-      "last_reconcile_attempt_at": "2026-12-01T14:54:12Z"
+      "last_reconcile_attempt_at": "2026-12-01T14:57:54Z",
+      "public_urls": [
+        "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892"
+      ],
+      "publicly_available_post_id": [
+        "7714320496191343892"
+      ]
     }
   },
   "buffer_api_usage": [
@@ -3034,7 +3043,8 @@
     "2026-12-01T01:07:18.596650Z",
     "2026-12-01T01:07:23.518722Z",
     "2026-12-01T01:07:26.900976Z",
-    "2026-12-01T14:54:01.454242Z"
+    "2026-12-01T14:54:01.454242Z",
+    "2026-12-01T14:57:37.044216Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3042,25 +3052,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 149,
-        "reset_at": "2026-12-01T15:09:01.796599Z",
-        "observed_at": "2026-12-01T14:54:01.796599Z"
+        "remaining": 148,
+        "reset_at": "2026-12-01T15:09:02.324181Z",
+        "observed_at": "2026-12-01T14:57:37.324181Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 594,
-        "reset_at": "2026-12-01T23:25:05.796599Z",
-        "observed_at": "2026-12-01T14:54:01.796599Z"
+        "remaining": 593,
+        "reset_at": "2026-12-01T23:25:06.324181Z",
+        "observed_at": "2026-12-01T14:57:37.324181Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 905,
-        "reset_at": "2026-12-17T01:30:14.796599Z",
-        "observed_at": "2026-12-01T14:54:01.796599Z"
+        "remaining": 904,
+        "reset_at": "2026-12-17T01:30:14.324181Z",
+        "observed_at": "2026-12-01T14:57:37.324181Z"
       }
     },
     "consecutive_errors": 0,
