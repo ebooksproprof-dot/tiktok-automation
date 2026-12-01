@@ -11,6 +11,13 @@ import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
+# The Buffer runner starts after this job, installs validators, runs the full
+# suite and may wait for the shared lease; it refuses slots under 5 minutes
+# away. Reserve only slots far enough ahead that the handoff cannot expire.
+HANDOFF_LEAD=dt.timedelta(hours=2)
+# A queued episode never written to a provider (absent from state.json) whose
+# slot is closer than this is moved; its ID, media and Release URL are kept.
+MISSED_SLOT_MARGIN=dt.timedelta(minutes=30)
 
 
 def audit_pack(pack):
@@ -74,6 +81,14 @@ def validate_pack(pack):
     return descriptor,manifest,result,video
 
 
+def missed_before_submission(post,state,now):
+    """True only for an approved queue entry no provider has ever received."""
+    if post.get('id') in state.get('posts',{}) or post.get('publishing_status')!='READY_FOR_EXISTING_BUFFER_RUNNER':
+        return False
+    when=dt.datetime.fromisoformat(post['scheduled_at'].replace('Z','+00:00'))
+    return when<now+MISSED_SLOT_MARGIN
+
+
 def stage(pack):
     from video_stock import GitHubStore
     from autonomous_production import choose_slot
@@ -88,11 +103,24 @@ def stage(pack):
     queue,revision=queue_store.load()
     state,_=GitHubStore(token,path='automation/state.json',validate=False).load()
     existing=next((p for p in queue['posts'] if p.get('origin_draft_id')==descriptor['episode_id']),None)
+    now=dt.datetime.now(dt.timezone.utc)
     if existing:
         if existing['quality']['sha256']!=quality['sha256']:raise ValueError('EXISTING_DRAFT_MEDIA_CHANGED')
+        if missed_before_submission(existing,state,now):
+            # Never sent: the runner writes SUBMISSION_UNKNOWN to state before
+            # any Buffer mutation. Only the reservation time moves.
+            others=dict(queue,posts=[p for p in queue['posts'] if p is not existing])
+            _,when=choose_slot(others,state,now+HANDOFF_LEAD)
+            existing.setdefault('original_scheduled_at',existing['scheduled_at'])
+            existing.update(scheduled_at=when.isoformat(),
+                            schedule_recovery='MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE')
+            queue_store.save(queue,revision)
+            register_output(existing,token)
+            return {'status':'RESCHEDULED_BEFORE_SUBMISSION','post_id':existing['id'],
+                    'scheduled_at':existing['scheduled_at'],'publication_confirmed':False}
         register_output(existing,token)
         return {'status':'ALREADY_QUEUED_DO_NOT_REPEAT','post_id':existing['id'],'publication_confirmed':False}
-    now=dt.datetime.now(dt.timezone.utc);post_id,when=choose_slot(queue,state,now)
+    post_id,when=choose_slot(queue,state,now+HANDOFF_LEAD)
     post={'id':post_id,'origin_draft_id':descriptor['episode_id'],'concept':descriptor['concept'],
         'owner_mission':'16.0','video_origin':'licensed_real_footage','publication_provider':'buffer',
         'render_version':16,'title':descriptor['caption'],'scheduled_at':when.isoformat(),

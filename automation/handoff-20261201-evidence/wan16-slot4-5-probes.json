@@ -1,0 +1,50 @@
+{
+  "measured_at": "2026-12-01T00:52:16.764413+00:00",
+  "note": "Recovered by SHA-256 from the project Releases; no new GPU call.",
+  "clips": {
+    "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627": {
+      "slot": 4,
+      "bytes": 1128869,
+      "release_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-0bea63ebe9e5c4c85fb5340c.mp4",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 576,
+            "height": 1024,
+            "r_frame_rate": "24/1",
+            "nb_frames": "121"
+          }
+        ],
+        "format": {
+          "duration": "5.041667"
+        }
+      },
+      "mean_interframe_luma_difference": 22.042,
+      "freeze_over_1s_at_minus50db": 0
+    },
+    "abb99783b8191cd55424a3dbe17aece8b5752bf3f2e7434194cc3e5f934914f2": {
+      "slot": 5,
+      "bytes": 991738,
+      "release_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-abb99783b8191cd55424a3db.mp4",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 576,
+            "height": 1024,
+            "r_frame_rate": "24/1",
+            "nb_frames": "121"
+          }
+        ],
+        "format": {
+          "duration": "5.041667"
+        }
+      },
+      "mean_interframe_luma_difference": 16.001,
+      "freeze_over_1s_at_minus50db": 0
+    }
+  }
+}

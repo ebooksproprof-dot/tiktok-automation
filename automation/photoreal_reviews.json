@@ -472,6 +472,76 @@
       "human_review": false,
       "sequence_artifact": "automation/resume-20261130-evidence/shot3-sequence.jpg",
       "publication_approved": false
+    },
+    "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627": {
+      "source_sha256": "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627",
+      "status": "REJECTED",
+      "visual_status": "QUALIDADE VISUAL REPROVADA",
+      "style": "photorealistic_candidate",
+      "native_dimensions": [
+        576,
+        1024
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        576,
+        1024
+      ],
+      "duration": 5.041667,
+      "commercial_rights_verified": true,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "reviewer": "assistant frame-sequence review with decoded motion",
+      "human_review": false,
+      "reviewed_at": "2026-12-01T00:52:16.764413+00:00",
+      "native_probe_artifact": "automation/handoff-20261201-evidence/wan16-slot4-5-probes.json",
+      "publication_approved": false,
+      "sequence_artifact": "automation/handoff-20261201-evidence/wan16-slot4-sequence.jpg",
+      "criteria": {
+        "photorealism": true,
+        "clarity": null,
+        "physical_coherence": false,
+        "motion": true,
+        "narrative": false,
+        "framing": false
+      },
+      "reason": "SECOND_GLASS_CUT_BY_FRAME_EDGE_AND_UNEXPLAINED_BLUE_LIGHT_INSIDE_GLASS",
+      "note": "Overhead grid/sink texture is convincing, but the second tumbler stays cut at the right edge in every frame, both read as shallow bowls rather than drinking tumblers, and a blue light streak inside the first glass has no visible source."
+    },
+    "abb99783b8191cd55424a3dbe17aece8b5752bf3f2e7434194cc3e5f934914f2": {
+      "source_sha256": "abb99783b8191cd55424a3dbe17aece8b5752bf3f2e7434194cc3e5f934914f2",
+      "status": "PENDING_UPSCALE_COMPARISON_AND_NARRATIVE_REVIEW",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "style": "photorealistic",
+      "native_dimensions": [
+        576,
+        1024
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        576,
+        1024
+      ],
+      "duration": 5.041667,
+      "commercial_rights_verified": true,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "reviewer": "assistant frame-sequence review with decoded motion",
+      "human_review": false,
+      "reviewed_at": "2026-12-01T00:52:16.764413+00:00",
+      "native_probe_artifact": "automation/handoff-20261201-evidence/wan16-slot4-5-probes.json",
+      "publication_approved": false,
+      "sequence_artifact": "automation/handoff-20261201-evidence/wan16-slot5-sequence.jpg",
+      "criteria": {
+        "photorealism": true,
+        "clarity": null,
+        "physical_coherence": true,
+        "motion": true,
+        "narrative": null,
+        "framing": null
+      },
+      "reason": "CANDIDATE_FOR_OBSERVE_THE_RIM_BEAT_ONLY",
+      "note": "Convincing tall glass, kitchen and wood texture with a slow arc. Not approved: 576x1024 needs the recorded 1.875x Lanczos comparison; a vertical reflection from the rim can read as a crack in an inspection beat; tiny garbled marking on the oven panel. Covers at most one 5s beat of the copos script, which still lacks qualified drying/storing shots."
     }
   },
   "videos": {

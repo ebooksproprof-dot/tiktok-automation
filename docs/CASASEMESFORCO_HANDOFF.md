@@ -1,0 +1,117 @@
+# CasaSemEsforço — transferência operacional
+
+Atualizado em **01/12/2026** (sessão Claude Code, branch `claude/casasemesforco-handoff-5rh67i`).
+Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
+
+## 1. Ponto de partida verificado
+
+- `main` HEAD: `89c7046ee8423f374dd223501f9967c836f8cf58` (01/12/2026 00:15 UTC, commit de bot
+  "Checkpoint durable video inventory"). Commits históricos citados no briefing
+  (`ffd63f4`, `9d258ad`, `32f9263`, `72003c5`) são anteriores e foram preservados.
+- Suíte: `python -m unittest discover -s automation/tests` → **521 OK** antes das mudanças,
+  **533 OK** depois (12 testes novos em `automation/tests/test_handoff_continuity.py`).
+- Esta sessão não fez nenhuma chamada de GPU, Buffer, Release ou publicação, e não
+  escreveu em `main`.
+
+## 2. Estado de cada frente
+
+### Voz Lara — `PENDING_PERCEPTUAL_REVIEW`
+- `automation/voice_identity.json`: `status=PENDING_PERCEPTUAL_REVIEW`,
+  `perceptual_review_approved=false`, direitos comerciais documentados (Kyutai Unmute / CC0).
+- Hash da referência privada: `8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf`.
+- Amostra de escuta vinculada por hash: `automation/mission15-evidence/unmute-lara.wav`.
+- **É o bloqueio que trava tudo**: `mission14_policy.require_output` recusa qualquer saída
+  enquanto a voz não estiver aprovada; o Daily sai com `CHATTERBOX_FEMALE_REFERENCE_AND_REVIEW_PENDING`.
+
+### Episódio do fogão — candidato completo, aguardando só a voz
+`resume-fogao-frente-20261130-v1`, "A frente e o painel do fogão também precisam de cuidado".
+Verificado em 01/12/2026:
+- MP4 `public/rendered/resume/fogao-frente-review.mp4` existe; SHA-256
+  `9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711` confere.
+- WAV `automation/resume-20261130-evidence/episode/voice.wav` SHA
+  `42a12189eb1da775d7daf5eed892ebebec4cc486080bd7b5d69d441ebf030ea3` confere com manifesto e ASR.
+- `reviewed_episode_stage.py --audit-only` → `AUDIO_VISUAL_AUDIT_PASSED_NOT_PUBLICATION_APPROVAL`
+  (30,0 s; ASR small+medium concordam; legendas; direitos das 4 fontes Pexels de Liliana Drew;
+  recibo fotorrealista `resume-fogao-frente-9a0556b1e17c2795`, método
+  `assistant_sequence_review_with_decoded_motion`, `human_review=false`).
+- Nunca enfileirado nem enviado: o SHA não aparece em `queue.json` nem em `state.json`.
+- Simulação **apenas em memória** (voz aprovada falsa, armazenamento falso, nada gravado):
+  o estágio enfileira e `buffer_runner.prepare` aceita o post. O caminho pós-aprovação funciona.
+
+### Wan 2.2 (Missão 16, episódio dos copos)
+- `experimental81/wan16_inventory.json`: 6 cenas 576×1024 × 5,04 s, todas recuperadas por
+  SHA a partir das Releases `ai30-drafts-2026-W48/W49`.
+- Revisões em `photoreal_reviews.json`: **0 aprovadas**, 4 reprovadas (slots 1, 2, 3 e 4),
+  2 pendentes (slot 0: reatribuição narrativa; slot 5: comparação de ampliação 1,875× e
+  narrativa — candidata apenas à frase "observe a borda").
+- Revisão desta sessão (slots 4 e 5): `automation/handoff-20261201-evidence/`.
+- `mission16-wan.yml` gera ~1 cena por execução (slot 5 em 30/11 22:57 UTC); o plano tem 8
+  tomadas, depois aguarda revisão. O episódio dos copos continua
+  `WAITING_QUALIFIED_PHOTOREALISTIC_SCENES` com 0 s qualificados: **não é viável a curto prazo**.
+
+### Estoque e publicações
+- Estoque publicável: **0** (`video_stock.json` sem itens; nenhum post aprovado futuro na fila).
+- Publicações públicas verificadas: **40**. Última: **21/11/2026 10h BRT**,
+  https://www.tiktok.com/@.casasemesforo/video/7710609832583105812 (`casasem-2026-11-21-1`).
+- 6 reservas `CANCELLED_EDITORIAL` (removidas no Buffer). `sandbox-test-001` é um teste
+  privado `SELF_ONLY` de 06/10/2026 pela API direta: nunca será público e não conta entre as 40.
+
+### Workflows (execuções de 30/11–01/12)
+| Workflow | Resultado | Causa verificada |
+|---|---|---|
+| Daily Video Creation | falha (exit 2) | bloqueio legítimo: voz pendente |
+| Persistent Video Stock | falha | estoque vazio; alerta correto, não é publicação |
+| Official media acquisition | falha | `NO_NEW_REVIEWABLE_MEDIA`; `PEXELS_API_KEY` vazio; filtros de contexto Pixabay rejeitam quase tudo |
+| Mission16 Wan | sucesso | 1 cena nova por execução, dentro da cota gratuita |
+| TikTok Online Runner | sucesso | nada elegível → 0 chamadas de envio |
+| Reviewed Photoreal Episode | sucesso (audit_only) | nada escrito |
+
+## 3. Restrição estrutural principal (decisão do proprietário)
+
+Depois da aprovação de Lara, o pipeline automático **ainda não consegue abastecer o estoque
+sozinho**: `autonomous_production.py` exige `photoreal_policy.require_source` (recibo
+aprovado para cada fonte) e, ao enfileirar, `require_output` exige o recibo final atrelado ao
+hash do MP4 recém-renderizado. Esses recibos só existem após revisão humana ou do assistente.
+Opções (nenhuma implementada sem decisão do dono):
+1. **Sessões periódicas de revisão** (ex.: semanal): o pipeline renderiza candidatos e
+   publica folhas de quadros; o assistente/dono registra os recibos; `reviewed_episode_stage`
+   enfileira. Mantém a política atual; exige uma intervenção curta por lote.
+2. **Método automático rotulado** (modelo de visão gratuito em CPU), registrado como
+   automático, nunca como humano. Exige o dono aceitar esse método para o recibo fotorrealista.
+
+## 4. Alterações desta sessão
+
+- `reviewed_episode_stage.py`: agenda com antecedência mínima de 2 h (`HANDOFF_LEAD`) para o
+  publicador não perder o horário; se um episódio na fila **nunca enviado** (ausente de
+  `state.json`) tiver o horário perdido, move apenas o horário (mesmo ID, mídia e URL), com
+  `schedule_recovery`. Qualquer recibo de provedor bloqueia a mudança.
+- `mission15_stage.register_output`: espelha essa remarcação em `production_state.json`
+  somente enquanto `QUEUED` e não verificado.
+- `operational_health.py` (versão 13): incidente `OWNER_VOICE_APPROVAL_PENDING` nomeando os
+  vídeos completos bloqueados; contagem das cenas Wan16 por estado de revisão e espera de cota;
+  testes privados `SELF_ONLY` listados em `private_integration_tests` em vez de reconciliação
+  pública permanente (envios por provedor continuam exigindo reconciliação).
+- `media_acquisition.py`: registra `skipped_semantic_nomination` (antes os descartes da
+  triagem semântica eram invisíveis).
+- `photoreal_reviews.json`: revisões das cenas Wan 4 (reprovada) e 5 (pendente).
+
+## 5. Próximos passos
+
+1. **Proprietário**: ouvir Lara e decidir (ver §6). Com aprovação: workflow de aprovação →
+   `Reviewed Photoreal Episode` → `TikTok Online Runner` agenda o fogão no Buffer.
+   Depois confirmar `publicly_verified` em `state.json` antes de falar em publicação.
+2. Integrar as correções desta branch em `main` (de preferência antes da aprovação).
+3. Escolher a opção da §3 para tornar a reposição contínua.
+4. Próximo episódio: preferir temas com filmagem real 4K vertical já licenciável
+   (o fogão provou o fluxo: 4 fontes Pexels 2160×3840 → 30 s). Revisar as duas fontes
+   Pixabay 1920×1080 pendentes (`064fa2…`, `6afed1…`) antes de baixar mais.
+5. Opcional, gratuito: criar chave da API Pexels e salvar como secret `PEXELS_API_KEY`.
+
+## 6. Pendências exclusivas do proprietário
+
+- Aprovação auditiva de Lara: Actions → "CasaSemEsforco Mission15 owner voice approval" →
+  marcar a caixa e informar o hash `8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf`.
+  Pacote de escuta: https://ebooksproprof-dot.github.io/tiktok-automation/public/resume-publicacao.html
+- Merge do PR desta sessão.
+- Decisão sobre a §3.
+- (Opcional) secret `PEXELS_API_KEY`.

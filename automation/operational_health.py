@@ -28,7 +28,40 @@ def missing_reservations(queue,state,now):
     return sorted(missing)
 
 
-def inspect(queue, state, producer, wan, now):
+PRIVATE_TEST_PRIVACY = {'SELF_ONLY'}
+
+
+def private_test(entry):
+    """A private integration test can never become a public publication."""
+    return entry.get('privacy_level') in PRIVATE_TEST_PRIVACY and not entry.get('provider')
+
+
+def owner_voice_decision(voice, reviews, queue, state):
+    """Complete reviewed videos held only by the owner's listening decision."""
+    if voice.get('status') == 'APPROVED' and voice.get('perceptual_review_approved') is True:
+        return None
+    handed_off = ({p.get('quality', {}).get('sha256') for p in queue.get('posts', [])}
+                  | {e.get('sha256') for e in state.get('posts', {}).values()})
+    waiting = sorted(r.get('id') or sha for sha, r in reviews.get('videos', {}).items()
+                     if r.get('status') == 'APPROVED' and sha not in handed_off)
+    return {'voice_status': voice.get('status'), 'candidate': voice.get('selected_candidate_id'),
+            'complete_videos_waiting': waiting,
+            'action': 'Owner listening decision only; never recorded automatically'}
+
+
+def wan16_lifecycle(wan16, reviews, now):
+    counts = Counter()
+    for clip in wan16.get('clips', []):
+        status = reviews.get('sources', {}).get(clip.get('sha256'), {}).get('status')
+        counts['wan16_scenes_approved' if status == 'APPROVED' else
+               'wan16_scenes_rejected' if status == 'REJECTED' else 'wan16_scenes_pending_review'] += 1
+    counts['wan16_scenes_generated'] = len(wan16.get('clips', []))
+    until = (wan16.get('last_wait') or {}).get('not_before')
+    waiting = bool(until) and dt.datetime.fromisoformat(until) > now
+    return dict(counts), ({'not_before': until} if waiting else None)
+
+
+def inspect(queue, state, producer, wan, now, voice=None, reviews=None, wan16=None):
     stock = stock_status(queue, state, now)
     issues = {}
     def add(code, details): issues[code] = {'code': code, 'details': details}
@@ -54,9 +87,10 @@ def inspect(queue, state, producer, wan, now):
     unknown = [k for k,v in wan.get('requests', {}).items() if v.get('status') in ('UNKNOWN_NO_RETRY','INTENT_RECORDED_NO_RETRY')]
     if unknown: add('WAN_REQUEST_RESULT_UNKNOWN', {'count':len(unknown)})
     if any('LICENSE' in str(k) or 'RIGHTS' in str(k) for k in failures): add('SOURCE_LICENSE_HOLD', {'review_required':True})
-    bad = [k for k,e in state.get('posts', {}).items() if e.get('status') in
+    private = sorted(k for k,e in state.get('posts', {}).items() if private_test(e))
+    bad = [k for k,e in state.get('posts', {}).items() if k not in private and (e.get('status') in
            ('FAILED','PUBLICATION_OVERDUE','SUBMISSION_UNKNOWN','AWAITING_PUBLIC_EVIDENCE','BLOCKED_SCHEDULE_MISMATCH')
-           or (e.get('status')=='PUBLISH_COMPLETE' and e.get('publicly_verified') is not True)]
+           or (e.get('status')=='PUBLISH_COMPLETE' and e.get('publicly_verified') is not True))]
     if bad: add('PUBLICATION_RECONCILIATION_REQUIRED', {'ids':bad})
     missing=missing_reservations(queue,state,now)
     if missing: add('EXPECTED_PUBLICATION_NOT_VERIFIED', {'slots':missing})
@@ -68,13 +102,25 @@ def inspect(queue, state, producer, wan, now):
     lifecycle['scenes_rejected']=len(wan.get('rejected_clips', []))
     for p in queue.get('posts', []):
         entry=state.get('posts', {}).get(p['id'], {})
-        if entry.get('status')=='PUBLISH_COMPLETE':
+        if p['id'] in private: lifecycle['private_integration_tests']+=1
+        elif entry.get('status')=='PUBLISH_COMPLETE':
             lifecycle['published_verified' if entry.get('publicly_verified') else 'sent_unverified']+=1
         elif entry.get('status') in ('SCHEDULED','SENDING'): lifecycle['scheduled' if entry['status']=='SCHEDULED' else 'sending']+=1
         elif p.get('approved') is False: lifecycle['videos_rejected']+=1
         elif p.get('quality', {}).get('technical_pass'): lifecycle['videos_approved' if p.get('approved') else 'videos_assembled']+=1
+    reviews = reviews or {}
+    if voice is not None:
+        decision = owner_voice_decision(voice, reviews, queue, state)
+        if decision:
+            add('OWNER_VOICE_APPROVAL_PENDING', decision)
+            lifecycle['videos_waiting_owner_voice_approval'] = len(decision['complete_videos_waiting'])
+    if wan16 is not None:
+        counts, wait = wan16_lifecycle(wan16, reviews, now)
+        lifecycle.update(counts)
+        if wait: add('WAN16_FREE_QUOTA_WAIT', wait)
     return {'stock':stock, 'lifecycle':dict(lifecycle), 'active_incidents':issues,
-            'historical_similar_scripts':len(repeated), 'public_confirmation_is_separate':True}
+            'historical_similar_scripts':len(repeated), 'public_confirmation_is_separate':True,
+            'private_integration_tests':private}
 
 
 def reconcile(old, snapshot, now):
@@ -85,7 +131,7 @@ def reconcile(old, snapshot, now):
     for code,entry in incidents.items():
         if code not in snapshot['active_incidents'] and entry.get('active'):
             entry.update(active=False,resolved_at=now.isoformat())
-    return {'version':12,'at':now.isoformat(),**snapshot,'incidents':incidents}
+    return {'version':13,'at':now.isoformat(),**snapshot,'incidents':incidents}
 
 
 def main():
@@ -93,7 +139,9 @@ def main():
     path=ROOT/'operational_health.json'
     old=json.loads(path.read_text()) if path.exists() else {}
     result=reconcile(old,inspect(read('queue.json'),read('state.json'),read('production_state.json'),
-                      read('experimental81/wan104_inventory.json'),dt.datetime.now(dt.timezone.utc)),dt.datetime.now(dt.timezone.utc))
+                      read('experimental81/wan104_inventory.json'),dt.datetime.now(dt.timezone.utc),
+                      voice=read('voice_identity.json'),reviews=read('photoreal_reviews.json'),
+                      wan16=read('experimental81/wan16_inventory.json')),dt.datetime.now(dt.timezone.utc))
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'stock':result['stock'],'active_incidents':list(result['active_incidents']),'lifecycle':result['lifecycle']}))
 
