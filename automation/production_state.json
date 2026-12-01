@@ -10318,6 +10318,12 @@
       "at": "2026-12-01T16:10:13.861036Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "casasemesforco-daily.yml"
+    },
+    "2026-12-01T18:00:00+00:00|casasemesforco-daily.yml": {
+      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "at": "2026-12-01T18:13:59.875932Z",
+      "trigger": "LOW_STOCK_MAINTENANCE",
+      "target_workflow": "casasemesforco-daily.yml"
     }
   },
   "script_holds": {
