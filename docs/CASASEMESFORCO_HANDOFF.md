@@ -42,6 +42,20 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
      por execução. O log mostra `ASR_MISMATCHES`.
   6. A verificação pública exigia a 1ª frase da narração na legenda; episódios revisados têm legenda
      própria. Agora aceita também o início da legenda postada (vinculada pelo hash da mídia).
+- **Primeiro vídeo 100% automático** (PRs #13–#17): `casasem-2026-12-03-1`, "Você puxa o livro pela
+  parte de cima?", 29,97 s, fontes Pixabay 4K (Sang_Soi 139801/139803, recorte central), Whisper
+  small+medium exatos, recibo `auto-b608021ab4cec751` (`human_review=false`), SHA `b608021a…`.
+  Agendado no Buffer `6b0ef0fa2a649b4aa973d74a` para **03/12 10h BRT**. Não publicado ainda.
+  Defeitos vistos na inspeção do assistente: (a) gancho com "parte□" (quebra de linha desenhada
+  como glifo; corrigido no PR #16 para os próximos vídeos); (b) a filmagem mostra uma pessoa lendo
+  à mesa, não a retirada de livros da estante: a combinação semântica só exige "livros" na cena.
+  Decisão de manter ou cancelar este post foi pedida ao dono.
+- Ajustes de roteiro para a voz Lara: Whisper small ouve "Salve"→"solve"; ambos ouviram
+  "lombada"→"bombada", "segure"→"segura"; medium suprime "a" em "para a". Encerramentos
+  "Salve…" trocados por frases declarativas (`script_format=30s-lara-v2`); teste de regressão.
+- Falha de processo do assistente: o PR #16 foi integrado com um teste desatualizado (suíte falhando)
+  por ~3 min; corrigido no PR #17. Um run de reposição (46687915895) pegou essa janela e falha nos
+  testes sem produzir. Integrar só depois de `unittest` com código de saída 0.
 - **Crons do GitHub atrasam horas** (produção das 06:20 UTC rodou 08:58; verificações das
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
