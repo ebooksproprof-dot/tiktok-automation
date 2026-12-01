@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-01T00:13:49.793222+00:00",
+  "implementation_commits": [
+    "bcfd75b",
+    "a0fcce204e9bdd222cd1969d72cd375f20035bba"
+  ],
+  "recovery_checkpoint": "checkpoint/resume-20261130-bfffa62",
+  "local_tests_passed": 521,
+  "github_audit_run": 46543117775,
+  "github_audit_conclusion": "success",
+  "mp4_sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+  "public_review_url": "https://ebooksproprof-dot.github.io/tiktok-automation/public/resume-publicacao.html",
+  "public_mp4_HTTP_status": 200,
+  "public_mp4_hash_matches": true,
+  "visual_quality_status": "QUALIDADE VISUAL APROVADA",
+  "visual_reviewer": "assistant sequence review with decoded motion; not a human review",
+  "voice_perceptual_approval": false,
+  "approval_required_by": "Owner Mission16 section9: approval of Lara remains pending until explicit user decision",
+  "complete_candidates_awaiting_voice": 1,
+  "approved_new_stock": 0,
+  "new_schedules": 0,
+  "new_confirmed_publications": 0,
+  "additional_cost_brl": 0,
+  "new_gpu_calls_by_this_task": 0,
+  "private_reference_in_public_commits": false
+}

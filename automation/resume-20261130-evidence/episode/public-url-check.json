@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-01T00:12:23.814816+00:00",
+  "checks": [
+    {
+      "url": "https://ebooksproprof-dot.github.io/tiktok-automation/public/resume-publicacao.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 4544,
+      "sha256": "1c0832929b112c8442d6e00c1ab4e31a7b910777dcfbd7c4453dd504131759bf",
+      "matches_reviewed_mp4": false
+    },
+    {
+      "url": "https://ebooksproprof-dot.github.io/tiktok-automation/public/rendered/resume/fogao-frente-review.mp4",
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "bytes": 8533314,
+      "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+      "matches_reviewed_mp4": true
+    }
+  ],
+  "TikTok_publication_confirmed": false
+}

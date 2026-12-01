@@ -1,0 +1,101 @@
+{
+  "real_execution": true,
+  "mode": "audit_only=true",
+  "run": {
+    "conclusion": "success",
+    "headSha": "a0fcce204e9bdd222cd1969d72cd375f20035bba",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T00:12:05Z",
+        "conclusion": "success",
+        "databaseId": 142286704881,
+        "name": "stage",
+        "startedAt": "2026-12-01T00:11:32Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Require an explicit owner listening approval",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install existing audiovisual validators",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Serialize the existing shared state",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Revalidate reviewed episode and hand off idempotently",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Audit preserved media without activating the candidate voice",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Release shared state lease",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 17,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/ebooksproprof-dot/tiktok-automation/actions/runs/46543117775/job/142286704881"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/ebooksproprof-dot/tiktok-automation/actions/runs/46543117775"
+  },
+  "checked_mp4_sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+  "status": "AUDIO_VISUAL_AUDIT_PASSED_NOT_PUBLICATION_APPROVAL",
+  "log_sha256": "e505c719603edba56915178b08f4dc754bd88b3c1d11639093563bdee69da6a1",
+  "queue_and_Buffer_mutation_steps": "skipped by explicit read-only input",
+  "voice_approved": false,
+  "publication_confirmed": false
+}

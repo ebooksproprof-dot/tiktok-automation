@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-01T00:14:57.480651+00:00",
+  "main_head": "e78be742aedcff6e80ea6d94270c9ff3a46eaa89",
+  "voice_identity_status": "PENDING_PERCEPTUAL_REVIEW",
+  "stock": {
+    "ready": 0,
+    "held_uncertain": 0,
+    "target_max": 4,
+    "low_stock": true,
+    "refill_needed": 4,
+    "held_ids": [],
+    "publication_confirmation_is_separate": true
+  },
+  "new_episode_queue_entries": 0,
+  "new_schedules": 0,
+  "new_confirmed_publications": 0,
+  "historical_publicly_verified": 40
+}

@@ -38,7 +38,7 @@
   <footer>O episódio ilustrado “Copos secos antes de guardar” continua reprovado e bloqueado. Este novo episódio tem identificador, roteiro, filmagens e arquivos próprios. Agendamento e publicação só podem ocorrer após todos os requisitos passarem.</footer>
 </main>
 <script>
-fetch('../automation/voice_identity.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{
+fetch('https://raw.githubusercontent.com/ebooksproprof-dot/tiktok-automation/main/automation/voice_identity.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{
   if(v.status==='APPROVED'&&v.perceptual_review_approved===true){
     const el=document.getElementById('voice-status');el.textContent='Lara: aprovação vocal registrada';el.classList.add('ok');
   }
