@@ -10314,7 +10314,7 @@
       "target_workflow": "acquire-media.yml"
     },
     "2026-12-01T12:00:00+00:00|casasemesforco-daily.yml": {
-      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "status": "DISPATCHED",
       "at": "2026-12-01T16:10:13.861036Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "casasemesforco-daily.yml"
