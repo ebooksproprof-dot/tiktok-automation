@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+  "pages": {
+    "flow_help_get_started": {
+      "url": "https://support.google.com/flow/answer/16353333?hl=en",
+      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "text_sha256": "78ee22a43ce1b876d3a48197ac1143f28c4ee9951c56b124271f429d6725a0e2",
+      "characters": 9388,
+      "excerpts": {
+        "ownership": "es? The Terms of Service govern how these tools may be used, and must be consulted and followed in their entirety. Per those terms: Some of our services allow you to generate original content. Google won't claim ownership over that content Related resources Create videos in Google Flow Learn about Google Flow models & supported features Where you can use Google Flow Report a problem or send general feedback Computer A",
+        "commercial": " some unusual activity\": Retry after a couple of minutes. Disable VPNs or proxies. Can I use outputs of these tools for commercial purposes  The Terms of Service govern how these tools may be used, and must be consulted and followed in their entirety. Per those terms: Some of our services allow you to generate original content. Google won't claim ownership over that content Related resources Create videos in Google Flow Learn about Google Flow models & supported features Where you can use Google Flow Report a problem or send general feedback Computer Android phone & tablet iPhone & iPad More true Help 1 of 16 Get",
+        "commercial_affirmative": false
+      },
+      "status": "FETCHED"
+    },
+    "flow_faq": {
+      "url": "https://labs.google/fx/tools/flow/faq",
+      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "text_sha256": "a5b665b7278ec69a46799dab83f49833dc32b419d93d4274abc8c47b74813ec1",
+      "characters": 2206,
+      "excerpts": {},
+      "status": "FETCHED"
+    },
+    "google_terms": {
+      "url": "https://policies.google.com/terms?hl=en",
+      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "text_sha256": "156ff962d860bdeecaf158753b1d09a1a5f1be8f77cb89dbfb0247d5e2f81f1c",
+      "characters": 29500,
+      "excerpts": {
+        "ownership": "wish to check your cellular or internet service plan, and your device and network settings. Content in Google services Your content Some of our services allow you to generate original content. Google won’t claim ownership over that content. Some content may not be suitable for everyone. Some of our services give you the opportunity to make your content publicly available — for example, you might post a product or rest",
+        "commercial": "idual or entity who is not a consumer (see consumer). consumer An individual who uses Google services for personal, non-commercial purposes  outside of their trade, business, craft, or profession. (See business user) copyright A legal right that allows the creator of an original work (such as a blog post, photo, or video) to decide if and how that original work may be used by others, subject to certain limitations and exceptions (such as “fair use” and “fair dealing”). country version If you have a Google Account, we associate your account with a country (or territory) so that we can determine: the Google affilia",
+        "commercial_affirmative": false
+      },
+      "status": "FETCHED"
+    },
+    "generative_ai_additional_terms": {
+      "url": "https://policies.google.com/terms/generative-ai?hl=en",
+      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "text_sha256": "cfaf7cd7a1409a6db3e6584f81e0cbc9fc4af921909e2f5f5af93a42aca2648f",
+      "characters": 3420,
+      "excerpts": {},
+      "status": "FETCHED"
+    },
+    "generative_ai_prohibited_use": {
+      "url": "https://policies.google.com/terms/generative-ai/use-policy?hl=en",
+      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "text_sha256": "48af2df074564edb7c0cadbdbd2aa353b8f9d5cfcb74da3bb179bdee79467621",
+      "characters": 3972,
+      "excerpts": {},
+      "status": "FETCHED"
+    }
+  },
+  "status": "UNVERIFIED",
+  "missing": [
+    "commercial_use_basis"
+  ],
+  "commercial_basis": null,
+  "ownership_pages": [
+    "flow_help_get_started",
+    "google_terms"
+  ],
+  "commercial_pages": [],
+  "evidence_sha256": "62188dc4c8ab6c7de4dfadf88addfd999e3bb62879394835a37c8d683d30a100"
+}
