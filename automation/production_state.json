@@ -8533,7 +8533,7 @@
       "retry_after": 1795767268.3698037
     },
     "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "QUEUED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8628,7 +8628,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:40:01.825718+00:00",
+        "reviewed_at": "2026-12-01T16:04:27.762870+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8684,7 +8684,7 @@
       }
     },
     "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4": {
-      "status": "REJECTED",
+      "status": "QUEUED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8702,6 +8702,13 @@
         },
         {
           "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
+        },
+        {
+          "error": "AUTOMATED_REVIEW_FAILED_MOTION",
           "error_type": "ValueError",
           "error_stage": "render",
           "http_status": null,
@@ -8779,7 +8786,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:40:13.259814+00:00",
+        "reviewed_at": "2026-12-01T16:04:39.169322+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8833,12 +8840,7 @@
           "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
         ]
       },
-      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS",
-      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS"
     },
     "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
       "status": "REJECTED",
@@ -9623,13 +9625,22 @@
       "public_urls": [
         "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892"
       ]
+    },
+    "casasem-2026-12-03-1": {
+      "sha256": "b608021ab4cec751b42f2f7d7cf961824d977f788fdcc1651bd78d754817cb22",
+      "status": "QUEUED",
+      "scheduled_at": "2026-12-03T10:00:00-03:00",
+      "source_urls": [
+        "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
+        "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4"
+      ]
     }
   },
   "last_run": {
-    "status": "NO_VALID_OUTPUT",
-    "created": 0,
+    "status": "QUEUED",
+    "created": 1,
     "ready_before": 0,
-    "ready_after": 0,
+    "ready_after": 1,
     "target": 4,
     "source": "licensed_stock_fallback",
     "new_generative_ai_calls": 0,

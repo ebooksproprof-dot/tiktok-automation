@@ -8934,6 +8934,918 @@
         "instruction_ids": []
       },
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-01-1-9a0556b1e17c2795.mp4"
+    },
+    {
+      "id": "casasem-2026-12-03-1",
+      "concept": "tip12-livro-retirar",
+      "title": "Você puxa o livro pela parte de cima? Quando os volumes estão apertados, fica difícil tirar um deles com firmeza. O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos. Evite forçar a parte superior ou comprimir os outros volumes. Deixe uma folga que permita retirar cada livro com cuidado. Vale lembrar na próxima arrumação. #CasaSemEsforco #OrganizacaoDaCasa\n\nVideo — Sang_Soi; https://pixabay.com/videos/id-139803/; https://pixabay.com/service/license-summary/. Adaptacoes: enquadramento, cortes, narracao e legendas.\nVideo — Sang_Soi; https://pixabay.com/videos/id-139801/; https://pixabay.com/service/license-summary/. Adaptacoes: enquadramento, cortes, narracao e legendas.",
+      "approved": true,
+      "consented_at": "2026-12-01T16:06:35.309882+00:00",
+      "approval_scope": "mission102_owner_authorized_automated_quality_and_license_checks",
+      "publication_provider": "buffer",
+      "scheduled_at": "2026-12-03T10:00:00-03:00",
+      "quality": {
+        "technical_pass": true,
+        "editorial_approved": true,
+        "sha256": "b608021ab4cec751b42f2f7d7cf961824d977f788fdcc1651bd78d754817cb22",
+        "duration": 29.973,
+        "size": 12502211,
+        "width": 1080,
+        "height": 1920,
+        "audio_mean_db": -16.5,
+        "black_intervals_over_300ms": 0,
+        "silence_intervals_over_800ms": 0,
+        "av_start_delta_seconds": 0.0,
+        "av_end_delta_seconds": 0.006984,
+        "lip_sync_verified": false,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "fps": 30,
+        "rotation": 0,
+        "faststart": true,
+        "black_border_samples": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "embedded_border_check_pass": true,
+        "visual_policy_version": 1,
+        "visual_distinct": true,
+        "visual_sources": [
+          {
+            "source_id": "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
+            "sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+            "dhash": [
+              "b5b1b21a0c8ccdd9",
+              "7571f31f0c8ccdd9",
+              "75f1b11d0c8ccc48",
+              "71f1b11d0e8cce4a",
+              "75f1711d0c8c8e5a"
+            ],
+            "crop_dhash": {
+              "full": [
+                "b5b1b21a0c8ccdd9",
+                "7571f31f0c8ccdd9",
+                "75f1b11d0c8ccc48",
+                "71f1b11d0e8cce4a",
+                "75f1711d0c8c8e5a"
+              ],
+              "inner90": [
+                "6571f11b1c8ccdd9",
+                "7571711d1c8c8c4a",
+                "74f0711d0e8c8e4a",
+                "70f1711f0e8c8e48",
+                "70f171171e0c8e49"
+              ],
+              "inner80": [
+                "65f1711d1d0c8d48",
+                "7470711d9e0c8e4a",
+                "b07071161e0d8ecd",
+                "b07171960e0d0ecd",
+                "b07171961e0d2e8d"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4",
+            "sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+            "dhash": [
+              "b5b5f1710c8cdd91",
+              "b1b5f1790eccddb9",
+              "b5b1f1330ccccda9",
+              "b5b9f9390ccceca8",
+              "b5b1f11f0ccccca8"
+            ],
+            "crop_dhash": {
+              "full": [
+                "b5b5f1710c8cdd91",
+                "b1b5f1790eccddb9",
+                "b5b1f1330ccccda9",
+                "b5b9f9390ccceca8",
+                "b5b1f11f0ccccca8"
+              ],
+              "inner90": [
+                "b4b5f1311f8c95d1",
+                "b4b5f1390e8c9d99",
+                "b4b5f1194e8ccde8",
+                "75b9f91d4eaecea8",
+                "7531f15d4e8ec6ac"
+              ],
+              "inner80": [
+                "7434f1751e2e965d",
+                "7434f17d1e2f9c5e",
+                "7430f15d1e2e964e",
+                "7478f95d1e2fce6e",
+                "74f0f1551e2ed64c"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          }
+        ],
+        "caption_style": "measured-v51",
+        "mission": "14.0",
+        "voice_profile_sha256": "fb4f36ba2e417d97995114de204919b4a0b10b0e7f2f2b87577a8af09ad21351",
+        "voice_reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf",
+        "audio_content_verified": true,
+        "full_frame_reviewed": true,
+        "captions_reviewed": true,
+        "scene_reuse_policy": "sequential_no_loop",
+        "source_durations": [
+          17.535,
+          15.018333
+        ],
+        "graphics_style": "casasem-v4",
+        "crop_shifts_pixels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rendered_shots": 9,
+        "frame_modes": [
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait",
+          "reviewed_portrait"
+        ],
+        "concept": "tip12-livro-retirar",
+        "source_urls": [
+          "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
+          "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4"
+        ],
+        "source_license": "https://pixabay.com/service/license-summary/",
+        "voice": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
+        "render_version": 2,
+        "composition_revision": 14,
+        "audio_review": {
+          "expected_words": 62,
+          "recognized_words": 62,
+          "word_coverage": 1.0,
+          "word_precision": 1.0,
+          "mismatches": [],
+          "audio_content_verified": true,
+          "audio_sha256": "8c74b89f979bbecebf892bd2faff99560541bef2ce766018635b95b50c13fa77",
+          "expected_script_sha256": "5230c7b0625b2857d065211f035091924a7a7732b44f07196a4b2a55387f3902",
+          "transcript": "Você puxa o livro pela parte de cima? Quando os volumes estão apertados, fica difícil tirar um deles com firmeza. O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos. Evite forçar a parte superior ou comprimir os outros volumes. Deixe uma folga que permita retirar cada livro com cuidado. Vale lembrar na próxima arrumação.",
+          "language": "pt",
+          "asr_model": "Systran/faster-whisper-small",
+          "naturalness_verified": false,
+          "method": "automatic ASR agreement; not a perceptual pronunciation rating",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.4,
+              "word": " Você",
+              "probability": 0.815518856048584
+            },
+            {
+              "start": 0.4,
+              "end": 1.0,
+              "word": " puxa",
+              "probability": 0.7921630144119263
+            },
+            {
+              "start": 1.0,
+              "end": 1.2,
+              "word": " o",
+              "probability": 0.9973917007446289
+            },
+            {
+              "start": 1.2,
+              "end": 1.5,
+              "word": " livro",
+              "probability": 0.9920428395271301
+            },
+            {
+              "start": 1.5,
+              "end": 1.86,
+              "word": " pela",
+              "probability": 0.9854748249053955
+            },
+            {
+              "start": 1.86,
+              "end": 2.32,
+              "word": " parte",
+              "probability": 0.9983226656913757
+            },
+            {
+              "start": 2.32,
+              "end": 2.56,
+              "word": " de",
+              "probability": 0.9921194314956665
+            },
+            {
+              "start": 2.56,
+              "end": 3.02,
+              "word": " cima?",
+              "probability": 0.999508261680603
+            },
+            {
+              "start": 3.64,
+              "end": 4.0,
+              "word": " Quando",
+              "probability": 0.9792032241821289
+            },
+            {
+              "start": 4.0,
+              "end": 4.26,
+              "word": " os",
+              "probability": 0.991358757019043
+            },
+            {
+              "start": 4.26,
+              "end": 4.54,
+              "word": " volumes",
+              "probability": 0.7711119651794434
+            },
+            {
+              "start": 4.54,
+              "end": 5.14,
+              "word": " estão",
+              "probability": 0.9497762322425842
+            },
+            {
+              "start": 5.14,
+              "end": 6.04,
+              "word": " apertados,",
+              "probability": 0.9905576109886169
+            },
+            {
+              "start": 6.12,
+              "end": 6.46,
+              "word": " fica",
+              "probability": 0.9959213733673096
+            },
+            {
+              "start": 6.46,
+              "end": 7.08,
+              "word": " difícil",
+              "probability": 0.9816902279853821
+            },
+            {
+              "start": 7.08,
+              "end": 7.56,
+              "word": " tirar",
+              "probability": 0.9642001986503601
+            },
+            {
+              "start": 7.56,
+              "end": 7.88,
+              "word": " um",
+              "probability": 0.9959438443183899
+            },
+            {
+              "start": 7.88,
+              "end": 8.16,
+              "word": " deles",
+              "probability": 0.9988810420036316
+            },
+            {
+              "start": 8.16,
+              "end": 8.44,
+              "word": " com",
+              "probability": 0.9979098439216614
+            },
+            {
+              "start": 8.44,
+              "end": 9.2,
+              "word": " firmeza.",
+              "probability": 0.9798333644866943
+            },
+            {
+              "start": 9.82,
+              "end": 10.1,
+              "word": " O",
+              "probability": 0.9955797791481018
+            },
+            {
+              "start": 10.1,
+              "end": 10.56,
+              "word": " ideal",
+              "probability": 0.9987289309501648
+            },
+            {
+              "start": 10.56,
+              "end": 10.88,
+              "word": " é",
+              "probability": 0.9970236420631409
+            },
+            {
+              "start": 10.88,
+              "end": 11.2,
+              "word": " abrir",
+              "probability": 0.9893139600753784
+            },
+            {
+              "start": 11.2,
+              "end": 11.44,
+              "word": " um",
+              "probability": 0.9972981810569763
+            },
+            {
+              "start": 11.44,
+              "end": 11.88,
+              "word": " pequeno",
+              "probability": 0.9946622252464294
+            },
+            {
+              "start": 11.88,
+              "end": 12.32,
+              "word": " espaço",
+              "probability": 0.9974998831748962
+            },
+            {
+              "start": 12.32,
+              "end": 12.7,
+              "word": " ao",
+              "probability": 0.994682252407074
+            },
+            {
+              "start": 12.7,
+              "end": 13.12,
+              "word": " lado",
+              "probability": 0.9972066283226013
+            },
+            {
+              "start": 13.12,
+              "end": 13.34,
+              "word": " e",
+              "probability": 0.9840461611747742
+            },
+            {
+              "start": 13.34,
+              "end": 13.66,
+              "word": " tirar",
+              "probability": 0.9955621957778931
+            },
+            {
+              "start": 13.66,
+              "end": 13.9,
+              "word": " o",
+              "probability": 0.985828161239624
+            },
+            {
+              "start": 13.9,
+              "end": 14.2,
+              "word": " livro",
+              "probability": 0.9917022585868835
+            },
+            {
+              "start": 14.2,
+              "end": 14.46,
+              "word": " com",
+              "probability": 0.9971461892127991
+            },
+            {
+              "start": 14.46,
+              "end": 14.66,
+              "word": " as",
+              "probability": 0.9815738797187805
+            },
+            {
+              "start": 14.66,
+              "end": 14.92,
+              "word": " duas",
+              "probability": 0.9909495711326599
+            },
+            {
+              "start": 14.92,
+              "end": 15.62,
+              "word": " mãos.",
+              "probability": 0.9944130182266235
+            },
+            {
+              "start": 16.22,
+              "end": 16.9,
+              "word": " Evite",
+              "probability": 0.9873881340026855
+            },
+            {
+              "start": 16.9,
+              "end": 17.6,
+              "word": " forçar",
+              "probability": 0.9827724397182465
+            },
+            {
+              "start": 17.6,
+              "end": 17.8,
+              "word": " a",
+              "probability": 0.9814640879631042
+            },
+            {
+              "start": 17.8,
+              "end": 18.14,
+              "word": " parte",
+              "probability": 0.9980054497718811
+            },
+            {
+              "start": 18.14,
+              "end": 19.02,
+              "word": " superior",
+              "probability": 0.9977375268936157
+            },
+            {
+              "start": 19.02,
+              "end": 19.44,
+              "word": " ou",
+              "probability": 0.9615346193313599
+            },
+            {
+              "start": 19.44,
+              "end": 20.18,
+              "word": " comprimir",
+              "probability": 0.8988659183184305
+            },
+            {
+              "start": 20.18,
+              "end": 20.44,
+              "word": " os",
+              "probability": 0.9822419881820679
+            },
+            {
+              "start": 20.44,
+              "end": 20.76,
+              "word": " outros",
+              "probability": 0.9949398040771484
+            },
+            {
+              "start": 20.76,
+              "end": 21.38,
+              "word": " volumes.",
+              "probability": 0.9960069060325623
+            },
+            {
+              "start": 22.36,
+              "end": 22.74,
+              "word": " Deixe",
+              "probability": 0.9705631136894226
+            },
+            {
+              "start": 22.74,
+              "end": 22.94,
+              "word": " uma",
+              "probability": 0.9719989895820618
+            },
+            {
+              "start": 22.94,
+              "end": 23.46,
+              "word": " folga",
+              "probability": 0.9810938239097595
+            },
+            {
+              "start": 23.46,
+              "end": 23.64,
+              "word": " que",
+              "probability": 0.9821884036064148
+            },
+            {
+              "start": 23.64,
+              "end": 24.2,
+              "word": " permita",
+              "probability": 0.9810643196105957
+            },
+            {
+              "start": 24.2,
+              "end": 24.82,
+              "word": " retirar",
+              "probability": 0.9969571530818939
+            },
+            {
+              "start": 24.82,
+              "end": 25.12,
+              "word": " cada",
+              "probability": 0.9979707598686218
+            },
+            {
+              "start": 25.12,
+              "end": 25.56,
+              "word": " livro",
+              "probability": 0.996151864528656
+            },
+            {
+              "start": 25.56,
+              "end": 25.78,
+              "word": " com",
+              "probability": 0.9954285621643066
+            },
+            {
+              "start": 25.78,
+              "end": 26.28,
+              "word": " cuidado.",
+              "probability": 0.9903674125671387
+            },
+            {
+              "start": 26.96,
+              "end": 27.34,
+              "word": " Vale",
+              "probability": 0.943209707736969
+            },
+            {
+              "start": 27.34,
+              "end": 27.8,
+              "word": " lembrar",
+              "probability": 0.9910352528095245
+            },
+            {
+              "start": 27.8,
+              "end": 28.0,
+              "word": " na",
+              "probability": 0.9881103038787842
+            },
+            {
+              "start": 28.0,
+              "end": 28.46,
+              "word": " próxima",
+              "probability": 0.9988335967063904
+            },
+            {
+              "start": 28.46,
+              "end": 29.2,
+              "word": " arrumação.",
+              "probability": 0.9216880202293396
+            }
+          ]
+        },
+        "caption_review_method": "measured glyph bounds in conservative TikTok zone; sentence-level timing",
+        "framing_review_method": "source portrait semantic review, bounded proportional crop, decoded border samples",
+        "human_perceptual_review": false,
+        "required_public_credits": [
+          "Video — Sang_Soi; https://pixabay.com/videos/id-139803/; https://pixabay.com/service/license-summary/. Adaptacoes: enquadramento, cortes, narracao e legendas.",
+          "Video — Sang_Soi; https://pixabay.com/videos/id-139801/; https://pixabay.com/service/license-summary/. Adaptacoes: enquadramento, cortes, narracao e legendas."
+        ],
+        "source_licenses": [
+          "https://pixabay.com/service/license-summary/"
+        ],
+        "requested_voice": "chatterbox-v3-pt-br",
+        "voice_fallback_reason": null,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50,
+        "automated_photoreal_review": {
+          "id": "auto-b608021ab4cec751",
+          "video_sha256": "b608021ab4cec751b42f2f7d7cf961824d977f788fdcc1651bd78d754817cb22",
+          "status": "APPROVED",
+          "policy_version": 16,
+          "method": "automated_cpu_policy_review",
+          "automated": true,
+          "human_review": false,
+          "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+          "reviewed_at": "2026-12-01T16:06:35.309835+00:00",
+          "criteria": {
+            "photorealism": true,
+            "clarity": true,
+            "physical_coherence": true,
+            "motion": true,
+            "narrative": true,
+            "editing": true,
+            "variety": true,
+            "framing": true
+          },
+          "source_sha256": [
+            "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+            "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4"
+          ],
+          "source_receipts": [
+            {
+              "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "licensed_real_footage",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-01T16:04:39.169322+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://pixabay.com/service/license-summary/",
+              "native_dimensions": [
+                3840,
+                2160
+              ],
+              "portrait_crop": [
+                1312,
+                0,
+                1215,
+                2160
+              ],
+              "definition": {
+                "native_crop_width": 1215,
+                "native_crop_height": 2160,
+                "upscale_factor": 0.8888888888888888,
+                "native_full_hd": true
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "206a12c957be3c767c8daf30dfd0a24b471db9e45f6db0014cc2119a38d956fc",
+                  "21879449da3cb10668ea244677ef096fcff6132cafbce621cc2d5b8e9daf440e",
+                  "8883bc0c318fe8c135ce90d5353a2fa6264fe0079761f6569cceeec55c4c9107"
+                ],
+                "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+                "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+              },
+              "native_probe_artifact": {
+                "width": 3840,
+                "height": 2160,
+                "duration": 15.018333,
+                "sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "camera-captured footage",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "books",
+              "semantic_captions": [
+                "A person is sitting at a desk reading a book. The person is wearing a grey shirt and has short black hair. The book is open and the person is holding a pen.",
+                "A person is sitting at a desk writing something.",
+                "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
+              ]
+            },
+            {
+              "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "licensed_real_footage",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-01T16:04:27.762870+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://pixabay.com/service/license-summary/",
+              "native_dimensions": [
+                3840,
+                2160
+              ],
+              "portrait_crop": [
+                1312,
+                0,
+                1215,
+                2160
+              ],
+              "definition": {
+                "native_crop_width": 1215,
+                "native_crop_height": 2160,
+                "upscale_factor": 0.8888888888888888,
+                "native_full_hd": true
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "0a86140b84ea4e64a02eb0d6ee076c6e92fab25aec72f8ff754aa70968cca5f1",
+                  "79153d1b40d2f55436f6c2aaa4bc586e0f836bc21bdbdb3a2abfdc9be3dc29f8",
+                  "a02faf96d22c073fd02c7b8c445ff0a7e51d214a6883f1c1fa8cf1696788c361"
+                ],
+                "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+                "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+              },
+              "native_probe_artifact": {
+                "width": 3840,
+                "height": 2160,
+                "duration": 17.535,
+                "sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "camera-captured footage",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "books",
+              "semantic_captions": [
+                "A person is sitting at a desk writing something with a pencil.",
+                "A person is writing in a book with a pencil.",
+                "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
+              ]
+            }
+          ]
+        },
+        "photorealistic_review_id": "auto-b608021ab4cec751",
+        "visual_editorial_approved": true,
+        "visual_style": "photorealistic",
+        "automated_review": true,
+        "review_policy": "mission102_cpu_semantics_motion_licensed_source",
+        "source_rights": [
+          {
+            "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+            "source_url": "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
+            "source_page": "https://pixabay.com/videos/id-139803/",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "binding_terms": "https://pixabay.com/service/terms/",
+            "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+            "page_sha256": "e2815131ea52258dc4d5c9002f732bf423fc73d602f30e673155852a9420d4b1",
+            "author": "Sang_Soi",
+            "commercial_use": true,
+            "reviewed_at": "2026-12-01T01:29:36.357422+00:00",
+            "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+            "api_endpoint": "https://pixabay.com/api/videos/",
+            "api_response_sha256": "e2815131ea52258dc4d5c9002f732bf423fc73d602f30e673155852a9420d4b1",
+            "license_policy": {
+              "version": 1,
+              "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+              "terms_url": "https://pixabay.com/service/terms/",
+              "license_url": "https://pixabay.com/service/license-summary/",
+              "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+              "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+              "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+              "max_policy_age_days": 7,
+              "api_docs_url": "https://pixabay.com/api/docs/",
+              "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+              "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+              "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+              "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+              "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+              "terms_evidence_age_days": 13.99
+            },
+            "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+          },
+          {
+            "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+            "source_url": "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4",
+            "source_page": "https://pixabay.com/videos/id-139801/",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "binding_terms": "https://pixabay.com/service/terms/",
+            "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+            "page_sha256": "b835107ef6be98809a487acd79e4d7e432384cc38c479b7b8aa70184c7ab676a",
+            "author": "Sang_Soi",
+            "commercial_use": true,
+            "reviewed_at": "2026-12-01T01:35:47.422490+00:00",
+            "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+            "api_endpoint": "https://pixabay.com/api/videos/",
+            "api_response_sha256": "b835107ef6be98809a487acd79e4d7e432384cc38c479b7b8aa70184c7ab676a",
+            "license_policy": {
+              "version": 1,
+              "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+              "terms_url": "https://pixabay.com/service/terms/",
+              "license_url": "https://pixabay.com/service/license-summary/",
+              "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+              "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+              "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+              "max_policy_age_days": 7,
+              "api_docs_url": "https://pixabay.com/api/docs/",
+              "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+              "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+              "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+              "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+              "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+              "terms_evidence_age_days": 13.99
+            },
+            "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+          }
+        ],
+        "semantic_reviews": [
+          {
+            "method": "automated_cpu_portrait_frame_semantics",
+            "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+            "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+            "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+            "model_license_id": "Apache-2.0",
+            "family": "books",
+            "captions": [
+              "A person is sitting at a desk writing something with a pencil.",
+              "A person is writing in a book with a pencil.",
+              "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
+            ],
+            "frame_sha256": [
+              "0a86140b84ea4e64a02eb0d6ee076c6e92fab25aec72f8ff754aa70968cca5f1",
+              "79153d1b40d2f55436f6c2aaa4bc586e0f836bc21bdbdb3a2abfdc9be3dc29f8",
+              "a02faf96d22c073fd02c7b8c445ff0a7e51d214a6883f1c1fa8cf1696788c361"
+            ],
+            "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
+            "frame_mode": "reviewed_portrait",
+            "editorial_id": null,
+            "accepted": true,
+            "review_seconds": 68.064,
+            "human_review": false,
+            "hosted_inference_calls": 0,
+            "decoder_pass": true,
+            "freeze_intervals_over_1s": 0,
+            "freeze_threshold_db": -50
+          },
+          {
+            "method": "automated_cpu_portrait_frame_semantics",
+            "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+            "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+            "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+            "model_license_id": "Apache-2.0",
+            "family": "books",
+            "captions": [
+              "A person is sitting at a desk reading a book. The person is wearing a grey shirt and has short black hair. The book is open and the person is holding a pen.",
+              "A person is sitting at a desk writing something.",
+              "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
+            ],
+            "frame_sha256": [
+              "206a12c957be3c767c8daf30dfd0a24b471db9e45f6db0014cc2119a38d956fc",
+              "21879449da3cb10668ea244677ef096fcff6132cafbce621cc2d5b8e9daf440e",
+              "8883bc0c318fe8c135ce90d5353a2fa6264fe0079761f6569cceeec55c4c9107"
+            ],
+            "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
+            "frame_mode": "reviewed_portrait",
+            "editorial_id": null,
+            "accepted": true,
+            "review_seconds": 68.051,
+            "human_review": false,
+            "hosted_inference_calls": 0,
+            "decoder_pass": true,
+            "freeze_intervals_over_1s": 0,
+            "freeze_threshold_db": -50
+          }
+        ]
+      },
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-03-1-b608021ab4cec751.mp4",
+      "script_lines": [
+        "Você puxa o livro pela parte de cima?",
+        "Quando os volumes estão apertados, fica difícil tirar um deles com firmeza.",
+        "O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos.",
+        "Evite forçar a parte superior ou comprimir os outros volumes.",
+        "Deixe uma folga que permita retirar cada livro com cuidado. Vale lembrar na próxima arrumação."
+      ],
+      "script_sha256": "3ca7aea61c998835b8de4c68209c7031588a30ff63cad2f82abe87ca1b7402cb",
+      "media_storage": "release",
+      "render_version": 2,
+      "video_origin": "licensed_stock_cpu_review",
+      "first_test_outside_recurring_slots": false,
+      "publishing_status": "READY_FOR_EXISTING_BUFFER_RUNNER",
+      "editorial": {
+        "topic_id": "livro-retirar",
+        "problem_id": "livro-retirar",
+        "solution_id": "book-removal-grip",
+        "narrative_id": "hook-problem-demonstration-solution-cta",
+        "hook_id": "voce puxa o livro pela parte de cima",
+        "environment": "living",
+        "objects": [
+          "livro"
+        ],
+        "instruction_ids": [
+          "book-removal-grip"
+        ]
+      }
     }
   ]
 }
