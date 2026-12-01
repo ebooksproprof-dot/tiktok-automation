@@ -1312,11 +1312,11 @@
       "books"
     ],
     "script_lines": [
-      "Você puxa o livro pela ponta da lombada?",
-      "Quando os volumes estão apertados, fica difícil segurar a peça com firmeza.",
-      "Abra um pequeno espaço ao lado e segure o livro pelas laterais, apoiando o volume.",
-      "Evite forçar a parte superior ou comprimir os outros livros na estante.",
-      "Deixe uma folga que permita retirar cada volume com cuidado. Salve esta dica para a sua estante."
+      "Você puxa o livro pela parte de cima?",
+      "Quando os volumes estão apertados, fica difícil tirar um deles com firmeza.",
+      "O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos.",
+      "Evite forçar a parte superior ou comprimir os outros volumes.",
+      "Deixe uma folga que permita retirar cada livro com cuidado. Salve esta dica para a sua estante."
     ],
     "target_seconds": 30,
     "legacy_script_lines": [
@@ -1327,7 +1327,17 @@
       "Se o apoio estiver instável, organize uma parte menor da estante antes de mexer no restante.",
       "Deixe uma folga que permita retirar cada volume com cuidado. Salve para organizar sua estante."
     ],
-    "script_format": "30s-lara-v1"
+    "script_format": "30s-lara-v1",
+    "asr_rejected_script_lines": [
+      [
+        "Você puxa o livro pela ponta da lombada?",
+        "Quando os volumes estão apertados, fica difícil segurar a peça com firmeza.",
+        "Abra um pequeno espaço ao lado e segure o livro pelas laterais, apoiando o volume.",
+        "Evite forçar a parte superior ou comprimir os outros livros na estante.",
+        "Deixe uma folga que permita retirar cada volume com cuidado. Salve esta dica para a sua estante."
+      ]
+    ],
+    "script_revision_note": "2026-12-01: Whisper small+medium heard lombada->bombada, segure->segura, na estante->laestantes/da (run 46675157557); rewritten without them."
   },
   {
     "id": "vassoura-cerdas",
