@@ -28,7 +28,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core tesseract-ocr tesseract-ocr-por
           python -m pip install 'Pillow==12.3.0' 'numpy==1.26.4' 'google-auth==2.38.0' 'requests==2.32.3' 'playwright==1.51.0'
-          python -m playwright install --with-deps chromium
+          # ubuntu-latest is 26.04, where Playwright 1.51 cannot install Chromium;
+          # use the runner image's Google Chrome like the existing publisher does.
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then
+            python -m playwright install --with-deps chromium || echo '::warning::No browser; JavaScript-only rights pages will be UNAVAILABLE'
+          fi
           python -m venv "$RUNNER_TEMP/casasem-asr"
           "$RUNNER_TEMP/casasem-asr/bin/pip" install 'faster-whisper==1.2.1'
           echo "ASR_PYTHON=$RUNNER_TEMP/casasem-asr/bin/python" >> "$GITHUB_ENV"
