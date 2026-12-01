@@ -86,6 +86,13 @@ Fatos verificados nesta data:
   visível **não confirmados**: o runner coleta as páginas e, sem afirmação oficial nem confirmação
   do dono, os episódios ficam `HELD_FLOW_RIGHTS_UNVERIFIED`.
 - Resolução do plano gratuito não confirmada (fontes indicam 720p); `flow_upscale_allowed=false`.
+- Run 46714463836 (01/12 18:31 UTC): workflow do Flow completo; `FLOW_DRIVE_CREDENTIAL_MISSING`.
+  Evidência oficial coletada no runner (`flow_rights.json`, sha `62188dc4…`): a ajuda do Flow responde
+  à pergunta sobre uso comercial apenas com "The Terms of Service govern how these tools may be used
+  ... Google won't claim ownership over that content" — sem afirmação explícita de uso comercial.
+  Estado: `UNVERIFIED` (falta `commercial_use_basis`). Só o dono pode confirmar
+  (`google_flow.commercial_use_confirmed_by_owner`).
+- PRs #19 (sem teto de MB), #20 (pipeline do Flow), #21 (Chrome da imagem no ubuntu 26.04).
 
 ## 1. Ponto de partida verificado
 
