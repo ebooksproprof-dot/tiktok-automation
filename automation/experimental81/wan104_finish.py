@@ -30,8 +30,8 @@ def download(clip, folder):
         if not clip['url'].startswith('https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-'):
             raise ValueError('WAN_SOURCE_HOST_NOT_TRUSTED')
         with urllib.request.urlopen(clip['url'], timeout=60) as response:
-            body = response.read(20_000_001)
-        if len(body) > 20_000_000 or hashlib.sha256(body).hexdigest() != clip['sha256']:
+            body = response.read()
+        if hashlib.sha256(body).hexdigest() != clip['sha256']:
             raise ValueError('WAN_SOURCE_BYTES_DO_NOT_MATCH')
         path.write_bytes(body)
     if render.sha(path) != clip['sha256']:

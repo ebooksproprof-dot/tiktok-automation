@@ -53,8 +53,8 @@ def validate(path, *, ai_only30=False):
             errors.append('AI-only duration outside 30.0 ± 0.15 seconds')
     elif not 15 <= duration <= 28:
         errors.append('Duration outside 15–28 seconds')
-    if not 100_000 <= path.stat().st_size <= 20_000_000:
-        errors.append('File outside 100 KB–20 MB')
+    if path.stat().st_size < 100_000:  # Empty/corrupt guard only; no MB ceiling (owner, 2026-12-01).
+        errors.append('File below 100 KB')
     check = subprocess.run(['ffmpeg', '-hide_banner', '-xerror', '-i', str(path),
                             '-vf', 'blackdetect=d=0.3:pix_th=0.10:pic_th=0.98',
                             '-af', 'volumedetect,silencedetect=noise=-45dB:d=0.8',

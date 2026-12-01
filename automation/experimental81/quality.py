@@ -17,13 +17,13 @@ class Policy:
     width: int = 1080
     height: int = 1920
     min_bytes: int = 100_000
-    max_bytes: int = 20_000_000
+    max_bytes: int | None = None  # No MB ceiling (owner, 2026-12-01).
 
     def check(self):
         if (not math.isfinite(self.target_seconds) or not math.isfinite(self.tolerance_seconds)
                 or not 1 <= self.target_seconds <= 120 or not 0 < self.tolerance_seconds <= .5
                 or self.width < 2 or self.height < 2 or self.width % 2 or self.height % 2
-                or not 0 < self.min_bytes < self.max_bytes <= 100_000_000):
+                or not 0 < self.min_bytes or (self.max_bytes is not None and self.max_bytes <= self.min_bytes)):
             raise ValueError('INVALID_EXPERIMENTAL_POLICY')
 
 
@@ -37,7 +37,8 @@ def validate(path, profile='hybrid30', policy=None):
     policy = policy or Policy()
     policy.check()
     path = Path(path)
-    if path.suffix.lower() != '.mp4' or not policy.min_bytes <= path.stat().st_size <= policy.max_bytes:
+    size = path.stat().st_size
+    if path.suffix.lower() != '.mp4' or size < policy.min_bytes or (policy.max_bytes is not None and size > policy.max_bytes):
         raise ValueError('MP4_SIZE_OR_EXTENSION_INVALID')
     try:
         meta = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams',

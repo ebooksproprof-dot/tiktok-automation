@@ -247,11 +247,7 @@ def submit_post(token, post, creator_info):
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "video.mp4"
         with urllib.request.urlopen(post["video_url"], timeout=30) as response, path.open("wb") as out:
-            total = 0
             while chunk := response.read(1024 * 1024):
-                total += len(chunk)
-                if total > 20_000_000:
-                    raise ValueError("Hosted media exceeds budget")
                 out.write(chunk)
         quality = validate(path, ai_only30=True)
         if quality["sha256"] != post["quality"]["sha256"]:

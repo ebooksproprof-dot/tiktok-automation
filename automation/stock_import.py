@@ -16,7 +16,7 @@ from media_quality import validate
 from release_media import API, REPO, request
 
 TAG = 'stock-inbox'
-MAX_VIDEO_BYTES = 20_000_000
+MAX_VIDEO_BYTES = None  # No MB ceiling (owner, 2026-12-01).
 MAX_MANIFEST_BYTES = 128_000
 IDENTITY = {'avatar_id': '7616458821397659655', 'voice_name': 'Keren', 'locale': 'pt-BR'}
 ATTESTATIONS = ('identity_reviewed', 'lip_sync_reviewed', 'subtitles_reviewed',
@@ -72,14 +72,14 @@ def safe_asset_url(asset):
 def download(asset, path, limit):
     url = safe_asset_url(asset)
     size = asset.get('size')
-    if type(size) is not int or not 0 < size <= limit:
+    if type(size) is not int or size <= 0 or (limit is not None and size > limit):
         raise ValueError('ASSET_SIZE_LIMIT')
     # Public asset URL only; no token is sent through GitHub's binary redirect.
     with urllib.request.urlopen(url, timeout=60) as response, Path(path).open('wb') as target:
         total = 0
-        while chunk := response.read(min(1024 * 1024, limit + 1)):
+        while chunk := response.read(1024 * 1024):
             total += len(chunk)
-            if total > limit:
+            if limit is not None and total > limit:
                 raise ValueError('DOWNLOAD_SIZE_LIMIT')
             target.write(chunk)
     if total != size:

@@ -76,8 +76,8 @@ def attach(queue, item_id, video, manifest, config):
     video = Path(video)
     if not video.is_file() or video.suffix.lower() != '.mp4':
         raise ValueError('A real local MP4 is required')
-    if not 100_000 <= video.stat().st_size <= 20_000_000:
-        raise ValueError('Candidate outside existing media size limits')
+    if video.stat().st_size < 100_000:
+        raise ValueError('Candidate below the 100 KB integrity floor')
     digest = hashlib.sha256(video.read_bytes()).hexdigest()
     if manifest.get('sha256') != digest:
         raise ValueError('Candidate hash mismatch')

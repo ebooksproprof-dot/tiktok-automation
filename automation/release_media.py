@@ -62,8 +62,8 @@ def publish(path, post_id, quality):
             raise ValueError('Third ID requires a separately confirmed authorized live test; routine limit remains two')
     body = path.read_bytes()
     digest = hashlib.sha256(body).hexdigest()
-    if not quality.get('technical_pass') or digest != quality.get('sha256') or len(body) > 20_000_000:
-        raise ValueError('Release upload requires validated media within 20 MB')
+    if not quality.get('technical_pass') or digest != quality.get('sha256'):
+        raise ValueError('Release upload requires validated media with the reviewed hash')
     token = os.getenv('GH_TOKEN', '')
     if not token or os.getenv('GITHUB_ACTIONS') != 'true':
         raise RuntimeError('Release upload requires authorized cloud runner token')
@@ -72,7 +72,7 @@ def publish(path, post_id, quality):
     release = request(API + '/releases/tags/' + tag, token)
     if release is None:
         # Official Releases quotas have no total-size/bandwidth charge. Keep
-        # prior months intact; the monthly 64-file and 20MB/output limits remain.
+        # prior months intact; the monthly 64-file limit remains (no MB ceiling, owner 2026-12-01).
         # Evidence: automation/mission102-evidence/release-storage-policy.json.
         release = request(API + '/releases', token, 'POST', {
             'tag_name': tag, 'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
