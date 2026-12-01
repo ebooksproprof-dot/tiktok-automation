@@ -16,6 +16,12 @@ CACHE = Path(__file__).with_name('stock_license_evidence.json')
 POLICY = Path(__file__).with_name('pixabay_license_policy.json')
 API_CHECKS = 0
 MAX_API_CHECKS = 6  # Two outputs can require three short source clips each.
+# Weekly refresh is preferred. When the official pages are unreachable from the
+# runner, the last positively verified terms stay usable for a bounded period;
+# the per-asset authenticated API binding is still required every time.
+FRESH_POLICY_DAYS = 7
+STALE_POLICY_LIMIT_DAYS = 30
+_REFRESH_UNAVAILABLE = False  # Do not repeat ~90s timeouts for every candidate.
 
 
 class SourceLicenseBudgetExceeded(RuntimeError):
@@ -61,13 +67,44 @@ def refreshed_policy(policy, terms, docs, now=None):
         verification_method='current_official_public_HTTPS_terms_and_API_documentation')
 
 def policy_evidence():
+    global _REFRESH_UNAVAILABLE
     policy = json.loads(POLICY.read_text()) if POLICY.exists() else {}
     try:
         checked = dt.datetime.fromisoformat(policy['retrieved_at'])
         age = dt.datetime.now(dt.timezone.utc)-checked
-        current = checked.tzinfo and dt.timedelta(0) <= age <= dt.timedelta(days=7)
+        current = checked.tzinfo and dt.timedelta(0) <= age <= dt.timedelta(days=FRESH_POLICY_DAYS)
+        usable_stale = bool(checked.tzinfo) and dt.timedelta(0) <= age <= dt.timedelta(days=STALE_POLICY_LIMIT_DAYS)
     except (KeyError, ValueError, TypeError):
-        current = False
+        current = usable_stale = False
+    if not current and usable_stale and _REFRESH_UNAVAILABLE:
+        return stale_policy(policy, age)
+    if not current:
+        try:
+            return refresh_policy(policy)
+        except Exception:
+            _REFRESH_UNAVAILABLE = True
+            if usable_stale:
+                return stale_policy(policy, age)
+            raise ValueError('CURRENT_OFFICIAL_API_LICENSE_POLICY_REQUIRED') from None
+    return checked_policy(policy)
+
+
+def stale_policy(policy, age):
+    checked_policy(policy)
+    return dict(policy, terms_refresh='UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED',
+                terms_evidence_age_days=round(age.total_seconds()/86400, 2))
+
+
+def checked_policy(policy):
+    if ('commercial or non-commercial purposes' not in policy.get('commercial_grant_excerpt', '')
+            or 'Content License' not in policy.get('api_license_excerpt', '')
+            or not policy.get('api_docs_url')):
+        raise ValueError('CURRENT_OFFICIAL_API_LICENSE_POLICY_REQUIRED')
+    return policy
+
+
+def refresh_policy(policy):
+    current = False
     if not current:
         # Prefer simple official HTTPS documents; browser challenges must not be
         # the only path to retrieving a publicly accessible license. No bypass.

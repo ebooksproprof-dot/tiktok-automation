@@ -281,6 +281,7 @@ def candidate_records(inbox, cache):
                 continue
             f = min(files, key=lambda x: (not crop_capable(x['width'], x['height']), x['width']*x['height']))
             r = dict(provider='pixabay', provider_id=str(hit['id']), url=f['url'],
+                     width=f['width'], height=f['height'],
                      source_page=hit['pageURL'], author=plain(hit['user']),
                      license_url='https://pixabay.com/service/license-summary/',
                      selection_reason='Provider tags: '+plain(hit['tags']),
@@ -314,6 +315,20 @@ def scripts(pool, queue, state, reserved_topics=()):
         if sources:
             result.append((concept, [r['id'] for r in sources], lines))
     return result
+
+
+def geometry_viable(record):
+    """Known dimensions that can never fill 9:16 natively are not downloaded."""
+    width, height = record.get('width'), record.get('height')
+    if type(width) is not int or type(height) is not int or width <= 0 or height <= 0:
+        return True  # Unknown: measure the actual bytes.
+    from photoreal_policy import approved_crop_id, automated_crop_candidate
+    if approved_crop_id(record.get('sha256')):
+        return True
+    factor = max(1080/width, 1920/height)
+    if (1080*1920)/(width*height*factor*factor) >= .80 and factor <= 1.5:
+        return True
+    return automated_crop_candidate(width, height)
 
 
 def repaired_context(prior, record):
@@ -386,6 +401,8 @@ def run(stage=False, soon=False, limit=2):
     for candidate in records:
         if nominate(candidate) not in available_families:
             continue  # Don't spend review positions on an exhausted editorial family.
+        if not geometry_viable(candidate):
+            continue  # Never spend one of six review positions on a guaranteed crop failure.
         if len(outputs) >= min(limit, TARGET-occupied) or examined >= MAX_CANDIDATES:
             break
         key = candidate['url']
