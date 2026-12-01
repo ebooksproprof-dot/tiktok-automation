@@ -8732,14 +8732,18 @@
       "provider_id": "6b0068417efc64d5e42eee8d",
       "publicly_verified": false,
       "public_urls": []
+    },
+    "casasem-2026-12-01-1": {
+      "status": "QUEUED",
+      "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+      "scheduled_at": "2026-12-01T10:00:00-03:00",
+      "origin_draft_id": "resume-fogao-frente-20261130-v1",
+      "publicly_verified": false
     }
   },
   "last_run": {
-    "status": "CHATTERBOX_FEMALE_REFERENCE_AND_REVIEW_PENDING",
-    "created": 0,
-    "target": 4,
-    "reason": "Licensed female identity and perceptual approval required",
-    "paid_services_enabled": false,
+    "status": "REVIEWED_PHOTOREAL_EPISODE_QUEUED",
+    "created": 1,
     "publication_confirmed": false
   },
   "refill_events": {
