@@ -2600,7 +2600,7 @@
     },
     "casasem-2026-12-01-1": {
       "provider": "buffer",
-      "status": "SCHEDULED",
+      "status": "AWAITING_PUBLIC_VERIFICATION",
       "submitted_at": "2026-12-01T01:07:22Z",
       "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-01-1-9a0556b1e17c2795.mp4",
@@ -2804,18 +2804,33 @@
       "publicly_verified": false,
       "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
       "buffer_post_id": "6b0e1dcdec6227c37e11b2f2",
-      "last_checked_at": "2026-12-01T01:07:27Z",
-      "buffer_status": "scheduled",
-      "buffer_external_link": null,
-      "buffer_sent_at_present": false
+      "last_checked_at": "2026-12-01T14:54:01Z",
+      "buffer_status": "sent",
+      "buffer_external_link": "https://tiktok.com/@.casasemesforo/video/7714320496191343892",
+      "buffer_sent_at_present": true,
+      "buffer_sent_at": "2026-12-01T13:05:26.041000+00:00",
+      "verification_source": "Buffer API sent + automatic + exact-account externalLink",
+      "public_visibility_evidence": {
+        "checked_at": "2026-12-01T14:54:12.205943+00:00",
+        "url": "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892",
+        "video_id": "7714320496191343892",
+        "public_playback_verified": false,
+        "caption_hook_matches": false,
+        "playback_progressed": true,
+        "media_duration": 30.155804,
+        "width": 576,
+        "height": 1024,
+        "authenticated": false,
+        "method": "public browser video + matching caption + playback progression"
+      },
+      "provider_sent_verified": true,
+      "candidate_public_urls": [
+        "https://www.tiktok.com/@.casasemesforo/video/7714320496191343892"
+      ],
+      "last_reconcile_attempt_at": "2026-12-01T14:54:12Z"
     }
   },
   "buffer_api_usage": [
-    "2026-11-01T11:31:15.964679Z",
-    "2026-11-01T12:01:23.658676Z",
-    "2026-11-01T12:48:55.464589Z",
-    "2026-11-01T13:52:24.387875Z",
-    "2026-11-01T14:45:36.438253Z",
     "2026-11-01T20:37:43.593213Z",
     "2026-11-01T21:42:54.805024Z",
     "2026-11-01T22:42:59.669251Z",
@@ -3018,7 +3033,8 @@
     "2026-12-01T01:07:18.408171Z",
     "2026-12-01T01:07:18.596650Z",
     "2026-12-01T01:07:23.518722Z",
-    "2026-12-01T01:07:26.900976Z"
+    "2026-12-01T01:07:26.900976Z",
+    "2026-12-01T14:54:01.454242Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3026,25 +3042,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 146,
-        "reset_at": "2026-12-01T01:22:19.035271Z",
-        "observed_at": "2026-12-01T01:07:27.035271Z"
+        "remaining": 149,
+        "reset_at": "2026-12-01T15:09:01.796599Z",
+        "observed_at": "2026-12-01T14:54:01.796599Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 595,
-        "reset_at": "2026-12-01T23:25:06.035271Z",
-        "observed_at": "2026-12-01T01:07:27.035271Z"
+        "remaining": 594,
+        "reset_at": "2026-12-01T23:25:05.796599Z",
+        "observed_at": "2026-12-01T14:54:01.796599Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 906,
-        "reset_at": "2026-12-17T01:30:15.035271Z",
-        "observed_at": "2026-12-01T01:07:27.035271Z"
+        "remaining": 905,
+        "reset_at": "2026-12-17T01:30:14.796599Z",
+        "observed_at": "2026-12-01T14:54:01.796599Z"
       }
     },
     "consecutive_errors": 0,
