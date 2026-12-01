@@ -1,0 +1,111 @@
+{
+  "candidate_id": "unmute-lara",
+  "engine": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
+  "reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf",
+  "source_seconds": 30.28,
+  "duration": 29.99266666666667,
+  "lines": [
+    "Você limpa o fogão e esquece a parte da frente?",
+    "Com ele desligado e frio, confira as orientações do fabricante.",
+    "Remova apenas as peças que o manual permite retirar.",
+    "Use pano macio e produto indicado para o fogão.",
+    "Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos.",
+    "Na próxima limpeza, confira também a frente do seu fogão."
+  ],
+  "timings": [
+    [
+      0.0,
+      4.090909090909091,
+      "Você limpa o fogão e esquece a parte da frente?"
+    ],
+    [
+      4.090909090909091,
+      9.26470588235294,
+      "Com ele desligado e frio, confira as orientações do fabricante."
+    ],
+    [
+      9.26470588235294,
+      14.037433155080214,
+      "Remova apenas as peças que o manual permite retirar."
+    ],
+    [
+      14.037433155080214,
+      18.068181818181817,
+      "Use pano macio e produto indicado para o fogão."
+    ],
+    [
+      18.068181818181817,
+      24.705882352941174,
+      "Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos."
+    ],
+    [
+      24.705882352941174,
+      29.99266666666667,
+      "Na próxima limpeza, confira também a frente do seu fogão."
+    ]
+  ],
+  "utterances": [
+    {
+      "key": "e514067df4735c2733eb1dbb4f3da7a1a45993229b2a711b48fd9d7a90e9e12f",
+      "text": "Você limpa o fogão e esquece a parte da frente?",
+      "sha256": "1243a243ec582015534aad88117e32dc5b194429b2db8ddb88c16b607363363d",
+      "inference_seconds": 63.07753439000021
+    },
+    {
+      "key": "02fef30a5a2817a3516bd865156d8713ef389f103edd1a6a02573af748ffe846",
+      "text": "Com ele desligado e frio, confira as orientações do fabricante.",
+      "sha256": "3d1a160cfa619e57455dedd055d5a693f6700461f9d11ee841e948b0cd238799",
+      "inference_seconds": 54.23326337200001
+    },
+    {
+      "key": "f34a2c2a2760bbe92a8d71459bd313b7001d18dd40f5fb1b5799db0f019900ad",
+      "text": "Remova apenas as peças que o manual permite retirar.",
+      "sha256": "9e6fd60a73347c89cf32f8e87291c06c21cd5417800d0fcd2ce080512c3ba084",
+      "inference_seconds": 50.769886741999926
+    },
+    {
+      "key": "fdadcf0dd83a96b72effe511b9b9c8cd1ac7f7241bc31669a1a05c7297036bff",
+      "text": "Use pano macio e produto indicado para o fogão.",
+      "sha256": "a212815fa6d2712b9f353e33b8eeb90fd5a80cf68bb22072f63fef59d6dbca03",
+      "inference_seconds": 46.42296527899998
+    },
+    {
+      "key": "9e70a6442c1af95398ea218649731e0d209ca82f15f53d3a80aeeac42e420496",
+      "text": "Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos.",
+      "sha256": "0db2fb28bfe4a12bbe6f185941ef835b4bba4d1a584b32900253d3fdd68249f8",
+      "inference_seconds": 76.23573997599988
+    },
+    {
+      "key": "4f93ede1bf7da887130e9b4e3505d724b029153406038cfc041c4addc0a04bf0",
+      "text": "Na próxima limpeza, confira também a frente do seu fogão.",
+      "sha256": "a345e0538f8e57d7ad693f667497d2d9f2ce52e0cd8df5fa8750c22a292d52ef",
+      "inference_seconds": 65.19757530800007
+    }
+  ],
+  "wav_sha256": "42a12189eb1da775d7daf5eed892ebebec4cc486080bd7b5d69d441ebf030ea3",
+  "inference": {
+    "seed": 15,
+    "temperature": 0.65,
+    "cfg_weight": 0.5,
+    "exaggeration": 0.5
+  },
+  "voice_perceptual_review_approved": false,
+  "publication_approved": false,
+  "rights": [
+    "https://huggingface.co/kyutai/tts-voices/blob/323332d33f997de8394f24a193e1a76df720e01a/README.md#voice-donations",
+    "https://kyutai.org/next/legal/Terms%20of%20Use%20-%20Unmute%20Voice%20Donation%20Project%20v1.pdf"
+  ],
+  "postprocessing": "bounded quiet join edit only; no new synthesis; original source utterances preserved",
+  "pause_edit_receipt": {
+    "method": "PCM16 RMS below -60dB; middle of inter-utterance quiet only; 150ms edge reserve",
+    "source_seconds_before": 30.28,
+    "source_seconds_after": 29.92,
+    "removed_source_intervals": [
+      [
+        18.02,
+        18.38
+      ]
+    ],
+    "raw_utterances_preserved": true
+  }
+}

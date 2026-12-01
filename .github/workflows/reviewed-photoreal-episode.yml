@@ -1,0 +1,64 @@
+name: CasaSemEsforco Reviewed Photoreal Episode
+on:
+  workflow_run:
+    workflows: [CasaSemEsforco Mission15 owner voice approval]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      audit_only:
+        description: 'Read-only audiovisual audit; never writes the queue or Buffer'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: casasemesforco-reviewed-photoreal-handoff
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require an explicit owner listening approval
+        if: github.event_name != 'workflow_dispatch' || inputs.audit_only != true
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          identity=json.loads(Path('automation/voice_identity.json').read_text())
+          if identity.get('status')!='APPROVED' or identity.get('perceptual_review_approved') is not True:
+              raise SystemExit('VOICE_LISTENING_APPROVAL_PENDING: no queue or Buffer write')
+          PY
+      - name: Install existing audiovisual validators
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install 'Pillow==12.3.0' 'numpy==1.26.4'
+      - name: Serialize the existing shared state
+        if: github.event_name != 'workflow_dispatch' || inputs.audit_only != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python automation/cloud_lease.py
+          git pull --ff-only origin main
+      - name: Revalidate reviewed episode and hand off idempotently
+        if: github.event_name != 'workflow_dispatch' || inputs.audit_only != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/reviewed_episode_stage.py --pack automation/resume-20261130-evidence/episode
+      - name: Audit preserved media without activating the candidate voice
+        if: github.event_name == 'workflow_dispatch' && inputs.audit_only == true
+        run: python automation/reviewed_episode_stage.py --pack automation/resume-20261130-evidence/episode --audit-only
+      - name: Release shared state lease
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.audit_only != true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/cloud_lease.py --release

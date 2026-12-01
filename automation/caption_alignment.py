@@ -1,7 +1,7 @@
 """Use observed ASR word times only when the complete word sequence matches."""
 import math
 from audio_review import words
-from caption_layout import layout
+from caption_layout import chunks as measured_chunks
 
 
 def align(lines, recognition, utterance_windows=None):
@@ -21,15 +21,7 @@ def align(lines, recognition, utterance_windows=None):
             previous=end
     chunks=[]
     for line_index,line in enumerate(lines):
-        current=''
-        for word in line.split():
-            proposed=(current+' '+word).strip()
-            try:layout(proposed)
-            except ValueError:
-                if not current:raise
-                chunks.append((current,line_index));current=word;layout(current)
-            else:current=proposed
-        if current:chunks.append((current,line_index))
+        chunks.extend((text,line_index) for text in measured_chunks(line))
     result=[];offset=0
     for text,line_index in chunks:
         count=len(words(text));first,last=observed[offset],observed[offset+count-1]

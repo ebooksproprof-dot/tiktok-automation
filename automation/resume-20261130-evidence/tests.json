@@ -1,0 +1,8 @@
+{
+  "suite_command": "python -m unittest discover -s automation/tests -v",
+  "tests_passed": 521,
+  "failed": 0,
+  "elapsed_seconds": 29.371,
+  "integration": "Actual FFmpeg encodes, 24000/1001 inputs, 900 frames at exact 30 fps, synthetic test fixtures only",
+  "simulation_is_not_publication_evidence": true
+}

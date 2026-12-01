@@ -1,0 +1,42 @@
+[
+  {
+    "id": "9462943",
+    "sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+    "novelty": "PASS",
+    "motion": {
+      "decoder_pass": true,
+      "freeze_intervals_over_1s": 0,
+      "freeze_threshold_db": -50
+    }
+  },
+  {
+    "id": "9462938",
+    "sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+    "novelty": "PASS",
+    "motion": {
+      "decoder_pass": true,
+      "freeze_intervals_over_1s": 0,
+      "freeze_threshold_db": -50
+    }
+  },
+  {
+    "id": "9472816",
+    "sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+    "novelty": "PASS",
+    "motion": {
+      "decoder_pass": true,
+      "freeze_intervals_over_1s": 0,
+      "freeze_threshold_db": -50
+    }
+  },
+  {
+    "id": "9472815",
+    "sha256": "837fab1f1093ab839ab380d619eaedb2c50e11c9141de2a1a8d8c56176aa6143",
+    "novelty": "PASS",
+    "motion": {
+      "decoder_pass": true,
+      "freeze_intervals_over_1s": 0,
+      "freeze_threshold_db": -50
+    }
+  }
+]

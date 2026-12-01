@@ -1,0 +1,378 @@
+{
+  "expected_words": 57,
+  "recognized_words": 58,
+  "word_coverage": 0.9649122807017544,
+  "word_precision": 0.9482758620689655,
+  "mismatches": [
+    {
+      "operation": "replace",
+      "expected": [
+        "guarde",
+        "esta"
+      ],
+      "recognized": [
+        "o",
+        "maior",
+        "gesto"
+      ]
+    }
+  ],
+  "audio_content_verified": false,
+  "audio_sha256": "72e65916de1b09025ab561eec53b250835f1782d6c92515e1019b86d09397a48",
+  "expected_script_sha256": "f90627801da19d5bdd9b6d52d4d9e9ad114488a9b7912195be115b1d73aba43c",
+  "transcript": "Você limpa o fogão e esquece a parte da frente? Com ele desligado e frio, confira as orientações do fabricante. Remova apenas as peças que o manual permite retirar. Use pano macio e produto indicado para o fogão. Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos. Finalize seguindo o manual. o maior gesto dica.",
+  "language": "pt",
+  "asr_model": "Systran/faster-whisper-small",
+  "naturalness_verified": false,
+  "method": "automatic ASR agreement; not a perceptual pronunciation rating",
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.42,
+      "word": " Você",
+      "probability": 0.8767750263214111
+    },
+    {
+      "start": 0.42,
+      "end": 0.92,
+      "word": " limpa",
+      "probability": 0.8648210167884827
+    },
+    {
+      "start": 0.92,
+      "end": 1.08,
+      "word": " o",
+      "probability": 0.991080105304718
+    },
+    {
+      "start": 1.08,
+      "end": 1.52,
+      "word": " fogão",
+      "probability": 0.9814338982105255
+    },
+    {
+      "start": 1.52,
+      "end": 1.74,
+      "word": " e",
+      "probability": 0.9758968353271484
+    },
+    {
+      "start": 1.74,
+      "end": 2.32,
+      "word": " esquece",
+      "probability": 0.9902516901493073
+    },
+    {
+      "start": 2.32,
+      "end": 2.46,
+      "word": " a",
+      "probability": 0.9949656128883362
+    },
+    {
+      "start": 2.46,
+      "end": 2.7,
+      "word": " parte",
+      "probability": 0.9879756569862366
+    },
+    {
+      "start": 2.7,
+      "end": 2.96,
+      "word": " da",
+      "probability": 0.9723415970802307
+    },
+    {
+      "start": 2.96,
+      "end": 3.34,
+      "word": " frente?",
+      "probability": 0.9988783001899719
+    },
+    {
+      "start": 4.04,
+      "end": 4.32,
+      "word": " Com",
+      "probability": 0.8825968503952026
+    },
+    {
+      "start": 4.32,
+      "end": 4.56,
+      "word": " ele",
+      "probability": 0.9858381152153015
+    },
+    {
+      "start": 4.56,
+      "end": 5.26,
+      "word": " desligado",
+      "probability": 0.9886946082115173
+    },
+    {
+      "start": 5.26,
+      "end": 5.44,
+      "word": " e",
+      "probability": 0.9888409972190857
+    },
+    {
+      "start": 5.44,
+      "end": 5.88,
+      "word": " frio,",
+      "probability": 0.9898428916931152
+    },
+    {
+      "start": 6.12,
+      "end": 6.52,
+      "word": " confira",
+      "probability": 0.5799287036061287
+    },
+    {
+      "start": 6.52,
+      "end": 6.74,
+      "word": " as",
+      "probability": 0.9928261041641235
+    },
+    {
+      "start": 6.74,
+      "end": 7.42,
+      "word": " orientações",
+      "probability": 0.9928369224071503
+    },
+    {
+      "start": 7.42,
+      "end": 7.7,
+      "word": " do",
+      "probability": 0.9548816680908203
+    },
+    {
+      "start": 7.7,
+      "end": 8.44,
+      "word": " fabricante.",
+      "probability": 0.9976803660392761
+    },
+    {
+      "start": 9.14,
+      "end": 9.76,
+      "word": " Remova",
+      "probability": 0.6161039918661118
+    },
+    {
+      "start": 9.76,
+      "end": 10.22,
+      "word": " apenas",
+      "probability": 0.9925185441970825
+    },
+    {
+      "start": 10.22,
+      "end": 10.58,
+      "word": " as",
+      "probability": 0.9692918062210083
+    },
+    {
+      "start": 10.58,
+      "end": 11.08,
+      "word": " peças",
+      "probability": 0.9839009642601013
+    },
+    {
+      "start": 11.08,
+      "end": 11.38,
+      "word": " que",
+      "probability": 0.9738725423812866
+    },
+    {
+      "start": 11.38,
+      "end": 11.5,
+      "word": " o",
+      "probability": 0.9949660897254944
+    },
+    {
+      "start": 11.5,
+      "end": 11.78,
+      "word": " manual",
+      "probability": 0.9332445859909058
+    },
+    {
+      "start": 11.78,
+      "end": 12.46,
+      "word": " permite",
+      "probability": 0.9951207041740417
+    },
+    {
+      "start": 12.46,
+      "end": 13.52,
+      "word": " retirar.",
+      "probability": 0.9943903386592865
+    },
+    {
+      "start": 13.92,
+      "end": 14.26,
+      "word": " Use",
+      "probability": 0.9593120217323303
+    },
+    {
+      "start": 14.26,
+      "end": 14.64,
+      "word": " pano",
+      "probability": 0.88474240899086
+    },
+    {
+      "start": 14.64,
+      "end": 15.32,
+      "word": " macio",
+      "probability": 0.9881584048271179
+    },
+    {
+      "start": 15.32,
+      "end": 15.58,
+      "word": " e",
+      "probability": 0.9727713465690613
+    },
+    {
+      "start": 15.58,
+      "end": 15.9,
+      "word": " produto",
+      "probability": 0.9644029140472412
+    },
+    {
+      "start": 15.9,
+      "end": 16.62,
+      "word": " indicado",
+      "probability": 0.9974421858787537
+    },
+    {
+      "start": 16.62,
+      "end": 16.96,
+      "word": " para",
+      "probability": 0.9881464242935181
+    },
+    {
+      "start": 16.96,
+      "end": 17.12,
+      "word": " o",
+      "probability": 0.9702286124229431
+    },
+    {
+      "start": 17.12,
+      "end": 17.46,
+      "word": " fogão.",
+      "probability": 0.9933212399482727
+    },
+    {
+      "start": 18.3,
+      "end": 18.72,
+      "word": " Passe",
+      "probability": 0.9016766548156738
+    },
+    {
+      "start": 18.72,
+      "end": 18.98,
+      "word": " pela",
+      "probability": 0.9157041311264038
+    },
+    {
+      "start": 18.98,
+      "end": 19.94,
+      "word": " superfície,",
+      "probability": 0.9459086507558823
+    },
+    {
+      "start": 20.16,
+      "end": 20.3,
+      "word": " pela",
+      "probability": 0.9918320775032043
+    },
+    {
+      "start": 20.3,
+      "end": 20.92,
+      "word": " borda",
+      "probability": 0.8480493426322937
+    },
+    {
+      "start": 20.92,
+      "end": 21.04,
+      "word": " e",
+      "probability": 0.9677485227584839
+    },
+    {
+      "start": 21.04,
+      "end": 21.3,
+      "word": " pelo",
+      "probability": 0.9362402558326721
+    },
+    {
+      "start": 21.3,
+      "end": 21.9,
+      "word": " painel,",
+      "probability": 0.9755614399909973
+    },
+    {
+      "start": 22.3,
+      "end": 22.58,
+      "word": " sem",
+      "probability": 0.9937843084335327
+    },
+    {
+      "start": 22.58,
+      "end": 23.26,
+      "word": " encharcar",
+      "probability": 0.8359768191973368
+    },
+    {
+      "start": 23.26,
+      "end": 23.46,
+      "word": " os",
+      "probability": 0.9973689317703247
+    },
+    {
+      "start": 23.46,
+      "end": 24.16,
+      "word": " comandos.",
+      "probability": 0.9859958092371622
+    },
+    {
+      "start": 25.14,
+      "end": 25.939999999999998,
+      "word": " Finalize",
+      "probability": 0.9726520776748657
+    },
+    {
+      "start": 25.939999999999998,
+      "end": 26.74,
+      "word": " seguindo",
+      "probability": 0.9677311778068542
+    },
+    {
+      "start": 26.74,
+      "end": 26.94,
+      "word": " o",
+      "probability": 0.9682216048240662
+    },
+    {
+      "start": 26.94,
+      "end": 27.38,
+      "word": " manual.",
+      "probability": 0.9501737356185913
+    },
+    {
+      "start": 27.38,
+      "end": 27.92,
+      "word": " o",
+      "probability": 0.07347828894853592
+    },
+    {
+      "start": 27.92,
+      "end": 28.26,
+      "word": " maior",
+      "probability": 0.14668184518814087
+    },
+    {
+      "start": 28.26,
+      "end": 28.86,
+      "word": " gesto",
+      "probability": 0.8079681098461151
+    },
+    {
+      "start": 28.86,
+      "end": 29.38,
+      "word": " dica.",
+      "probability": 0.7764025032520294
+    }
+  ]
+}

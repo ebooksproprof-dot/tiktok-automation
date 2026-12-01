@@ -167,12 +167,15 @@ def verify_commons(record, fetcher=fetch):
             'use_scope': 'adapted illustrative educational video with full attribution and changes notice'}
 
 def verify(record, fetcher=fetch):
-    if (record.get('provider') not in ('pixabay', 'wikimedia') or not valid_source(record)
+    if (record.get('provider') not in ('pixabay', 'wikimedia','pexels') or not valid_source(record)
             or not re.fullmatch(r'[a-f0-9]{64}', record.get('sha256', ''))):
         raise ValueError('UNVERIFIED_SOURCE_RIGHTS')
     cached = known_evidence(record)
     if cached:
         return cached
+    if record.get('provider')=='pexels':
+        from pexels_public import verify as verify_public
+        return verify_public(record,fetcher)
     if record.get('provider') == 'wikimedia':
         return verify_commons(record, fetcher)
     if os.getenv('PIXABAY_API_KEY'):

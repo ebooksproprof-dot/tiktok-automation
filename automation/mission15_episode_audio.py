@@ -17,17 +17,21 @@ LINES=[
 ]
 
 
-def run(cache,private,output):
+def run(cache,private,output,lines=None):
     import numpy as np
     import torch
     import soundfile as sf
     from chatterbox_v3 import acquire,NAME,digest
     from narration import finish_30
+    lines=LINES if lines is None else lines
+    if (not isinstance(lines,list) or not 3<=len(lines)<=8
+            or any(not isinstance(x,str) or not 1<=len(x.strip())<=300 for x in lines)):
+        raise ValueError('BOUNDED_CANDIDATE_REVIEW_SCRIPT_REQUIRED')
     torch.set_num_threads(2);folder=Path(output);folder.mkdir(parents=True,exist_ok=True)
     cfg,c,path=reference('unmute-lara',private)
     model=acquire(cache);model.prepare_conditionals(str(path),exaggeration=.5)
     position=0;parts=[];timings=[];receipts=[]
-    for i,text in enumerate(LINES):
+    for i,text in enumerate(lines):
         assert len(text)<=300
         key=hashlib.sha256((NAME+c['sha256']+text+'seed15-cfg.5-temp.65-exp.5').encode()).hexdigest()
         target=folder/f'utterance-{i}.wav';meta=target.with_suffix('.json')
@@ -45,13 +49,16 @@ def run(cache,private,output):
     engine=type('ReviewEngine',(),{'name':NAME})()
     actual,timings=finish_30(folder,parts,rate,position,timings,engine)
     result={'candidate_id':c['id'],'engine':NAME,'reference_sha256':c['sha256'],'source_seconds':position,
-            'duration':actual,'lines':LINES,'timings':timings,'utterances':receipts,
+            'duration':actual,'lines':lines,'timings':timings,'utterances':receipts,
+            'wav_sha256':digest(folder/'voice.wav'),
+            'inference':{'seed':15,'temperature':.65,'cfg_weight':.5,'exaggeration':.5},
             'voice_perceptual_review_approved':False,'publication_approved':False,'rights':cfg['rights_evidence']}
     (folder/'audio-manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    (folder/'script.json').write_text(json.dumps(LINES,ensure_ascii=False))
+    (folder/'script.json').write_text(json.dumps(lines,ensure_ascii=False))
     print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
     return result
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--private',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();run(a.cache,a.private,a.output)
+    p.add_argument('--script',type=Path,help='Optional bounded script for a new listening candidate; never grants voice or publication approval')
+    a=p.parse_args();run(a.cache,a.private,a.output,json.loads(a.script.read_text()) if a.script else None)

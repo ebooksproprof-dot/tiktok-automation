@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 116.7670346320001,
+  "peak_rss_kib": 4397036,
+  "regenerated_utterances": [
+    3,
+    5
+  ],
+  "reused_utterances": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "reason": "Two ASR passes disagree with compativel; primary and secondary also disagree on outro. Revise two phrases, not acceptance thresholds.",
+  "review_only": true,
+  "additional_cost": 0
+}

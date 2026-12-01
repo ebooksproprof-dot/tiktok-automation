@@ -95,9 +95,56 @@ def synthesize(engine, lines, folder, target_seconds=None):
     return position, timings
 
 
+def bounded_utterance_pauses(parts,rate):
+    """Remove only the middle of excessive quiet joins; retain 150ms per edge.
+
+    10ms PCM16 RMS windows below -60dB nominate silence, never ASR words.
+    Raw utterances remain intact in their cache. No internal speech is edited.
+    """
+    import array,math,sys
+    samples=[]
+    for pcm in parts:
+        a=array.array('h');a.frombytes(pcm)
+        if sys.byteorder!='little':a.byteswap()
+        samples.append(a)
+    window=max(1,int(rate*.01));threshold=32768*10**(-60/20)
+    def quiet(a,tail=False):
+        count=0
+        while count+window<=len(a):
+            chunk=a[len(a)-count-window:len(a)-count] if tail else a[count:count+window]
+            if math.sqrt(sum(x*x for x in chunk)/len(chunk))>threshold:break
+            count+=window
+        return count
+    heads=[0]*len(parts);tails=[0]*len(parts);cuts=[];boundary=0
+    for i in range(len(parts)-1):
+        boundary+=len(samples[i]);left,right=quiet(samples[i],True),quiet(samples[i+1])
+        if left+right<=int(rate*.75):continue
+        remove=left+right-int(rate*.55);reserve=int(rate*.15)
+        left_drop=min(remove//2,max(0,left-reserve));right_drop=remove-left_drop
+        if right_drop>max(0,right-reserve):
+            right_drop=max(0,right-reserve);left_drop=remove-right_drop
+        if left_drop>max(0,left-reserve):raise ValueError('QUIET_JOIN_CANNOT_BE_SAFELY_SHORTENED')
+        tails[i]=left_drop;heads[i+1]=right_drop
+        cuts.append([(boundary-left_drop)/rate,(boundary+right_drop)/rate])
+    edited=[]
+    for pcm,head,tail in zip(parts,heads,tails):
+        if (head+tail)*2>=len(pcm):raise ValueError('PAUSE_EDIT_WOULD_REMOVE_AN_UTTERANCE')
+        edited.append(pcm[head*2:len(pcm)-tail*2])
+    return edited,cuts
+
+
 def finish_30(folder, parts, rate, position, timings, engine, target_seconds=30):
     """Measured speech only, +/-10% tempo; no padding, loops or truncation."""
     import json
+    original_position=position
+    parts,cuts=bounded_utterance_pauses(parts,rate)
+    if cuts:
+        def retime(t):return t-sum(max(0,min(t,end)-start) for start,end in cuts if t>start)
+        position=retime(position)
+        timings=[(retime(start),retime(end),text) for start,end,text in timings]
+    (folder/'pause-edits.json').write_text(json.dumps({'method':'PCM16 RMS below -60dB; middle of inter-utterance quiet only; 150ms edge reserve',
+        'source_seconds_before':original_position,'source_seconds_after':position,'removed_source_intervals':cuts,
+        'raw_utterances_preserved':True},indent=2))
     source = folder/'narration-source.wav'
     with wave.open(str(source), 'wb') as out:
         out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy_version": 16,
-  "note": "Mission16: original illustration rejected; source generation is separate from source, narrative and final approval. No full photorealistic video approved.",
+  "note": "Four native 4K real-footage sources and one final stove episode visually reviewed. Original illustration and the earlier caption-error MP4 remain rejected. Owner voice approval is still pending.",
   "sources": {
     "df5643850d84cbe933180bc8bed2b206f4fba84cee461fcc76e2066075491d59": {
       "source_sha256": "df5643850d84cbe933180bc8bed2b206f4fba84cee461fcc76e2066075491d59",
@@ -312,7 +312,218 @@
       },
       "reason": "PROFESSIONAL_DEFINITION_AND_COMPLETE_DRYING_NARRATIVE_NOT_ESTABLISHED",
       "publication_approved": false
+    },
+    "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56": {
+      "source_sha256": "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+      "status": "APPROVED",
+      "style": "photorealistic",
+      "native_dimensions": [
+        2160,
+        3840
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "duration": 10.01,
+      "commercial_rights_verified": true,
+      "rights_artifact": "automation/resume-20261130-evidence/pexels-9472829-rights.json",
+      "license_url": "https://www.pexels.com/license/",
+      "reviewer": "assistant frame-sequence review with complete native decode and freeze detection",
+      "human_review": false,
+      "reviewed_at": "2026-11-30T23:43:45.826201+00:00",
+      "sequence_artifact": "automation/resume-20261130-evidence/pexels-9472829-sequence.jpg",
+      "native_probe_artifact": "automation/resume-20261130-evidence/pexels-9472829-probe.json",
+      "criteria": {
+        "photorealism": true,
+        "clarity": true,
+        "physical_coherence": true,
+        "motion": true
+      },
+      "observation": "Close side view: a real gloved hand wipes the front of the stove control panel. Stable materials and reflections; no logo claim, heat or flame. Native portrait includes the complete cloth action.",
+      "scope": "Source visual quality and full-frame crop only; not final video, voice or publication approval"
+    },
+    "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038": {
+      "source_sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+      "status": "APPROVED",
+      "style": "photorealistic",
+      "native_dimensions": [
+        2160,
+        3840
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "duration": 10.01,
+      "commercial_rights_verified": true,
+      "rights_artifact": "automation/resume-20261130-evidence/pexels-9462943-rights.json",
+      "license_url": "https://www.pexels.com/license/",
+      "reviewer": "assistant frame-sequence review with complete native decode and freeze detection",
+      "human_review": false,
+      "reviewed_at": "2026-11-30T23:43:45.849381+00:00",
+      "sequence_artifact": "automation/resume-20261130-evidence/pexels-9462943-sequence.jpg",
+      "native_probe_artifact": "automation/resume-20261130-evidence/pexels-9462943-probe.json",
+      "criteria": {
+        "photorealism": true,
+        "clarity": true,
+        "physical_coherence": true,
+        "motion": true
+      },
+      "observation": "Wider side view: a real gloved hand lifts removable stove grates. Stable fingers, grate shape and support; no hot surface or flame shown. Only the manual-permitted removal instruction is illustrated.",
+      "scope": "Source visual quality and full-frame crop only; not final video, voice or publication approval"
+    },
+    "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda": {
+      "source_sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+      "status": "APPROVED",
+      "style": "photorealistic",
+      "native_dimensions": [
+        2160,
+        3840
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "duration": 10.01,
+      "commercial_rights_verified": true,
+      "rights_artifact": "automation/resume-20261130-evidence/pexels-9462938-rights.json",
+      "license_url": "https://www.pexels.com/license/",
+      "reviewer": "assistant frame-sequence review with complete native decode and freeze detection",
+      "human_review": false,
+      "reviewed_at": "2026-11-30T23:43:45.863625+00:00",
+      "sequence_artifact": "automation/resume-20261130-evidence/pexels-9462938-sequence.jpg",
+      "native_probe_artifact": "automation/resume-20261130-evidence/pexels-9462938-probe.json",
+      "criteria": {
+        "photorealism": true,
+        "clarity": true,
+        "physical_coherence": true,
+        "motion": true
+      },
+      "observation": "Wider front view: a real gloved hand applies liquid to the cloth, then wipes the stove surface and front edge. Product is unidentified; narration requires compatibility and manufacturer instructions.",
+      "scope": "Source visual quality and full-frame crop only; not final video, voice or publication approval"
+    },
+    "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0": {
+      "source_sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+      "status": "APPROVED",
+      "style": "photorealistic",
+      "native_dimensions": [
+        2160,
+        3840
+      ],
+      "portrait_crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "duration": 10.01,
+      "commercial_rights_verified": true,
+      "rights_artifact": "automation/resume-20261130-evidence/pexels-9472816-rights.json",
+      "license_url": "https://www.pexels.com/license/",
+      "reviewer": "assistant frame-sequence review with complete native decode and freeze detection",
+      "human_review": false,
+      "reviewed_at": "2026-11-30T23:43:45.920284+00:00",
+      "sequence_artifact": "automation/resume-20261130-evidence/pexels-9472816-sequence.jpg",
+      "native_probe_artifact": "automation/resume-20261130-evidence/pexels-9472816-probe.json",
+      "criteria": {
+        "photorealism": true,
+        "clarity": true,
+        "physical_coherence": true,
+        "motion": true
+      },
+      "observation": "Opposite portrait angle: a real gloved hand wipes the panel surround. Real tile, cloth texture and light; no spraying of electrical controls is shown. Narration explicitly says not to soak controls.",
+      "scope": "Source visual quality and full-frame crop only; not final video, voice or publication approval"
+    },
+    "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547": {
+      "source_sha256": "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547",
+      "status": "REJECTED",
+      "visual_status": "QUALIDADE VISUAL REPROVADA",
+      "style": "photorealistic_candidate",
+      "native_dimensions": [
+        576,
+        1024
+      ],
+      "duration": 5.041667,
+      "reason": "IMPOSSIBLE_MATERIAL_OR_BUBBLES_PASSING_THROUGH_GLASS_BASE",
+      "reviewer": "assistant frame-sequence review",
+      "human_review": false,
+      "sequence_artifact": "automation/resume-20261130-evidence/shot2-sequence.jpg",
+      "publication_approved": false
+    },
+    "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24": {
+      "source_sha256": "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24",
+      "status": "REJECTED",
+      "visual_status": "QUALIDADE VISUAL REPROVADA",
+      "style": "photorealistic_candidate",
+      "native_dimensions": [
+        576,
+        1024
+      ],
+      "duration": 5.041667,
+      "reason": "UNSAFE_DIAGONALLY_SUPPORTED_GLASS",
+      "reviewer": "assistant frame-sequence review",
+      "human_review": false,
+      "sequence_artifact": "automation/resume-20261130-evidence/shot3-sequence.jpg",
+      "publication_approved": false
     }
   },
-  "videos": {}
+  "videos": {
+    "a26ed72ca8b0997d8f339d42ec289e4548d14a72671099ce8731b05497e9c6aa": {
+      "video_sha256": "a26ed72ca8b0997d8f339d42ec289e4548d14a72671099ce8731b05497e9c6aa",
+      "status": "REJECTED",
+      "policy_version": 16,
+      "reason": "CAPTION_NEGATION_SEPARATED_FROM_INSTRUCTION",
+      "sequence_artifact": "automation/resume-20261130-evidence/caption-before.jpg",
+      "reviewer": "assistant sequence review",
+      "human_review": false,
+      "publication_approved": false,
+      "note": "An initial unapproved render displayed encharcar os comandos without sem in the same caption. Preserved locally and corrected in a new MP4 hash."
+    },
+    "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711": {
+      "id": "resume-fogao-frente-9a0556b1e17c2795",
+      "video_sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+      "status": "APPROVED",
+      "policy_version": 16,
+      "visual_status": "QUALIDADE VISUAL APROVADA",
+      "reviewer": "assistant final frame-sequence review with full decoded motion",
+      "human_review": false,
+      "method": "assistant_sequence_review_with_decoded_motion",
+      "reviewed_at": "2026-12-01T00:08:33.574884+00:00",
+      "sequence_artifact": "automation/resume-20261130-evidence/episode/contact-sheet.jpg",
+      "source_sha256": [
+        "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+        "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+        "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+        "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0"
+      ],
+      "criteria": {
+        "photorealism": true,
+        "clarity": true,
+        "physical_coherence": true,
+        "motion": true,
+        "narrative": true,
+        "editing": true,
+        "variety": true,
+        "framing": true
+      },
+      "observations": {
+        "photorealism": "Real photographed gloves, stove grates, tile, cloth and spray bottle; coherent anatomy and reflections.",
+        "clarity": "Four native 2160x3840 files downscaled without invented detail. Natural motion blur exists, not an upscale claim.",
+        "physical_coherence": "Supported stove grates lifted by a real hand; cloth follows actual surfaces, no visible flame or implausible physics.",
+        "motion": "Four moving sources, each used once; full output decode and freeze detection passed.",
+        "narrative": "Panel hook, cold/off caution, manual-permitted grate removal, compatible cloth application, edge and panel wiping, final reminder.",
+        "editing": "Four unique shots of 5,9,7,9 seconds; hard cuts; no looping or artificial camera motion.",
+        "variety": "Two panel perspectives, grate handling and surface edge wiping; source and script novelty checks passed against durable history.",
+        "framing": "Native 9:16 full-frame; captions and brand label inside conservative safe zone. Negation sem now stays with encharcar os comandos."
+      },
+      "scope": "Visual and narrative approval only. No human listening approval or TikTok publication is asserted."
+    }
+  }
 }

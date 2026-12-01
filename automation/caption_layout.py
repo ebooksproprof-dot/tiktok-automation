@@ -7,6 +7,27 @@ FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 MAX_WIDTH = 744
 
 
+def chunks(text):
+    """Measured chunks preserve a negation with the instruction it qualifies."""
+    import re
+    negative={'sem','não','nao','nunca','jamais','evite'}
+    def token(word):return re.sub(r'[^\w]','',word.lower())
+    result=[];current=[]
+    for word in text.split():
+        try:layout(' '.join([*current,word]))
+        except ValueError:
+            if not current:raise
+            count=1 if token(current[-1]) in negative else 0
+            if len(current)>=2 and token(current[-1])=='se' and token(current[-2]) in negative:count=2
+            carry=current[-count:] if count else []
+            body=current[:-count] if count else current
+            if not body:raise ValueError('NEGATED_CAPTION_CANNOT_FIT_SAFELY')
+            result.append(' '.join(body));current=[*carry,word];layout(' '.join(current))
+        else:current.append(word)
+    if current:result.append(' '.join(current))
+    return result
+
+
 def layout(text):
     from PIL import ImageFont
     words = text.split()

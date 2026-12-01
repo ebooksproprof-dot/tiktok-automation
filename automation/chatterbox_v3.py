@@ -34,7 +34,22 @@ def identity(path=None):
         receipt=data.get('review_receipt',{})
         if receipt.get('engine_name')!=NAME or receipt.get('inference_sha256')!=profile_digest(data.get('inference',{})):
             raise ValueError('APPROVED_VOICE_MODEL_OR_PARAMETERS_CHANGED')
-    reference = Path(os.environ.get('CHATTERBOX_REFERENCE_PATH', ''))
+    configured=os.environ.get('CHATTERBOX_REFERENCE_PATH')
+    if not configured and data.get('reference_source',{}).get('kind')=='kyutai_donation' and os.getenv('GITHUB_ACTIONS')=='true':
+        # Only the explicitly approved, pinned donor can be recovered. The
+        # runner's private temp directory is outside all public artifact paths.
+        from voice_candidate_review import CANDIDATES,reference as recover
+        cfg=json.loads(CANDIDATES.read_text())
+        selected=data.get('selected_candidate_id')
+        candidate=next((x for x in cfg['candidates'] if x['id']==selected),{})
+        if (selected!=data.get('reference_source',{}).get('candidate_id')
+                or candidate.get('sha256')!=data.get('reference_sha256')):
+            raise ValueError('APPROVED_REFERENCE_RECOVERY_IDENTITY_MISMATCH')
+        private=Path(os.environ['RUNNER_TEMP'])/'casasem-private-voice'
+        _,_,restored=recover(selected,private)
+        configured=str(restored)
+        os.environ['CHATTERBOX_REFERENCE_PATH']=configured  # Isolated CPU worker inherits the same exact WAV.
+    reference = Path(configured or '')
     if not reference.is_file() or digest(reference) != data.get('reference_sha256'):
         raise ValueError('CHATTERBOX_REFERENCE_MISSING_OR_HASH_MISMATCH')
     with wave.open(str(reference), 'rb') as inp:

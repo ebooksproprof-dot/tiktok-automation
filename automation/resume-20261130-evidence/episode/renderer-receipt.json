@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "experimental_only": true,
+  "publication_enabled": false,
+  "approved": false,
+  "input_sha256": "849874122bf88f555820599dcffa9e166693e87598e8e97f4ddf2fa76269ae09",
+  "profile": "REFERENCE_ONLY",
+  "ai_seconds": 0,
+  "real_seconds": 30,
+  "video_path": "/workspace/tiktok-automation/tmp/resume-20261130/episode-v4/render/experimental81-849874122bf88f55.mp4",
+  "quality": {
+    "profile": "hybrid30",
+    "technical_pass": true,
+    "editorial_approved": false,
+    "publication_enabled": false,
+    "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+    "duration": 30.0,
+    "duration_tolerance_seconds": 0.15,
+    "size": 8533314,
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_mean_db": -16.4,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.008,
+    "lip_sync_verified": false,
+    "black_intervals_over_300ms": 0,
+    "silence_intervals_over_800ms": 0,
+    "sample_aspect_ratio": "1:1",
+    "display_aspect_ratio": "9:16",
+    "fps": 30,
+    "rotation": 0,
+    "faststart": true,
+    "black_border_samples": [
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "embedded_border_check_pass": true
+  },
+  "sources": [
+    {
+      "path": "/workspace/tiktok-automation/tmp/resume-20261130/pexels/9472829.mp4",
+      "sha256": "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+      "kind": "real",
+      "source_url": "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+      "license_url": "https://www.pexels.com/license/",
+      "duration": 10.01,
+      "source_offset": 0.0,
+      "width": 2160,
+      "height": 3840
+    },
+    {
+      "path": "/workspace/tiktok-automation/tmp/resume-20261130/pexels/9462943.mp4",
+      "sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+      "kind": "real",
+      "source_url": "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+      "license_url": "https://www.pexels.com/license/",
+      "duration": 10.01,
+      "source_offset": 0.0,
+      "width": 2160,
+      "height": 3840
+    },
+    {
+      "path": "/workspace/tiktok-automation/tmp/resume-20261130/pexels/9462938.mp4",
+      "sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+      "kind": "real",
+      "source_url": "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+      "license_url": "https://www.pexels.com/license/",
+      "duration": 10.01,
+      "source_offset": 0.0,
+      "width": 2160,
+      "height": 3840
+    },
+    {
+      "path": "/workspace/tiktok-automation/tmp/resume-20261130/pexels/9472816.mp4",
+      "sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+      "kind": "real",
+      "source_url": "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4",
+      "license_url": "https://www.pexels.com/license/",
+      "duration": 10.01,
+      "source_offset": 0.0,
+      "width": 2160,
+      "height": 3840
+    }
+  ],
+  "shots": [
+    {
+      "source_index": 0,
+      "start": 0.0,
+      "duration": 5.0
+    },
+    {
+      "source_index": 1,
+      "start": 0.0,
+      "duration": 9.0
+    },
+    {
+      "source_index": 2,
+      "start": 0.0,
+      "duration": 7.0
+    },
+    {
+      "source_index": 3,
+      "start": 0.0,
+      "duration": 9.0
+    }
+  ],
+  "narration": {
+    "path": "/workspace/tiktok-automation/tmp/resume-20261130/episode-v4/voice.wav",
+    "sha256": "42a12189eb1da775d7daf5eed892ebebec4cc486080bd7b5d69d441ebf030ea3",
+    "language": "pt-BR",
+    "timings": [
+      [
+        0.0,
+        3.36,
+        "Você limpa o fogão e esquece a parte da frente?"
+      ],
+      [
+        4.090909090909091,
+        7.78,
+        "Com ele desligado e frio, confira as orientações do"
+      ],
+      [
+        7.78,
+        8.48,
+        "fabricante."
+      ],
+      [
+        9.26470588235294,
+        14.037433155080214,
+        "Remova apenas as peças que o manual permite retirar."
+      ],
+      [
+        14.04,
+        17.7,
+        "Use pano macio e produto indicado para o fogão."
+      ],
+      [
+        18.068181818181817,
+        21.76,
+        "Passe pela superfície, pela borda e pelo painel,"
+      ],
+      [
+        21.9,
+        24.14,
+        "sem encharcar os comandos."
+      ],
+      [
+        24.705882352941174,
+        29.36,
+        "Na próxima limpeza, confira também a frente do seu fogão."
+      ]
+    ],
+    "engine": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
+    "voice_reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf"
+  },
+  "script": [
+    "Você limpa o fogão e esquece a parte da frente?",
+    "Com ele desligado e frio, confira as orientações do fabricante.",
+    "Remova apenas as peças que o manual permite retirar.",
+    "Use pano macio e produto indicado para o fogão.",
+    "Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos.",
+    "Na próxima limpeza, confira também a frente do seu fogão."
+  ],
+  "render_seconds": 31.84,
+  "created_at": "2026-12-01T00:07:12.342603+00:00",
+  "creative_quality": "UNREVIEWED; technical validation is not visual/editorial approval"
+}

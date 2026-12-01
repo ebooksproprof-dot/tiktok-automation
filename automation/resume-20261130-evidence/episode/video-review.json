@@ -1,0 +1,363 @@
+{
+  "technical_pass": true,
+  "editorial_approved": false,
+  "sha256": "9a0556b1e17c2795fe66a5fdaeb05d3fcd7c5bf003c624437a3b691622437711",
+  "duration": 30.0,
+  "size": 8533314,
+  "width": 1080,
+  "height": 1920,
+  "audio_mean_db": -16.4,
+  "black_intervals_over_300ms": 0,
+  "silence_intervals_over_800ms": 0,
+  "av_start_delta_seconds": 0.0,
+  "av_end_delta_seconds": 0.008,
+  "lip_sync_verified": false,
+  "sample_aspect_ratio": "1:1",
+  "display_aspect_ratio": "9:16",
+  "fps": 30,
+  "rotation": 0,
+  "faststart": true,
+  "black_border_samples": [
+    [
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  "embedded_border_check_pass": true,
+  "decoder_pass": true,
+  "freeze_intervals_over_1s": 0,
+  "freeze_threshold_db": -50,
+  "visual_policy_version": 1,
+  "visual_distinct": true,
+  "visual_sources": [
+    {
+      "source_id": "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+      "sha256": "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+      "dhash": [
+        "36f0f0b93b2e3703",
+        "3e24273f1e0e2f07",
+        "3eec063e1e1e5f07",
+        "bebc62e198c2470b",
+        "b6d838391a1e3f03"
+      ],
+      "crop_dhash": {
+        "full": [
+          "36f0f0b93b2e3703",
+          "3e24273f1e0e2f07",
+          "3eec063e1e1e5f07",
+          "bebc62e198c2470b",
+          "b6d838391a1e3f03"
+        ],
+        "inner90": [
+          "36f0f0b93b6e6707",
+          "3e26473f3f0e6f0f",
+          "3cce4e3f3f1e7d1f",
+          "3e0ec2f098c2c70f",
+          "96d83c3c3b1e7f1b"
+        ],
+        "inner80": [
+          "b2f0f038394f6f07",
+          "76034f3f3d0f660f",
+          "7c865f5f3d0e5e0d",
+          "7cc6c33018aa868f",
+          "9ab87c3c3b1f3f1f"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2"
+    },
+    {
+      "source_id": "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+      "sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+      "dhash": [
+        "030a1b0fec741a06",
+        "02071ef3c2f03302",
+        "0202126eec703200",
+        "021e3c73ec703322",
+        "020206e6ec703222"
+      ],
+      "crop_dhash": {
+        "full": [
+          "030a1b0fec741a06",
+          "02071ef3c2f03302",
+          "0202126eec703200",
+          "021e3c73ec703322",
+          "020206e6ec703222"
+        ],
+        "inner90": [
+          "0b0f1b0fecd23902",
+          "03071eb3c2d03102",
+          "0303332ffcd03102",
+          "033c3af3ccd03302",
+          "030307c6c4d23702"
+        ],
+        "inner80": [
+          "0f1d1b0dccd27508",
+          "030f3db181d2f019",
+          "032313addcd2f03b",
+          "133c73f1c4d2f133",
+          "030343c7c6d27603"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2"
+    },
+    {
+      "source_id": "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+      "sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+      "dhash": [
+        "1919c9e3e3296161",
+        "191989e363296963",
+        "1919cdc361292162",
+        "1b1b9ce7670a2062",
+        "1819d8c525292862"
+      ],
+      "crop_dhash": {
+        "full": [
+          "1919c9e3e3296161",
+          "191989e363296963",
+          "1919cdc361292162",
+          "1b1b9ce7670a2062",
+          "1819d8c525292862"
+        ],
+        "inner90": [
+          "181989e3c1296963",
+          "18198de3e1296962",
+          "18198de3e1282a60",
+          "1b189ea7470a2a62",
+          "191c99a745286a60"
+        ],
+        "inner80": [
+          "18188da3c1096a4a",
+          "18188da3c1096a6a",
+          "181a8cb3e1296a68",
+          "195bb6a347096a6a",
+          "1a1c98a644096a68"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2"
+    },
+    {
+      "source_id": "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4",
+      "sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+      "dhash": [
+        "4f1f8fc37319cc91",
+        "4f1f9f67c719ec91",
+        "4f9d8fc3c91decd1",
+        "4f1f8f597319ecd1",
+        "4f1f8fc9981cf6d1"
+      ],
+      "crop_dhash": {
+        "full": [
+          "4f1f8fc37319cc91",
+          "4f1f9f67c719ec91",
+          "4f9d8fc3c91decd1",
+          "4f1f8f597319ecd1",
+          "4f1f8fc9981cf6d1"
+        ],
+        "inner90": [
+          "1f1d8fc363118cb1",
+          "5f1fafe7c713acb7",
+          "1f1f8fc1dd1facf3",
+          "5f1d8fd97319ecd1",
+          "1f0d8f999818bcd1"
+        ],
+        "inner80": [
+          "1d1f8f83e3108c86",
+          "1f1fafc7c313acb6",
+          "1f0f8f81dc9f2c92",
+          "1d0f8ff97110bc92",
+          "1d0fc7999c1abc92"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2"
+    }
+  ],
+  "mission": "16.0",
+  "episode_id": "resume-fogao-frente-20261130-v1",
+  "video_origin": "licensed_real_footage",
+  "visual_style": "photorealistic",
+  "voice": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
+  "voice_reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf",
+  "audio_content_verified": true,
+  "captions_reviewed": true,
+  "caption_review_method": "exact observed ASR word alignment and measured safe-zone glyph bounds",
+  "full_frame_reviewed": true,
+  "visual_editorial_approved": true,
+  "publication_approved": false,
+  "voice_perceptual_review_approved": false,
+  "source_urls": [
+    "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+    "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+    "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+    "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4"
+  ],
+  "licensed_sources": [
+    {
+      "source_sha256": "37871cee4973c71e59ed72aa901667c96675ec850e6b4d5414328d426c0c3b56",
+      "source_url": "https://videos.pexels.com/video-files/9472829/9472829-uhd_2160_3840_24fps.mp4",
+      "source_page": "https://www.pexels.com/video/a-person-in-blue-gloves-cleaning-a-stove-9472829/",
+      "author": "Liliana Drew",
+      "license_url": "https://www.pexels.com/license/",
+      "page_sha256": "fd71cb5b9a443c6215f3199cfc6cc153dbe5d9b1b652c9d8e0bd05d6c1e67a64",
+      "terms_sha256": "bbbc3a235aa07e122ef5151bb2aef1d3c134dba4f4a48ce789404db4dc8dcee3",
+      "binding_terms": "https://www.pexels.com/license/",
+      "commercial_use": true,
+      "reviewed_at": "2026-11-30T23:39:51.173333+00:00",
+      "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+      "use_scope": "edited educational video with narration; no endorsement or standalone stock redistribution"
+    },
+    {
+      "source_sha256": "48b8e168419ebbd85a17ee2920a09bf95b3f142733348bfd5b78eea26dec8038",
+      "source_url": "https://videos.pexels.com/video-files/9462943/9462943-uhd_2160_3840_24fps.mp4",
+      "source_page": "https://www.pexels.com/video/person-cleaning-a-gas-stove-9462943/",
+      "author": "Liliana Drew",
+      "license_url": "https://www.pexels.com/license/",
+      "page_sha256": "9bca04fe16625683628adeb772e471b53f16ccffe7143ff12d61f48afe130eb8",
+      "terms_sha256": "bbbc3a235aa07e122ef5151bb2aef1d3c134dba4f4a48ce789404db4dc8dcee3",
+      "binding_terms": "https://www.pexels.com/license/",
+      "commercial_use": true,
+      "reviewed_at": "2026-11-30T23:38:18.707168+00:00",
+      "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+      "use_scope": "edited educational video with narration; no endorsement or standalone stock redistribution"
+    },
+    {
+      "source_sha256": "bdbf2b96b642d186a7430dc6fac9b1732bfca76b3b2233bfa77ca27e8640fdda",
+      "source_url": "https://videos.pexels.com/video-files/9462938/9462938-uhd_2160_3840_24fps.mp4",
+      "source_page": "https://www.pexels.com/video/woman-cleaning-a-gas-stove-9462938/",
+      "author": "Liliana Drew",
+      "license_url": "https://www.pexels.com/license/",
+      "page_sha256": "0d4bd6dc1fccefa913fbfa6e4ac4f9d976c4d008a45ba776810d985f637f2229",
+      "terms_sha256": "bbbc3a235aa07e122ef5151bb2aef1d3c134dba4f4a48ce789404db4dc8dcee3",
+      "binding_terms": "https://www.pexels.com/license/",
+      "commercial_use": true,
+      "reviewed_at": "2026-11-30T23:38:32.024086+00:00",
+      "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+      "use_scope": "edited educational video with narration; no endorsement or standalone stock redistribution"
+    },
+    {
+      "source_sha256": "10dfba385e2b55cf8bdd0b4fcb2b657cc185b051af477995df57a27bd18c4ca0",
+      "source_url": "https://videos.pexels.com/video-files/9472816/9472816-uhd_2160_3840_24fps.mp4",
+      "source_page": "https://www.pexels.com/video/a-woman-in-yellow-gloves-cleaning-a-stove-9472816/",
+      "author": "Liliana Drew",
+      "license_url": "https://www.pexels.com/license/",
+      "page_sha256": "bac81c6a826da1de751a918ee806e23db9878b5418d81f495714104e1cfe3a7d",
+      "terms_sha256": "bbbc3a235aa07e122ef5151bb2aef1d3c134dba4f4a48ce789404db4dc8dcee3",
+      "binding_terms": "https://www.pexels.com/license/",
+      "commercial_use": true,
+      "reviewed_at": "2026-11-30T23:38:44.813356+00:00",
+      "verification_method": "previously_retrieved_official_evidence_exact_bytes",
+      "use_scope": "edited educational video with narration; no endorsement or standalone stock redistribution"
+    }
+  ],
+  "editorial": {
+    "topic_id": "fogao-frente-painel-frio",
+    "problem_id": "fogao-frente-painel-frio",
+    "solution_id": "fogao-frente-painel-frio",
+    "narrative_id": "hook-problem-demonstration-solution-cta",
+    "hook_id": "voce limpa o fogao e esquece a parte da frente",
+    "environment": "unknown",
+    "objects": [],
+    "instruction_ids": []
+  },
+  "approval_status": "VISUAL_APPROVED_OWNER_VOICE_REVIEW_PENDING",
+  "human_review": false,
+  "caption_timings": [
+    [
+      0.0,
+      3.36,
+      "Você limpa o fogão e esquece a parte da frente?"
+    ],
+    [
+      4.090909090909091,
+      7.78,
+      "Com ele desligado e frio, confira as orientações do"
+    ],
+    [
+      7.78,
+      8.48,
+      "fabricante."
+    ],
+    [
+      9.26470588235294,
+      14.037433155080214,
+      "Remova apenas as peças que o manual permite retirar."
+    ],
+    [
+      14.04,
+      17.7,
+      "Use pano macio e produto indicado para o fogão."
+    ],
+    [
+      18.068181818181817,
+      21.76,
+      "Passe pela superfície, pela borda e pelo painel,"
+    ],
+    [
+      21.9,
+      24.14,
+      "sem encharcar os comandos."
+    ],
+    [
+      24.705882352941174,
+      29.36,
+      "Na próxima limpeza, confira também a frente do seu fogão."
+    ]
+  ],
+  "review_only": true,
+  "photorealistic_review_id": "resume-fogao-frente-9a0556b1e17c2795",
+  "independent_asr_required": true,
+  "visual_review_artifact": "automation/resume-20261130-evidence/episode/contact-sheet.jpg"
+}

@@ -1,9 +1,7 @@
 name: CasaSemEsforco Mission15 stage reviewed episode
 on:
-  workflow_run:
-    workflows: [CasaSemEsforco Mission15 owner voice approval]
-    types: [completed]
-    branches: [main]
+  # Historical illustrated pack stays rejected. New photorealistic episodes
+  # use reviewed-photoreal-episode.yml after the same owner voice approval.
   workflow_dispatch:
 permissions:
   contents: write

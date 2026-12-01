@@ -100,8 +100,9 @@ def register_output(post,token):
         if old['sha256']!=post['quality']['sha256']:raise ValueError('DURABLE_EPISODE_HASH_CHANGED')
         return  # Never downgrade an already reconciled publication receipt.
     outputs[post['id']]={'status':'QUEUED','sha256':post['quality']['sha256'],
-        'scheduled_at':post['scheduled_at'],'origin_draft_id':DRAFT_ID,'publicly_verified':False}
-    ledger['last_run']={'status':'MISSION15_EPISODE_QUEUED','created':1,'publication_confirmed':False}
+        'scheduled_at':post['scheduled_at'],'origin_draft_id':post.get('origin_draft_id',DRAFT_ID),'publicly_verified':False}
+    status='MISSION15_EPISODE_QUEUED' if post.get('origin_draft_id',DRAFT_ID)==DRAFT_ID else 'REVIEWED_PHOTOREAL_EPISODE_QUEUED'
+    ledger['last_run']={'status':status,'created':1,'publication_confirmed':False}
     store.save(ledger,revision)
 
 

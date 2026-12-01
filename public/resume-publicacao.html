@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CasaSemEsforço — vídeo de retomada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#16332d;font:17px/1.6 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:32px 22px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:12px 0}h2{font-size:22px;margin-top:28px}.brand{font-size:13px;letter-spacing:.14em;font-weight:800;color:#377364}.lead{max-width:670px;color:#45655b}.grid{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start;margin-top:28px}video{width:100%;aspect-ratio:9/16;background:#142923;border-radius:14px;box-shadow:0 10px 32px #15372a22}section{background:white;padding:23px;border-radius:14px;margin-bottom:18px}.pill{display:inline-block;background:#fff0c7;color:#79500e;padding:5px 12px;border-radius:20px;font-weight:650;font-size:14px}.ok{background:#dcf4e8;color:#1d654a}a{color:#116b55;text-underline-offset:3px}.button{display:inline-block;background:#17664f;color:white;padding:9px 14px;border-radius:7px;text-decoration:none;margin:6px 8px 0 0;font-weight:650}.note{font-size:14px;color:#527166}audio{width:100%}code{font-size:12px;overflow-wrap:anywhere}footer{margin:28px 0;font-size:14px;color:#547266}@media(max-width:720px){.grid{grid-template-columns:1fr}.player{max-width:360px;margin:auto}main{padding:23px 16px}}
+</style>
+<main>
+  <div class="brand">CASASEMESFORÇO · RETOMADA DA PRODUÇÃO</div>
+  <h1>O cuidado com a frente do fogão</h1>
+  <p class="lead">Novo episódio com quatro filmagens reais verticais em 4K, editadas em 30 segundos. Narração Chatterbox PT-BR e legendas alinhadas às 60 palavras observadas.</p>
+  <div class="grid">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="../automation/resume-20261130-evidence/episode/poster.jpg" src="rendered/resume/fogao-frente-review.mp4"></video>
+      <p class="note">Pacote de revisão. Este player não agenda nem publica no TikTok.</p>
+      <a class="button" href="rendered/resume/fogao-frente-review.mp4" download>Baixar MP4</a>
+      <a class="button" href="../automation/resume-20261130-evidence/episode/voice.wav" download>Baixar WAV</a>
+    </div>
+    <div>
+      <section>
+        <span class="pill" id="voice-status">Lara: aprovação auditiva pendente</span>
+        <h2>A decisão que falta</h2>
+        <p>Ouça o vídeo e confirme se Lara tem a identidade feminina brasileira, a naturalidade e a clareza desejadas para o CasaSemEsforço.</p>
+        <p>Para aprovar, responda no chat: <strong>“Aprovo Lara como voz oficial.”</strong></p>
+        <p class="note">Sua Missão 16 exige essa decisão explícita. A aprovação vale para a identidade vocal; cada vídeo continua sujeito aos controles de áudio, imagem, direitos e originalidade.</p>
+        <p class="note">Amostra curta da mesma referência e dos mesmos parâmetros:</p>
+        <audio controls preload="metadata" src="../automation/mission15-evidence/unmute-lara.wav"></audio>
+      </section>
+      <section>
+        <span class="pill ok">Filmagens licenciadas · 1080 × 1920 · 30 fps</span>
+        <p>Fonte: Liliana Drew / Pexels. Quatro clipes diferentes, em resolução nativa de 2160 × 3840, com redução proporcional para o quadro final.</p>
+        <p><a href="https://www.pexels.com/license/">Licença das filmagens</a> · <a href="../automation/mission15-evidence/VOICE-REVIEW.md">Procedência e direitos de Lara</a> · <a href="../automation/resume-20261130-evidence/episode/video-review.json">Relatório do MP4</a></p>
+        <p class="note">Lara é uma referência do projeto de doação Kyutai/Unmute, com direitos documentados. O áudio desta página é síntese Chatterbox; a gravação de referência permanece fora dos arquivos públicos do projeto.</p>
+      </section>
+    </div>
+  </div>
+  <footer>O episódio ilustrado “Copos secos antes de guardar” continua reprovado e bloqueado. Este novo episódio tem identificador, roteiro, filmagens e arquivos próprios. Agendamento e publicação só podem ocorrer após todos os requisitos passarem.</footer>
+</main>
+<script>
+fetch('../automation/voice_identity.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{
+  if(v.status==='APPROVED'&&v.perceptual_review_approved===true){
+    const el=document.getElementById('voice-status');el.textContent='Lara: aprovação vocal registrada';el.classList.add('ok');
+  }
+}).catch(()=>{});
+</script>
+</html>

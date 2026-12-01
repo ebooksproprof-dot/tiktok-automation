@@ -1,0 +1,12 @@
+{
+  "method": "PCM16 RMS below -60dB; middle of inter-utterance quiet only; 150ms edge reserve",
+  "source_seconds_before": 30.28,
+  "source_seconds_after": 29.92,
+  "removed_source_intervals": [
+    [
+      18.02,
+      18.38
+    ]
+  ],
+  "raw_utterances_preserved": true
+}

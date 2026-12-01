@@ -20,9 +20,13 @@
   "narration_note": "Reuse only after explicit voice approval; no resynthesis performed in Mission16.",
   "generated_source_ids": [
     "0d159c0147eaa1eb127abc5becf25c6cad65ae12c64ad6195ddd98efebfd28fa",
-    "a86417f1ae148dc834c0d407a3ffa13b8e2c8a4a49681b42ed6217ba045997bb"
+    "a86417f1ae148dc834c0d407a3ffa13b8e2c8a4a49681b42ed6217ba045997bb",
+    "078ddc43ca6bebc546da119ae180a0a82d0e87b259d438dd4fdb0b16a33e1547",
+    "fbba77347b058edab46b4dfff2fbaba1d77f677edbea95ae663795fe1a7aed24",
+    "0bea63ebe9e5c4c85fb5340c326992a7277639de7a956826af4c45aea4fdc627",
+    "abb99783b8191cd55424a3dbe17aece8b5752bf3f2e7434194cc3e5f934914f2"
   ],
-  "generated_seconds": 10.083334,
+  "generated_seconds": 30.250002,
   "qualified_visual_seconds": 0,
   "final_mp4": null,
   "approved_stock_added": 0,
@@ -37,5 +41,6 @@
     "30s technical/ASR/captions",
     "persistent originality",
     "cadence and Buffer idempotence"
-  ]
+  ],
+  "review_note": "All six saved scenes recovered on 2026-11-30. New slots2/3 physically rejected; slots4/5 await definition/narrative review. No qualified 30s cups episode. Real-footage stove episode tracked separately."
 }

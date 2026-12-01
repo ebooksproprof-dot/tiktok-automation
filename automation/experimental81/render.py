@@ -127,6 +127,29 @@ def plan(clips, profile, target_seconds=30):
     return shots
 
 
+def reviewed_plan(clips, shots, profile, target_seconds=30):
+    """Explicit editorial cuts retain the same unique-footage budget as plan()."""
+    if not isinstance(shots,list) or not shots or len(shots)>12:
+        raise ValueError('REVIEWED_SHOT_PLAN_REQUIRED')
+    used={};totals={'ai':0.,'real':0.}
+    for shot in shots:
+        index=shot.get('source_index')
+        if type(index) is not int or not 0<=index<len(clips):raise ValueError('SHOT_SOURCE_INVALID')
+        start,length=shot.get('start'),shot.get('duration')
+        if (any(type(x) not in (int,float) or not math.isfinite(x) for x in (start,length))
+                or length<=0 or start<clips[index].get('source_offset',0)
+                or start+length>clips[index].get('source_offset',0)+clips[index]['duration']+1e-6):
+            raise ValueError('SHOT_OUTSIDE_UNIQUE_SOURCE')
+        if any(start<end-1e-6 and start+length>begin+1e-6 for begin,end in used.get(index,[])):
+            raise ValueError('SHOT_SOURCE_INTERVAL_REPEATED')
+        used.setdefault(index,[]).append((start,start+length))
+        totals['ai' if clips[index]['kind']=='ai' else 'real']+=length
+    expected={'ai':target_seconds if profile=='AI_ONLY' else PROFILES[profile][0],
+              'real':0 if profile=='AI_ONLY' else PROFILES[profile][1]}
+    if any(abs(totals[k]-expected[k])>.001 for k in expected):raise ValueError('SHOT_PROFILE_DURATION_MISMATCH')
+    return shots
+
+
 def synthesize(folder, lines=SCRIPT, target_seconds=30):
     """Current CPU voice, lossless utterances; no silent fallback or padding."""
     from narration import load_engine, synthesize as speak
@@ -146,24 +169,10 @@ def caption_timings(timings):
     Preserve every word and the sentence boundaries. Subsentence durations
     are proportional to character counts; this is not forced word alignment.
     """
-    from caption_layout import layout
+    from caption_layout import chunks as measured_chunks
     result = []
     for start, end, text in timings:
-        chunks, current = [], ''
-        for word in text.split():
-            candidate = (current + ' ' + word).strip()
-            try:
-                layout(candidate)
-            except ValueError:
-                if not current:
-                    raise
-                chunks.append(current)
-                layout(word)
-                current = word
-            else:
-                current = candidate
-        if current:
-            chunks.append(current)
+        chunks = measured_chunks(text)
         if not chunks or end <= start:
             raise ValueError('INVALID_CAPTION_SEGMENT')
         total = sum(len(chunk) for chunk in chunks)
@@ -218,7 +227,7 @@ def input_identity(manifest, profile):
     for source in identity_manifest['clips']:
         source.pop('path', None)
     identity_manifest['narration'].pop('path', None)
-    return hashlib.sha256(json.dumps({'manifest':identity_manifest,'profile':profile,'renderer':1},sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps({'manifest':identity_manifest,'profile':profile,'renderer':2},sort_keys=True).encode()).hexdigest()
 
 def compose(manifest, folder, requested='auto', target_seconds=30):
     import fcntl
@@ -254,7 +263,8 @@ def _compose_locked(manifest, folder, requested='auto', target_seconds=30):
     else:
         if target_seconds != 30: raise ValueError('SHORT_ONLY_ALLOWED_FOR_AI')
         profile = select_profile(clips, requested)
-    shots = plan(clips, profile, target_seconds)
+    shots = (reviewed_plan(clips,manifest['shot_plan'],profile,target_seconds)
+             if 'shot_plan' in manifest else plan(clips, profile, target_seconds))
     identity = hashlib.sha256((input_identity(manifest, profile)+':'+str(target_seconds)).encode()).hexdigest()
     output = folder/('experimental81-'+identity[:16]+'.mp4')
     record_path = output.with_suffix('.json')
@@ -281,16 +291,24 @@ def _compose_locked(manifest, folder, requested='auto', target_seconds=30):
     caption_filters = filters(folder, timings)
     # Disclosure prevents reference footage being mistaken for generated IA.
     label = folder/'origin-label.txt'
-    label.write_text('CONTEÚDO GERADO POR IA' if profile == 'AI_ONLY' else
+    presentation=manifest.get('presentation_label')
+    if presentation is not None and (presentation!='CASASEMESFORÇO • FILMAGENS REAIS'
+            or profile!='REFERENCE_ONLY' or any(c['kind']!='real' for c in clips)):
+        raise ValueError('EXPLICIT_REAL_FOOTAGE_PRESENTATION_REQUIRED')
+    label.write_text(presentation or ('CONTEÚDO GERADO POR IA' if profile == 'AI_ONLY' else
                      'ESTUDO • SEM PUBLICAÇÃO' if profile != 'REFERENCE_ONLY' else
-                     'ESTUDO • FILMAGENS REAIS • 0 IA')
+                     'ESTUDO • FILMAGENS REAIS • 0 IA'))
     caption_filters.append(f'drawtext=textfile={label}:expansion=none:fontsize=25:fontcolor=white:box=1:boxcolor=black@0.6:x=132:y=260')
     temporary = output.with_name(output.stem+'.partial.mp4')
     try:
-        graph.append('[sequence]'+','.join(caption_filters)+'[final]')
+        # Concat uses a microsecond clock. Normalize again after concat and set
+        # the encoder's CFR clock explicitly; 24000/1001 stock otherwise can
+        # produce a nominal 30fps stream with a fractional average frame rate.
+        graph.append('[sequence]fps=30,'+','.join(caption_filters)+'[final]')
         call(['ffmpeg','-v','error','-nostdin','-y','-filter_complex_threads','1',*inputs,'-i',str(audio),
               '-filter_complex',';'.join(graph),'-map','[final]','-map',f'{len(shots)}:a:0','-t',str(target_seconds),'-c:v','libx264',
               '-preset','veryfast','-crf','22','-maxrate','3M','-bufsize','6M','-threads','2','-pix_fmt','yuv420p',
+              '-r','30','-fps_mode','cfr',
               '-c:a','aac','-b:a','128k','-ar','48000','-map_metadata','-1','-metadata:s:v:0','rotate=0','-movflags','+faststart',str(temporary)],240)
         from experimental81.quality import Policy
         quality = validate(temporary,policy=Policy(target_seconds=target_seconds))

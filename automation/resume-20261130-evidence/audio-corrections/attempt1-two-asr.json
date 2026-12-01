@@ -1,0 +1,782 @@
+{
+  "primary": {
+    "expected_words": 58,
+    "recognized_words": 59,
+    "word_coverage": 0.9482758620689655,
+    "word_precision": 0.9322033898305084,
+    "mismatches": [
+      {
+        "operation": "replace",
+        "expected": [
+          "compativel"
+        ],
+        "recognized": [
+          "cobatiro"
+        ]
+      },
+      {
+        "operation": "replace",
+        "expected": [
+          "o"
+        ],
+        "recognized": [
+          "um"
+        ]
+      },
+      {
+        "operation": "replace",
+        "expected": [
+          "lembrar"
+        ],
+        "recognized": [
+          "o",
+          "limbrar"
+        ]
+      }
+    ],
+    "audio_content_verified": false,
+    "audio_sha256": "f7ff8b86d05afeb73aff8fb20e02181809339825f62d9f461617c4920feb2204",
+    "expected_script_sha256": "4162b4286d409ba34d541c5d0dcbdd9e90d717b0d413f94ff615976b23b358b3",
+    "transcript": "Você limpa o fogão e esquece a parte da frente, com ele desligado e frio, confira as orientações do fabricante. Remova apenas as peças que o manual permite retirar. Use pano macio e produto cobatiro, aplicado no pano. Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos. Finalize como um manual recomenda. Salve para o Limbrar!",
+    "language": "pt",
+    "asr_model": "Systran/faster-whisper-small",
+    "naturalness_verified": false,
+    "method": "automatic ASR agreement; not a perceptual pronunciation rating",
+    "words": [
+      {
+        "start": 0.0,
+        "end": 0.4,
+        "word": " Você",
+        "probability": 0.8924696445465088
+      },
+      {
+        "start": 0.4,
+        "end": 0.9,
+        "word": " limpa",
+        "probability": 0.8906834423542023
+      },
+      {
+        "start": 0.9,
+        "end": 1.06,
+        "word": " o",
+        "probability": 0.9931879043579102
+      },
+      {
+        "start": 1.06,
+        "end": 1.48,
+        "word": " fogão",
+        "probability": 0.9349282383918762
+      },
+      {
+        "start": 1.48,
+        "end": 1.7,
+        "word": " e",
+        "probability": 0.9834226369857788
+      },
+      {
+        "start": 1.7,
+        "end": 2.24,
+        "word": " esquece",
+        "probability": 0.9880256652832031
+      },
+      {
+        "start": 2.24,
+        "end": 2.4,
+        "word": " a",
+        "probability": 0.9942587614059448
+      },
+      {
+        "start": 2.4,
+        "end": 2.62,
+        "word": " parte",
+        "probability": 0.9898012280464172
+      },
+      {
+        "start": 2.62,
+        "end": 2.88,
+        "word": " da",
+        "probability": 0.9785668849945068
+      },
+      {
+        "start": 2.88,
+        "end": 3.24,
+        "word": " frente,",
+        "probability": 0.9984398484230042
+      },
+      {
+        "start": 3.92,
+        "end": 4.16,
+        "word": " com",
+        "probability": 0.9862875938415527
+      },
+      {
+        "start": 4.16,
+        "end": 4.4,
+        "word": " ele",
+        "probability": 0.9800272583961487
+      },
+      {
+        "start": 4.4,
+        "end": 5.08,
+        "word": " desligado",
+        "probability": 0.9907428622245789
+      },
+      {
+        "start": 5.08,
+        "end": 5.26,
+        "word": " e",
+        "probability": 0.9779863953590393
+      },
+      {
+        "start": 5.26,
+        "end": 5.72,
+        "word": " frio,",
+        "probability": 0.9926765859127045
+      },
+      {
+        "start": 5.88,
+        "end": 6.3,
+        "word": " confira",
+        "probability": 0.655764028429985
+      },
+      {
+        "start": 6.3,
+        "end": 6.52,
+        "word": " as",
+        "probability": 0.9896470904350281
+      },
+      {
+        "start": 6.52,
+        "end": 7.18,
+        "word": " orientações",
+        "probability": 0.9926305711269379
+      },
+      {
+        "start": 7.18,
+        "end": 7.46,
+        "word": " do",
+        "probability": 0.892438530921936
+      },
+      {
+        "start": 7.46,
+        "end": 8.14,
+        "word": " fabricante.",
+        "probability": 0.9977225363254547
+      },
+      {
+        "start": 8.84,
+        "end": 9.44,
+        "word": " Remova",
+        "probability": 0.5278758257627487
+      },
+      {
+        "start": 9.44,
+        "end": 9.88,
+        "word": " apenas",
+        "probability": 0.9945553541183472
+      },
+      {
+        "start": 9.88,
+        "end": 10.24,
+        "word": " as",
+        "probability": 0.9860215783119202
+      },
+      {
+        "start": 10.24,
+        "end": 10.72,
+        "word": " peças",
+        "probability": 0.988275408744812
+      },
+      {
+        "start": 10.72,
+        "end": 11.02,
+        "word": " que",
+        "probability": 0.9784635901451111
+      },
+      {
+        "start": 11.02,
+        "end": 11.12,
+        "word": " o",
+        "probability": 0.9952505826950073
+      },
+      {
+        "start": 11.12,
+        "end": 11.38,
+        "word": " manual",
+        "probability": 0.9281061887741089
+      },
+      {
+        "start": 11.38,
+        "end": 12.06,
+        "word": " permite",
+        "probability": 0.9968491196632385
+      },
+      {
+        "start": 12.06,
+        "end": 13.08,
+        "word": " retirar.",
+        "probability": 0.9965186417102814
+      },
+      {
+        "start": 13.54,
+        "end": 13.8,
+        "word": " Use",
+        "probability": 0.9628494381904602
+      },
+      {
+        "start": 13.8,
+        "end": 14.38,
+        "word": " pano",
+        "probability": 0.7017139792442322
+      },
+      {
+        "start": 14.38,
+        "end": 14.94,
+        "word": " macio",
+        "probability": 0.9842798113822937
+      },
+      {
+        "start": 14.94,
+        "end": 15.04,
+        "word": " e",
+        "probability": 0.9757789969444275
+      },
+      {
+        "start": 15.04,
+        "end": 15.42,
+        "word": " produto",
+        "probability": 0.953395426273346
+      },
+      {
+        "start": 15.42,
+        "end": 16.44,
+        "word": " cobatiro,",
+        "probability": 0.5296925008296967
+      },
+      {
+        "start": 16.64,
+        "end": 17.38,
+        "word": " aplicado",
+        "probability": 0.9948398470878601
+      },
+      {
+        "start": 17.38,
+        "end": 17.56,
+        "word": " no",
+        "probability": 0.991628885269165
+      },
+      {
+        "start": 17.56,
+        "end": 18.28,
+        "word": " pano.",
+        "probability": 0.9965810477733612
+      },
+      {
+        "start": 18.92,
+        "end": 19.26,
+        "word": " Passe",
+        "probability": 0.9165537059307098
+      },
+      {
+        "start": 19.26,
+        "end": 19.52,
+        "word": " pela",
+        "probability": 0.8784700632095337
+      },
+      {
+        "start": 19.52,
+        "end": 20.46,
+        "word": " superfície,",
+        "probability": 0.9550495445728302
+      },
+      {
+        "start": 20.6,
+        "end": 20.78,
+        "word": " pela",
+        "probability": 0.990566074848175
+      },
+      {
+        "start": 20.78,
+        "end": 21.36,
+        "word": " borda",
+        "probability": 0.9431666135787964
+      },
+      {
+        "start": 21.36,
+        "end": 21.48,
+        "word": " e",
+        "probability": 0.9517577290534973
+      },
+      {
+        "start": 21.48,
+        "end": 21.74,
+        "word": " pelo",
+        "probability": 0.9405241012573242
+      },
+      {
+        "start": 21.74,
+        "end": 22.32,
+        "word": " painel,",
+        "probability": 0.9854673445224762
+      },
+      {
+        "start": 22.72,
+        "end": 23.0,
+        "word": " sem",
+        "probability": 0.9943517446517944
+      },
+      {
+        "start": 23.0,
+        "end": 23.64,
+        "word": " encharcar",
+        "probability": 0.8654436270395914
+      },
+      {
+        "start": 23.64,
+        "end": 23.84,
+        "word": " os",
+        "probability": 0.9978557229042053
+      },
+      {
+        "start": 23.84,
+        "end": 24.54,
+        "word": " comandos.",
+        "probability": 0.9886967539787292
+      },
+      {
+        "start": 25.2,
+        "end": 26.0,
+        "word": " Finalize",
+        "probability": 0.9595217704772949
+      },
+      {
+        "start": 26.0,
+        "end": 26.38,
+        "word": " como",
+        "probability": 0.9837813377380371
+      },
+      {
+        "start": 26.38,
+        "end": 26.62,
+        "word": " um",
+        "probability": 0.8374013900756836
+      },
+      {
+        "start": 26.62,
+        "end": 27.06,
+        "word": " manual",
+        "probability": 0.9470343589782715
+      },
+      {
+        "start": 27.06,
+        "end": 27.92,
+        "word": " recomenda.",
+        "probability": 0.8653444647789001
+      },
+      {
+        "start": 27.92,
+        "end": 28.72,
+        "word": " Salve",
+        "probability": 0.6312635540962219
+      },
+      {
+        "start": 28.72,
+        "end": 28.96,
+        "word": " para",
+        "probability": 0.8423159122467041
+      },
+      {
+        "start": 28.96,
+        "end": 29.06,
+        "word": " o",
+        "probability": 0.6803787350654602
+      },
+      {
+        "start": 29.06,
+        "end": 29.48,
+        "word": " Limbrar!",
+        "probability": 0.46212004621823627
+      }
+    ]
+  },
+  "secondary": {
+    "expected_words": 58,
+    "recognized_words": 58,
+    "word_coverage": 0.9827586206896551,
+    "word_precision": 0.9827586206896551,
+    "mismatches": [
+      {
+        "operation": "replace",
+        "expected": [
+          "compativel"
+        ],
+        "recognized": [
+          "cobativel"
+        ]
+      }
+    ],
+    "audio_content_verified": false,
+    "audio_sha256": "f7ff8b86d05afeb73aff8fb20e02181809339825f62d9f461617c4920feb2204",
+    "expected_script_sha256": "4162b4286d409ba34d541c5d0dcbdd9e90d717b0d413f94ff615976b23b358b3",
+    "transcript": "Você limpa o fogão e esquece a parte da frente? Com ele desligado e frio, confira as orientações do fabricante. Remova apenas as peças que o manual permite retirar. Use pano macio e produto cobatível, aplicado no pano. Passe pela superfície, pela borda e pelo painel, sem encharcar os comandos. Finalize como o manual recomenda. Salve para lembrar.",
+    "language": "pt",
+    "asr_model": "Systran/faster-whisper-medium",
+    "naturalness_verified": false,
+    "method": "automatic ASR agreement; not a perceptual pronunciation rating",
+    "words": [
+      {
+        "start": 0.0,
+        "end": 0.64,
+        "word": " Você",
+        "probability": 0.9227191805839539
+      },
+      {
+        "start": 0.64,
+        "end": 0.96,
+        "word": " limpa",
+        "probability": 0.9768161475658417
+      },
+      {
+        "start": 0.96,
+        "end": 1.16,
+        "word": " o",
+        "probability": 0.9939697980880737
+      },
+      {
+        "start": 1.16,
+        "end": 1.58,
+        "word": " fogão",
+        "probability": 0.9960343837738037
+      },
+      {
+        "start": 1.58,
+        "end": 1.88,
+        "word": " e",
+        "probability": 0.9852229356765747
+      },
+      {
+        "start": 1.88,
+        "end": 2.32,
+        "word": " esquece",
+        "probability": 0.996222048997879
+      },
+      {
+        "start": 2.32,
+        "end": 2.48,
+        "word": " a",
+        "probability": 0.9834380745887756
+      },
+      {
+        "start": 2.48,
+        "end": 2.76,
+        "word": " parte",
+        "probability": 0.9974713325500488
+      },
+      {
+        "start": 2.76,
+        "end": 3.06,
+        "word": " da",
+        "probability": 0.9821924567222595
+      },
+      {
+        "start": 3.06,
+        "end": 3.46,
+        "word": " frente?",
+        "probability": 0.998298704624176
+      },
+      {
+        "start": 4.08,
+        "end": 4.3,
+        "word": " Com",
+        "probability": 0.9777323007583618
+      },
+      {
+        "start": 4.3,
+        "end": 4.52,
+        "word": " ele",
+        "probability": 0.9923387765884399
+      },
+      {
+        "start": 4.52,
+        "end": 5.2,
+        "word": " desligado",
+        "probability": 0.9936668475468954
+      },
+      {
+        "start": 5.2,
+        "end": 5.58,
+        "word": " e",
+        "probability": 0.9946991205215454
+      },
+      {
+        "start": 5.58,
+        "end": 5.88,
+        "word": " frio,",
+        "probability": 0.9973399043083191
+      },
+      {
+        "start": 6.1,
+        "end": 6.38,
+        "word": " confira",
+        "probability": 0.8479374945163727
+      },
+      {
+        "start": 6.38,
+        "end": 6.64,
+        "word": " as",
+        "probability": 0.9895036220550537
+      },
+      {
+        "start": 6.64,
+        "end": 7.34,
+        "word": " orientações",
+        "probability": 0.9906588792800903
+      },
+      {
+        "start": 7.34,
+        "end": 7.6,
+        "word": " do",
+        "probability": 0.9885903000831604
+      },
+      {
+        "start": 7.6,
+        "end": 8.62,
+        "word": " fabricante.",
+        "probability": 0.9954544603824615
+      },
+      {
+        "start": 9.2,
+        "end": 9.54,
+        "word": " Remova",
+        "probability": 0.6857481896877289
+      },
+      {
+        "start": 9.54,
+        "end": 10.12,
+        "word": " apenas",
+        "probability": 0.9915908575057983
+      },
+      {
+        "start": 10.12,
+        "end": 10.48,
+        "word": " as",
+        "probability": 0.992132842540741
+      },
+      {
+        "start": 10.48,
+        "end": 10.84,
+        "word": " peças",
+        "probability": 0.9971002638339996
+      },
+      {
+        "start": 10.84,
+        "end": 11.1,
+        "word": " que",
+        "probability": 0.9906280040740967
+      },
+      {
+        "start": 11.1,
+        "end": 11.32,
+        "word": " o",
+        "probability": 0.9961198568344116
+      },
+      {
+        "start": 11.32,
+        "end": 11.58,
+        "word": " manual",
+        "probability": 0.9817963242530823
+      },
+      {
+        "start": 11.58,
+        "end": 12.18,
+        "word": " permite",
+        "probability": 0.9907916784286499
+      },
+      {
+        "start": 12.18,
+        "end": 13.44,
+        "word": " retirar.",
+        "probability": 0.9961646795272827
+      },
+      {
+        "start": 13.68,
+        "end": 14.02,
+        "word": " Use",
+        "probability": 0.990177571773529
+      },
+      {
+        "start": 14.02,
+        "end": 14.54,
+        "word": " pano",
+        "probability": 0.920253187417984
+      },
+      {
+        "start": 14.54,
+        "end": 14.98,
+        "word": " macio",
+        "probability": 0.9805814623832703
+      },
+      {
+        "start": 14.98,
+        "end": 15.26,
+        "word": " e",
+        "probability": 0.9878528118133545
+      },
+      {
+        "start": 15.26,
+        "end": 15.6,
+        "word": " produto",
+        "probability": 0.9602999687194824
+      },
+      {
+        "start": 15.6,
+        "end": 16.6,
+        "word": " cobatível,",
+        "probability": 0.834154466787974
+      },
+      {
+        "start": 16.96,
+        "end": 17.44,
+        "word": " aplicado",
+        "probability": 0.9969370067119598
+      },
+      {
+        "start": 17.44,
+        "end": 17.78,
+        "word": " no",
+        "probability": 0.9936607480049133
+      },
+      {
+        "start": 17.78,
+        "end": 18.74,
+        "word": " pano.",
+        "probability": 0.9870177507400513
+      },
+      {
+        "start": 19.12,
+        "end": 19.34,
+        "word": " Passe",
+        "probability": 0.9408264458179474
+      },
+      {
+        "start": 19.34,
+        "end": 19.62,
+        "word": " pela",
+        "probability": 0.993183434009552
+      },
+      {
+        "start": 19.62,
+        "end": 20.54,
+        "word": " superfície,",
+        "probability": 0.9929159879684448
+      },
+      {
+        "start": 20.8,
+        "end": 21.0,
+        "word": " pela",
+        "probability": 0.9937054514884949
+      },
+      {
+        "start": 21.0,
+        "end": 21.44,
+        "word": " borda",
+        "probability": 0.9956924617290497
+      },
+      {
+        "start": 21.44,
+        "end": 21.6,
+        "word": " e",
+        "probability": 0.9815751314163208
+      },
+      {
+        "start": 21.6,
+        "end": 21.82,
+        "word": " pelo",
+        "probability": 0.9977174997329712
+      },
+      {
+        "start": 21.82,
+        "end": 22.64,
+        "word": " painel,",
+        "probability": 0.9917727112770081
+      },
+      {
+        "start": 22.9,
+        "end": 23.08,
+        "word": " sem",
+        "probability": 0.9975530505180359
+      },
+      {
+        "start": 23.08,
+        "end": 23.74,
+        "word": " encharcar",
+        "probability": 0.9776956041653951
+      },
+      {
+        "start": 23.74,
+        "end": 24.06,
+        "word": " os",
+        "probability": 0.9919432401657104
+      },
+      {
+        "start": 24.06,
+        "end": 25.1,
+        "word": " comandos.",
+        "probability": 0.9936598340670267
+      },
+      {
+        "start": 25.1,
+        "end": 26.14,
+        "word": " Finalize",
+        "probability": 0.8709217011928558
+      },
+      {
+        "start": 26.14,
+        "end": 26.5,
+        "word": " como",
+        "probability": 0.9506528973579407
+      },
+      {
+        "start": 26.5,
+        "end": 26.78,
+        "word": " o",
+        "probability": 0.7174745202064514
+      },
+      {
+        "start": 26.78,
+        "end": 27.08,
+        "word": " manual",
+        "probability": 0.9224306344985962
+      },
+      {
+        "start": 27.08,
+        "end": 28.16,
+        "word": " recomenda.",
+        "probability": 0.9920598864555359
+      },
+      {
+        "start": 28.52,
+        "end": 28.84,
+        "word": " Salve",
+        "probability": 0.9823110401630402
+      },
+      {
+        "start": 28.84,
+        "end": 29.08,
+        "word": " para",
+        "probability": 0.9724475741386414
+      },
+      {
+        "start": 29.08,
+        "end": 29.52,
+        "word": " lembrar.",
+        "probability": 0.984162837266922
+      }
+    ]
+  },
+  "decision": {
+    "status": "AUDITORY_REVIEW_REQUIRED",
+    "audio_content_verified": false,
+    "reason": "ASR conflict or content mismatch; neither transcript is ground truth"
+  }
+}
