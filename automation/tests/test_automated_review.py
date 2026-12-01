@@ -208,5 +208,67 @@ class RepositoryPolicy(unittest.TestCase):
         self.assertEqual(receipt['method'], 'assistant_sequence_review_with_decoded_motion')
 
 
+class LicenseTermsFreshness(unittest.TestCase):
+    def setUp(self):
+        import source_license
+        self.module = source_license
+        self.folder = tempfile.TemporaryDirectory()
+        self.path = Path(self.folder.name) / 'policy.json'
+        self.patch = patch.object(source_license, 'POLICY', self.path)
+        self.patch.start()
+        source_license._REFRESH_UNAVAILABLE = False
+
+    def tearDown(self):
+        self.patch.stop()
+        self.module._REFRESH_UNAVAILABLE = False
+        self.folder.cleanup()
+
+    def write(self, days_old):
+        import datetime as dt
+        when = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days_old)
+        self.path.write_text(json.dumps({'retrieved_at': when.isoformat(), 'terms_url': 'https://pixabay.com/service/terms/',
+            'terms_sha256': 'c' * 64, 'api_docs_url': 'https://pixabay.com/api/docs/',
+            'commercial_grant_excerpt': 'for commercial or non-commercial purposes',
+            'api_license_excerpt': 'released by Pixabay under the Content License'}))
+
+    def test_fresh_terms_need_no_network(self):
+        self.write(2)
+        with patch.object(self.module, 'refresh_policy') as refresh:
+            self.assertNotIn('terms_refresh', self.module.policy_evidence())
+        refresh.assert_not_called()
+
+    def test_unreachable_refresh_uses_recent_verified_terms_once_then_fails_fast(self):
+        self.write(14)
+        with patch.object(self.module, 'refresh_policy', side_effect=TimeoutError) as refresh:
+            first = self.module.policy_evidence()
+            second = self.module.policy_evidence()
+        self.assertEqual(first['terms_refresh'], 'UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED')
+        self.assertEqual(second['terms_refresh'], first['terms_refresh'])
+        self.assertEqual(refresh.call_count, 1)
+
+    def test_terms_older_than_the_limit_or_without_grant_still_fail_closed(self):
+        self.write(40)
+        with patch.object(self.module, 'refresh_policy', side_effect=TimeoutError), \
+                self.assertRaisesRegex(ValueError, 'CURRENT_OFFICIAL_API_LICENSE_POLICY_REQUIRED'):
+            self.module.policy_evidence()
+        self.write(10)
+        data = json.loads(self.path.read_text()); data['commercial_grant_excerpt'] = 'personal use only'
+        self.path.write_text(json.dumps(data))
+        self.module._REFRESH_UNAVAILABLE = False
+        with patch.object(self.module, 'refresh_policy', side_effect=TimeoutError), \
+                self.assertRaisesRegex(ValueError, 'CURRENT_OFFICIAL_API_LICENSE_POLICY_REQUIRED'):
+            self.module.policy_evidence()
+
+
+class CandidateGeometry(unittest.TestCase):
+    def test_guaranteed_crop_failures_are_not_downloaded(self):
+        from autonomous_production import geometry_viable
+        self.assertFalse(geometry_viable({'width': 1920, 'height': 1080}))
+        self.assertFalse(geometry_viable({'width': 1280, 'height': 720}))
+        for size in ((1080, 1920), (2160, 3840), (3840, 2160), (720, 1280)):
+            self.assertTrue(geometry_viable({'width': size[0], 'height': size[1]}))
+        self.assertTrue(geometry_viable({}))  # Unknown dimensions are measured.
+
+
 if __name__ == '__main__':
     unittest.main()
