@@ -301,6 +301,17 @@ def candidate_records(inbox, cache):
     return sorted((r for r in selected.values() if nominate(r)), key=priority)
 
 
+# Lara (Chatterbox PT-BR) measured ~2 words/s: 60 words -> 30.28s raw speech.
+# finish_30 accepts only a 0.90-1.10 tempo, so skip scripts that cannot fit
+# before spending ~5 CPU minutes of synthesis on them.
+SCRIPT_WORDS_30S = (54, 66)
+
+
+def fits_30s(lines):
+    words = sum(len(str(line).split()) for line in lines)
+    return SCRIPT_WORDS_30S[0] <= words <= SCRIPT_WORDS_30S[1]
+
+
 def scripts(pool, queue, state, reserved_topics=()):
     from editorial_topics import ideas, BY_ID, matches_visual
     family = pool[0]['visual_review']['family']
@@ -308,6 +319,7 @@ def scripts(pool, queue, state, reserved_topics=()):
     result = []
     for concept, _, lines in ideas(queue, state, family, captions):
         if concept[6:] in reserved_topics: continue
+        if not fits_30s(lines): continue
         tip = BY_ID[concept[6:]]
         # A shared family is insufficient: use only sources that support this
         # exact tip, preserving the other approved sources for future work.
