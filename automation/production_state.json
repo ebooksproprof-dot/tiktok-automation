@@ -100,7 +100,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/03/19/111280-690770681_large.mp4": {
-      "status": "RETRYABLE",
+      "status": "REJECTED",
       "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
       "license": {
         "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
@@ -213,6 +213,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1795658688.999458
+        },
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "CalledProcessError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 1796111065.687335
         }
       ],
       "photoreal_source": {
@@ -224,7 +231,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:42:03.803173+00:00",
+        "reviewed_at": "2026-12-01T09:12:04.228305+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -278,11 +285,11 @@
           "The image shows a book open to a page with text. The page is dark, likely due to the lighting conditions, and the text is in a serif font. The text is arranged in paragraphs, with each paragraph separated by a line"
         ]
       },
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "CalledProcessError",
+      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "error_type": "ValueError",
       "error_stage": "render",
       "http_status": null,
-      "retry_after": 1796111065.687335
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/11/20/139804-773444500_large.mp4": {
       "status": "REJECTED",
@@ -6348,7 +6355,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_large.mp4": {
-      "status": "RETRYABLE",
+      "status": "REJECTED",
       "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
       "license": {
         "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
@@ -6478,6 +6485,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 1795744051.5444367
+        },
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "CalledProcessError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 1796110743.7106297
         }
       ],
       "photoreal_source": {
@@ -6489,7 +6503,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:38:01.963109+00:00",
+        "reviewed_at": "2026-12-01T09:10:26.037240+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6543,11 +6557,11 @@
           "The image shows a shelf containing various books. The books are arranged in a way that suggests they are neatly stacked. The topmost books are predominantly black with white text, which might be the title or author of the book. Below these,"
         ]
       },
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "CalledProcessError",
+      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "error_type": "ValueError",
       "error_stage": "render",
       "http_status": null,
-      "retry_after": 1796110743.7106297
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2016/02/29/2348-157269986_large.mp4": {
       "status": "REJECTED",
@@ -8504,7 +8518,7 @@
       "retry_after": 1795767268.3698037
     },
     "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4": {
-      "status": "RETRYABLE",
+      "status": "REJECTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8512,6 +8526,13 @@
           "error_stage": "license",
           "http_status": null,
           "retry_after": 1795767203.7758086
+        },
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "CalledProcessError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 1796110535.8120651
         }
       ],
       "source_sha256": "d30779459250db57caddb05aff5af6903bb33e3ad1b74db2dba1a02c79adf1f4",
@@ -8526,7 +8547,7 @@
         "author": "Sang_Soi",
         "commercial_use": true,
         "reviewed_at": "2026-12-01T01:29:36.357422+00:00",
-        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "verification_method": "previously_retrieved_official_evidence_exact_bytes",
         "api_endpoint": "https://pixabay.com/api/videos/",
         "api_response_sha256": "e2815131ea52258dc4d5c9002f732bf423fc73d602f30e673155852a9420d4b1",
         "license_policy": {
@@ -8585,7 +8606,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:30:49.411903+00:00",
+        "reviewed_at": "2026-12-01T09:03:30.678213+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8639,14 +8660,14 @@
           "A person is sitting at a desk writing in a book. The person is wearing a grey shirt and yellow pen."
         ]
       },
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "CalledProcessError",
+      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "error_type": "ValueError",
       "error_stage": "render",
       "http_status": null,
-      "retry_after": 1796110535.8120651
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4": {
-      "status": "RETRYABLE",
+      "status": "REJECTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8654,6 +8675,13 @@
           "error_stage": "license",
           "http_status": null,
           "retry_after": 1795767244.6744971
+        },
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "CalledProcessError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 1796110675.675552
         }
       ],
       "source_sha256": "9041d8441827617946612ef21bfe0f7195c05a3d3d70f9822668f1d42dfdd690",
@@ -8668,7 +8696,7 @@
         "author": "Sang_Soi",
         "commercial_use": true,
         "reviewed_at": "2026-12-01T01:35:47.422490+00:00",
-        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "verification_method": "previously_retrieved_official_evidence_exact_bytes",
         "api_endpoint": "https://pixabay.com/api/videos/",
         "api_response_sha256": "b835107ef6be98809a487acd79e4d7e432384cc38c479b7b8aa70184c7ab676a",
         "license_policy": {
@@ -8727,7 +8755,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:37:00.252883+00:00",
+        "reviewed_at": "2026-12-01T09:08:46.081511+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8781,11 +8809,11 @@
           "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
         ]
       },
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "CalledProcessError",
+      "error": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "error_type": "ValueError",
       "error_stage": "render",
       "http_status": null,
-      "retry_after": 1796110675.675552
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
       "status": "REJECTED",
@@ -9002,7 +9030,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:48:03.919735+00:00",
+        "reviewed_at": "2026-12-01T09:03:14.162342+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9130,7 +9158,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T01:48:10.320721+00:00",
+        "reviewed_at": "2026-12-01T09:03:20.220714+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [

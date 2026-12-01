@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "at": "2026-12-01T04:09:12.408765+00:00",
+  "at": "2026-12-01T09:13:41.069277+00:00",
   "stock": {
     "ready": 1,
     "held_uncertain": 0,
@@ -35,8 +35,9 @@
       "code": "PRODUCTION_SOURCE_HOLDS",
       "details": {
         "SOURCE_FROZEN_OR_UNDECODABLE": 24,
-        "SOURCE_OR_RENDER_UNAVAILABLE": 22,
+        "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW": 4,
         "PORTRAIT_VISUAL_CONTEXT_REJECTED": 58,
+        "SOURCE_OR_RENDER_UNAVAILABLE": 18,
         "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE": 7,
         "PHOTOREAL_SOURCE_REVIEW_REQUIRED": 1,
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
@@ -65,7 +66,7 @@
   "incidents": {
     "STOCK_BELOW_TARGET": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 301,
+      "occurrences": 302,
       "code": "STOCK_BELOW_TARGET",
       "details": {
         "ready": 1,
@@ -73,7 +74,7 @@
         "held_uncertain": 0
       },
       "active": true,
-      "last_seen": "2026-12-01T04:09:12.408765+00:00"
+      "last_seen": "2026-12-01T09:13:41.069277+00:00"
     },
     "SIMILAR_FUTURE_CONTENT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
@@ -95,22 +96,23 @@
     },
     "PRODUCTION_SOURCE_HOLDS": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 301,
+      "occurrences": 302,
       "code": "PRODUCTION_SOURCE_HOLDS",
       "details": {
         "SOURCE_FROZEN_OR_UNDECODABLE": 24,
-        "SOURCE_OR_RENDER_UNAVAILABLE": 22,
+        "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW": 4,
         "PORTRAIT_VISUAL_CONTEXT_REJECTED": 58,
+        "SOURCE_OR_RENDER_UNAVAILABLE": 18,
         "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE": 7,
         "PHOTOREAL_SOURCE_REVIEW_REQUIRED": 1,
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
       },
       "active": true,
-      "last_seen": "2026-12-01T04:09:12.408765+00:00"
+      "last_seen": "2026-12-01T09:13:41.069277+00:00"
     },
     "NO_APPROVED_PRODUCTION_OUTPUT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 188,
+      "occurrences": 189,
       "code": "NO_APPROVED_PRODUCTION_OUTPUT",
       "details": {
         "status": "NO_VALID_OUTPUT",
@@ -124,7 +126,7 @@
         "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
       },
       "active": true,
-      "last_seen": "2026-12-01T04:09:12.408765+00:00",
+      "last_seen": "2026-12-01T09:13:41.069277+00:00",
       "resolved_at": "2026-11-27T16:41:44.500632+00:00"
     },
     "WAN_FREE_QUOTA_WAIT": {
