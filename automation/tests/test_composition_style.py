@@ -24,4 +24,6 @@ class CompositionStyleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             self.assertTrue(overlay(root,'Seu sabonete fica escorregando na pia?',17))
-            self.assertEqual(' '.join((root/'hook-v4.txt').read_text().split()),'Seu sabonete fica escorregando na pia?')
+            lines=[p.read_text() for p in sorted(root.glob('hook-v4-*.txt'))]
+            self.assertLessEqual(len(lines),2)
+            self.assertEqual(' '.join(' '.join(lines).split()),'Seu sabonete fica escorregando na pia?')
