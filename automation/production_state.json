@@ -8402,6 +8402,54 @@
       "error_stage": "download",
       "http_status": null,
       "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4": {
+      "status": "RETRYABLE",
+      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+      "error_type": "TimeoutError",
+      "error_stage": "license",
+      "http_status": null,
+      "retry_after": 1796109580.320159
+    },
+    "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4": {
+      "status": "RETRYABLE",
+      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+      "error_type": "TimeoutError",
+      "error_stage": "license",
+      "http_status": null,
+      "retry_after": 1796109613.8593283
+    },
+    "https://cdn.pixabay.com/video/2022/10/18/135507-762107169_large.mp4": {
+      "status": "REJECTED",
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2022/10/18/135516-762107204_large.mp4": {
+      "status": "REJECTED",
+      "error": "FULL_SCREEN_CROP_REQUIRES_RECOMPOSITION_OR_NEW_SOURCE",
+      "error_type": "ValueError",
+      "error_stage": "download",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2018/12/20/20156-307814496_large.mp4": {
+      "status": "RETRYABLE",
+      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+      "error_type": "TimeoutError",
+      "error_stage": "license",
+      "http_status": null,
+      "retry_after": 1796109653.0217376
+    },
+    "https://cdn.pixabay.com/video/2024/06/03/215188_large.mp4": {
+      "status": "RETRYABLE",
+      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+      "error_type": "TimeoutError",
+      "error_stage": "license",
+      "http_status": null,
+      "retry_after": 1796109689.411565
     }
   },
   "outputs": {
