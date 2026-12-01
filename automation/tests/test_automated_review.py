@@ -274,13 +274,17 @@ class ThirtySecondScripts(unittest.TestCase):
     def test_available_catalog_fits_the_measured_30s_voice_window(self):
         from autonomous_production import fits_30s
         from editorial_topics import TOPICS
-        rewritten = [t for t in TOPICS if t.get('script_format') == '30s-lara-v1']
+        rewritten = [t for t in TOPICS if str(t.get('script_format', '')).startswith('30s-lara-v')]
         self.assertGreaterEqual(len(rewritten), 30)
         for tip in rewritten:
             with self.subTest(tip=tip['id']):
                 self.assertTrue(fits_30s(tip['script_lines']))
                 self.assertTrue(tip['script_lines'][0].endswith('?'))  # Hook first.
-                self.assertIn('Salve', tip['script_lines'][-1])
+                text = ' '.join(tip['script_lines'])
+                # Observed with Lara in runs 46675157557/46677040854: small heard
+                # salve->solve, both heard lombada/segure wrong, medium elided "para a".
+                for risky in ('Salve', ' para a ', 'lombada', 'segure'):
+                    self.assertNotIn(risky, ' ' + text + ' ')
                 self.assertTrue(tip['legacy_script_lines'])  # Original wording preserved.
 
     def test_out_of_window_scripts_are_not_synthesized(self):
