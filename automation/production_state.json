@@ -100,7 +100,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/03/19/111280-690770681_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "REJECTED",
       "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
       "license": {
         "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
@@ -238,7 +238,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:26:42.807021+00:00",
+        "reviewed_at": "2026-12-01T15:44:22.166863+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -291,7 +291,12 @@
           "The image shows a person's hand with the index finger extended upward. The hand is positioned near the bottom of a book, which is open. The book has a light yellow cover with yellow text printed on it. The text appears to be",
           "The image shows a book open to a page with text. The page is dark, likely due to the lighting conditions, and the text is in a serif font. The text is arranged in paragraphs, with each paragraph separated by a line"
         ]
-      }
+      },
+      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+      "error_type": "ValueError",
+      "error_stage": "render",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/11/20/139804-773444500_large.mp4": {
       "status": "REJECTED",
@@ -6357,7 +6362,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_large.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "REJECTED",
       "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
       "license": {
         "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
@@ -6512,7 +6517,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:26:35.175922+00:00",
+        "reviewed_at": "2026-12-01T15:42:48.633663+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6566,7 +6571,12 @@
           "The image shows a shelf containing various books. The books are arranged in a way that suggests they are neatly stacked. The topmost books are predominantly black with white text, which might be the title or author of the book. Below these,"
         ]
       },
-      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP",
+      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+      "error_type": "ValueError",
+      "error_stage": "render",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2016/02/29/2348-157269986_large.mp4": {
       "status": "REJECTED",
@@ -8618,7 +8628,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:19:20.983277+00:00",
+        "reviewed_at": "2026-12-01T15:40:01.825718+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8674,7 +8684,7 @@
       }
     },
     "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "REJECTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8769,7 +8779,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:19:32.697314+00:00",
+        "reviewed_at": "2026-12-01T15:40:13.259814+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8823,7 +8833,12 @@
           "A person is sitting at a desk with their hands on a wooden object. The desk has a book on it. There are bookshelves behind the desk with many books on them."
         ]
       },
-      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS"
+      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS",
+      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+      "error_type": "ValueError",
+      "error_stage": "render",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2026/11/11/388490_large.mp4": {
       "status": "REJECTED",
@@ -8968,7 +8983,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4": {
-      "status": "ACCEPTED",
+      "status": "REJECTED",
       "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
       "license": {
         "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
@@ -9040,7 +9055,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:26:47.956497+00:00",
+        "reviewed_at": "2026-12-01T15:45:55.783635+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9093,10 +9108,15 @@
           "A person is pointing at a book with a pink and white cover. The book is titled \"TROIS SENTINELS\". The book is in a library shelf.",
           "The image shows a shelf containing a variety of books. The books are arranged in a neat and orderly fashion, with each book occupying its own vertical space within the shelf. The shelf is made of a light-colored material, possibly wood,"
         ]
-      }
+      },
+      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+      "error_type": "ValueError",
+      "error_stage": "render",
+      "http_status": null,
+      "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "ACCEPTED",
       "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
       "license": {
         "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
@@ -9168,7 +9188,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:26:54.489927+00:00",
+        "reviewed_at": "2026-12-01T15:47:42.812044+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
