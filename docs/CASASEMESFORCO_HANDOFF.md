@@ -9,8 +9,10 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 - **Lara aprovada pelo dono** (decisão no chat: "Aprova Lara, depois vou procurar outra voz,
   mas no momento usaremos ela"). Workflow executado em seu nome: run 46550459527, commit
   `11e16fd`. Recibo em `automation/voice_identity.json`.
-- **Fogão agendado no Buffer**: `casasem-2026-12-01-1`, Buffer `6b0e1dcdec6227c37e11b2f2`,
-  01/12/2026 10h BRT, SHA `9a0556b1…`. Publicação pública ainda precisa de `publicly_verified`.
+- **Fogão PUBLICADO e verificado**: `casasem-2026-12-01-1`, Buffer `6b0e1dcdec6227c37e11b2f2`,
+  enviado 01/12/2026 13:05 UTC; https://www.tiktok.com/@.casasemesforo/video/7714320496191343892 ;
+  `publicly_verified=true` (reprodução pública de 30,16 s + legenda), confirmado no run 46673131540.
+  Total de publicações verificadas: 41.
 - **Dono autorizou revisão automática** para filmagem real e cenas Wan (sem revisão humana
   por vídeo): `automation/owner_review_policy.json`; implementação em `photoreal_policy.py`
   (`automated_source_receipt`, `automated_video_receipt`, recorte central de fontes 4K largas)
@@ -32,6 +34,17 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
      `legacy_script_lines`); `fits_30s` evita síntese inútil.
 - Cadência: depois do fogão (01/12 10h), o próximo horário permitido é 03/12 10h BRT
   (48 h); no máximo 3 em 7 dias móveis.
+- Verificação de 01/12 11h45 BRT (PRs #11 e #12):
+  5. A conferência exata do Whisper reprovou a narração de 30 s e o código marcava as **fontes**
+     como `REJECTED` para sempre (4 fontes 4K perdidas), repetindo a mesma síntese determinística.
+     Agora o **roteiro** é retido (`production_state.json` → `script_holds`, com as divergências),
+     a fonte volta a ser elegível, falhas de ferramenta viram retentativa e há no máximo 4 sínteses
+     por execução. O log mostra `ASR_MISMATCHES`.
+  6. A verificação pública exigia a 1ª frase da narração na legenda; episódios revisados têm legenda
+     própria. Agora aceita também o início da legenda postada (vinculada pelo hash da mídia).
+- **Crons do GitHub atrasam horas** (produção das 06:20 UTC rodou 08:58; verificações das
+  13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
+  com `confirm_post_id` (somente leitura).
 
 ## 1. Ponto de partida verificado
 
