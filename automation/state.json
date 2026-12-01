@@ -2840,7 +2840,7 @@
     },
     "casasem-2026-12-03-1": {
       "provider": "buffer",
-      "status": "SUBMISSION_UNKNOWN",
+      "status": "SCHEDULED",
       "submitted_at": "2026-12-01T16:08:24Z",
       "sha256": "b608021ab4cec751b42f2f7d7cf961824d977f788fdcc1651bd78d754817cb22",
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-03-1-b608021ab4cec751.mp4",
@@ -2960,7 +2960,11 @@
       "scheduled_at": "2026-12-03T10:00:00-03:00",
       "publicly_verified": false,
       "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
-      "buffer_post_id": "6b0ef0fa2a649b4aa973d74a"
+      "buffer_post_id": "6b0ef0fa2a649b4aa973d74a",
+      "last_checked_at": "2026-12-01T16:08:28Z",
+      "buffer_status": "scheduled",
+      "buffer_external_link": null,
+      "buffer_sent_at_present": false
     }
   },
   "buffer_api_usage": [
@@ -3171,7 +3175,8 @@
     "2026-12-01T14:57:37.044216Z",
     "2026-12-01T16:08:19.532333Z",
     "2026-12-01T16:08:19.738554Z",
-    "2026-12-01T16:08:25.840369Z"
+    "2026-12-01T16:08:25.840369Z",
+    "2026-12-01T16:08:28.086468Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3179,25 +3184,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 147,
-        "reset_at": "2026-12-01T16:23:20.576075Z",
-        "observed_at": "2026-12-01T16:08:26.576075Z"
+        "remaining": 146,
+        "reset_at": "2026-12-01T16:23:20.190368Z",
+        "observed_at": "2026-12-01T16:08:28.190368Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 590,
-        "reset_at": "2026-12-01T23:25:06.576075Z",
-        "observed_at": "2026-12-01T16:08:26.576075Z"
+        "remaining": 589,
+        "reset_at": "2026-12-01T23:25:06.190368Z",
+        "observed_at": "2026-12-01T16:08:28.190368Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 901,
-        "reset_at": "2026-12-17T01:30:15.576075Z",
-        "observed_at": "2026-12-01T16:08:26.576075Z"
+        "remaining": 900,
+        "reset_at": "2026-12-17T01:30:14.190368Z",
+        "observed_at": "2026-12-01T16:08:28.190368Z"
       }
     },
     "consecutive_errors": 0,
