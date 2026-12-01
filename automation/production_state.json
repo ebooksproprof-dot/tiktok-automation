@@ -238,7 +238,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:13:17.433811+00:00",
+        "reviewed_at": "2026-12-01T15:26:42.807021+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6512,7 +6512,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:13:08.365345+00:00",
+        "reviewed_at": "2026-12-01T15:26:35.175922+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8618,7 +8618,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:10:01.026521+00:00",
+        "reviewed_at": "2026-12-01T15:19:20.983277+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8769,7 +8769,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:10:14.903687+00:00",
+        "reviewed_at": "2026-12-01T15:19:32.697314+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9040,7 +9040,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:13:23.768857+00:00",
+        "reviewed_at": "2026-12-01T15:26:47.956497+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9168,7 +9168,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:13:31.413700+00:00",
+        "reviewed_at": "2026-12-01T15:26:54.489927+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -10373,6 +10373,35 @@
         "primary_transcript": "Você puxa o livro pela ponta da bombada, quando os volumes estão apertados fica difícil segurar a peça com firmeza. Abra um pequeno espaço ao lado e segura o livro pelas laterais, apoiando volume. Evite forçar a parte superior ou comprimir os outros livros laestantes. Deixe uma folga que permita retirar cada volume com cuidado. Solve esta dica para a sua estante."
       },
       "at": "2026-12-01T15:13:00.148776+00:00",
+      "note": "Deterministic narration failed this exact script; edit the script to retry."
+    },
+    "0864887f5d22e9fe74045defa1ad747c2206c1adf499f12ed3d783b5e85d52ad": {
+      "concept": "tip12-livro-retirar",
+      "reason": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "asr_mismatches": {
+        "primary": [
+          {
+            "operation": "replace",
+            "expected": [
+              "salve"
+            ],
+            "recognized": [
+              "solve"
+            ]
+          }
+        ],
+        "secondary": [
+          {
+            "operation": "delete",
+            "expected": [
+              "a"
+            ],
+            "recognized": []
+          }
+        ],
+        "primary_transcript": "Você puxa o livro pela parte de cima? Quando os volumes estão apertados, fica difícil tirar um deles com firmeza. O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos. Evite forçar a parte superior ou comprimir os outros volumes. Deixe uma folga que permita retirar cada livro com cuidado. Solve esta dica para a sua estante."
+      },
+      "at": "2026-12-01T15:26:28.251085+00:00",
       "note": "Deterministic narration failed this exact script; edit the script to retry."
     }
   }
