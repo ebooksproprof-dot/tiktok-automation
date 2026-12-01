@@ -1,5 +1,17 @@
 {
   "schema_version": 1,
   "episodes": {},
-  "last_run": null
+  "last_run": {
+    "at": "2026-12-01T18:31:39.991610+00:00",
+    "status": "FLOW_DRIVE_CREDENTIAL_MISSING",
+    "queued": [],
+    "held": [],
+    "rejected": [],
+    "waiting": [],
+    "rights_status": "UNVERIFIED",
+    "rights_missing": [
+      "commercial_use_basis"
+    ],
+    "rights_evidence_sha256": "62188dc4c8ab6c7de4dfadf88addfd999e3bb62879394835a37c8d683d30a100"
+  }
 }
