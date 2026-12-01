@@ -100,7 +100,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/03/19/111280-690770681_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED",
       "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
       "license": {
         "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
@@ -227,6 +227,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 0
+        },
+        {
+          "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "photoreal_source": {
@@ -238,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:44:22.166863+00:00",
+        "reviewed_at": "2026-12-01T18:17:05.817845+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -291,12 +298,7 @@
           "The image shows a person's hand with the index finger extended upward. The hand is positioned near the bottom of a book, which is open. The book has a light yellow cover with yellow text printed on it. The text appears to be",
           "The image shows a book open to a page with text. The page is dark, likely due to the lighting conditions, and the text is in a serif font. The text is arranged in paragraphs, with each paragraph separated by a line"
         ]
-      },
-      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      }
     },
     "https://cdn.pixabay.com/video/2022/11/20/139804-773444500_large.mp4": {
       "status": "REJECTED",
@@ -6362,7 +6364,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_large.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED",
       "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
       "license": {
         "source_sha256": "c19bf95e25725385654f7154951f1a882679c201005ad2e5085335216c655832",
@@ -6506,6 +6508,13 @@
           "error_stage": "render",
           "http_status": null,
           "retry_after": 0
+        },
+        {
+          "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
         }
       ],
       "photoreal_source": {
@@ -6517,7 +6526,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:42:48.633663+00:00",
+        "reviewed_at": "2026-12-01T18:16:58.359942+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6571,12 +6580,7 @@
           "The image shows a shelf containing various books. The books are arranged in a way that suggests they are neatly stacked. The topmost books are predominantly black with white text, which might be the title or author of the book. Below these,"
         ]
       },
-      "editorial_hold": "NO_COHERENT_NOVEL_TIP",
-      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2016/02/29/2348-157269986_large.mp4": {
       "status": "REJECTED",
@@ -8867,20 +8871,279 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4": {
-      "status": "RETRYABLE",
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "TimeoutError",
-      "error_stage": "license",
-      "http_status": null,
-      "retry_after": 1796109580.320159
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "hold_history": [
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "TimeoutError",
+          "error_stage": "license",
+          "http_status": null,
+          "retry_after": 1796109580.320159
+        }
+      ],
+      "source_sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2",
+      "license": {
+        "source_sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2",
+        "source_url": "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-127679/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "395a4cb88423249247abd819c861d5ddb291003043182c58516c88b6dd6116b4",
+        "author": "Sang_Soi",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T18:17:58.391510+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "395a4cb88423249247abd819c861d5ddb291003043182c58516c88b6dd6116b4",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 14.69
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "The image shows a book shelf with various books arranged in a manner that suggests a library or a bookstore setting. The books are neatly stacked on wooden shelves, with some books placed on the lower shelves and others on the upper shelves. The books",
+          "A person is sitting at a table with a book in front of them. The person is holding a pencil. There are books stacked up behind them.",
+          "The image shows a person sitting at a table in a library or bookstore. The individual is holding a pen and appears to be engaged in reading or writing. The table is covered with a white tablecloth, and there are books and other items"
+        ],
+        "frame_sha256": [
+          "131e351c350ef17023927d6e7d3972abc1f7c02b460182d333038efbc3812f8b",
+          "5b90ad78db4a420be52dd38189b3c101ce597d27c92282318f4c74e1bb138138",
+          "845abfa3d51ce4cb74c893229a7eeaea6bdbc32af32eda165146112beca60c77"
+        ],
+        "source_sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 108.178,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T18:19:56.878204+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "131e351c350ef17023927d6e7d3972abc1f7c02b460182d333038efbc3812f8b",
+            "5b90ad78db4a420be52dd38189b3c101ce597d27c92282318f4c74e1bb138138",
+            "845abfa3d51ce4cb74c893229a7eeaea6bdbc32af32eda165146112beca60c77"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 22.826667,
+          "sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "The image shows a book shelf with various books arranged in a manner that suggests a library or a bookstore setting. The books are neatly stacked on wooden shelves, with some books placed on the lower shelves and others on the upper shelves. The books",
+          "A person is sitting at a table with a book in front of them. The person is holding a pencil. There are books stacked up behind them.",
+          "The image shows a person sitting at a table in a library or bookstore. The individual is holding a pen and appears to be engaged in reading or writing. The table is covered with a white tablecloth, and there are books and other items"
+        ]
+      },
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4": {
-      "status": "RETRYABLE",
-      "error": "SOURCE_OR_RENDER_UNAVAILABLE",
-      "error_type": "TimeoutError",
-      "error_stage": "license",
-      "http_status": null,
-      "retry_after": 1796109613.8593283
+      "status": "ACCEPTED",
+      "hold_history": [
+        {
+          "error": "SOURCE_OR_RENDER_UNAVAILABLE",
+          "error_type": "TimeoutError",
+          "error_stage": "license",
+          "http_status": null,
+          "retry_after": 1796109613.8593283
+        }
+      ],
+      "source_sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658",
+      "license": {
+        "source_sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658",
+        "source_url": "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-128875/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "2f017e3228e0c1a9c0a70b605f5549a08a7bf7bc0de7cd809bca161da431158c",
+        "author": "Sang_Soi",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-01T18:20:05.131701+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "2f017e3228e0c1a9c0a70b605f5549a08a7bf7bc0de7cd809bca161da431158c",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 14.69
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "The image shows a book placed on a table. The book appears to be a standard paperback, with visible pages that are neatly arranged. The book is positioned in the foreground, slightly to the right of the center of the image. The",
+          "The image shows a stack of books placed on a surface. The books are of various sizes and colors, indicating they might be different volumes or editions. The top book is slightly tilted, and its spine is visible, showing the title and possibly",
+          "The image shows a library shelf with books arranged in rows. The books are placed in a somewhat organized manner, with some books standing upright and others leaning against each other. The shelf is made of wood and appears to be sturdy, with a"
+        ],
+        "frame_sha256": [
+          "91c671c0ff7356e28aa9299720e40c210dfdd1ca6551231f0eaa6a6646869dd9",
+          "7e1b4fa70366e768c21f92fb158afc817a7b04c037f17c7aae573e6e8ab93b13",
+          "d32fcb1a1b8701cf8f78bebc6676a9bf6112a3f62f8e1bf2e349f365bc1765b1"
+        ],
+        "source_sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 111.439,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-01T18:21:59.062272+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "91c671c0ff7356e28aa9299720e40c210dfdd1ca6551231f0eaa6a6646869dd9",
+            "7e1b4fa70366e768c21f92fb158afc817a7b04c037f17c7aae573e6e8ab93b13",
+            "d32fcb1a1b8701cf8f78bebc6676a9bf6112a3f62f8e1bf2e349f365bc1765b1"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 10.815,
+          "sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "books",
+        "semantic_captions": [
+          "The image shows a book placed on a table. The book appears to be a standard paperback, with visible pages that are neatly arranged. The book is positioned in the foreground, slightly to the right of the center of the image. The",
+          "The image shows a stack of books placed on a surface. The books are of various sizes and colors, indicating they might be different volumes or editions. The top book is slightly tilted, and its spine is visible, showing the title and possibly",
+          "The image shows a library shelf with books arranged in rows. The books are placed in a somewhat organized manner, with some books standing upright and others leaning against each other. The shelf is made of wood and appears to be sturdy, with a"
+        ]
+      }
     },
     "https://cdn.pixabay.com/video/2022/10/18/135507-762107169_large.mp4": {
       "status": "REJECTED",
@@ -8985,7 +9248,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4": {
-      "status": "REJECTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
       "license": {
         "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
@@ -9057,7 +9320,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:45:55.783635+00:00",
+        "reviewed_at": "2026-12-01T18:17:11.154707+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9111,11 +9374,16 @@
           "The image shows a shelf containing a variety of books. The books are arranged in a neat and orderly fashion, with each book occupying its own vertical space within the shelf. The shelf is made of a light-colored material, possibly wood,"
         ]
       },
-      "error": "AUTOMATED_REVIEW_FAILED_MOTION",
-      "error_type": "ValueError",
-      "error_stage": "render",
-      "http_status": null,
-      "retry_after": 0
+      "hold_history": [
+        {
+          "error": "AUTOMATED_REVIEW_FAILED_MOTION",
+          "error_type": "ValueError",
+          "error_stage": "render",
+          "http_status": null,
+          "retry_after": 0
+        }
+      ],
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
       "status": "ACCEPTED",
@@ -9190,7 +9458,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T15:47:42.812044+00:00",
+        "reviewed_at": "2026-12-01T18:17:17.903194+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9628,18 +9896,21 @@
     },
     "casasem-2026-12-03-1": {
       "sha256": "b608021ab4cec751b42f2f7d7cf961824d977f788fdcc1651bd78d754817cb22",
-      "status": "QUEUED",
+      "status": "SCHEDULED",
       "scheduled_at": "2026-12-03T10:00:00-03:00",
       "source_urls": [
         "https://cdn.pixabay.com/video/2022/11/20/139803-773444496_large.mp4",
         "https://cdn.pixabay.com/video/2022/11/20/139801-773444486_large.mp4"
-      ]
+      ],
+      "provider_id": "6b0ef0fa2a649b4aa973d74a",
+      "publicly_verified": false,
+      "public_urls": []
     }
   },
   "last_run": {
-    "status": "QUEUED",
-    "created": 1,
-    "ready_before": 0,
+    "status": "NO_VALID_OUTPUT",
+    "created": 0,
+    "ready_before": 1,
     "ready_after": 1,
     "target": 4,
     "source": "licensed_stock_fallback",
