@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "automated_photoreal_review": {
+    "enabled": true,
+    "method": "automated_cpu_policy_review",
+    "scopes": [
+      "licensed_real_footage",
+      "wan_generated"
+    ],
+    "decided_at": "2026-12-01T01:03:00+00:00",
+    "decided_by": "Owner ebooksproprof-dot, decision given in the Claude Code chat and recorded by the assistant session",
+    "statement": "Keep the automation running without per-video review or supervision before posting; post the videos as well as possible. Automate the Wan scenes too.",
+    "binding_limits": [
+      "Recorded as automated: human_review is always false and never reported as a human or listening review.",
+      "An explicit REJECTED source or video decision in photoreal_reviews.json or editorial_decisions.json is never overridden.",
+      "Illustrated, vector, slideshow or static pan/zoom origins stay forbidden (VISUAL_STYLE_NOT_PHOTOREALISTIC).",
+      "Native definition, commercial rights, decoded motion, ASR content, captions, framing, originality, cadence and Buffer idempotence gates are unchanged.",
+      "The approved voice identity remains a separate owner decision."
+    ]
+  },
+  "voice": {
+    "current": "unmute-lara",
+    "decided_at": "2026-12-01T01:03:00+00:00",
+    "note": "Owner approved Lara for current use and intends to look for another voice later; a replacement needs commercial rights and a new explicit owner approval."
+  }
+}
