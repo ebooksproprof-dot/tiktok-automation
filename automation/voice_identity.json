@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "PENDING_PERCEPTUAL_REVIEW",
+  "status": "APPROVED",
   "locale": "pt-BR",
-  "gender": "unverified",
+  "gender": "female",
   "model": "ResembleAI/Chatterbox-Multilingual-pt-br",
   "reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf",
   "holder": "Lara, voluntary Unmute donor; released by Kyutai",
@@ -11,7 +11,7 @@
     "https://kyutai.org/next/legal/Terms%20of%20Use%20-%20Unmute%20Voice%20Donation%20Project%20v1.pdf"
   ],
   "commercial_synthesis_authorized": true,
-  "perceptual_review_approved": false,
+  "perceptual_review_approved": true,
   "storage": "Private persistent storage only; inject verified WAV via CHATTERBOX_REFERENCE_PATH. Never public Git or Actions artifacts.",
   "note": "Commercial transformation rights documented under CC0 and donor terms. Generated pt-BR sample matches all 22 scripted words. Feminine identity, Brazilian accent and naturalness await user listening approval. No publication activation.",
   "selected_candidate_id": "unmute-lara",
@@ -25,5 +25,17 @@
     "temperature": 0.65,
     "cfg_weight": 0.5,
     "exaggeration": 0.5
+  },
+  "review_receipt": {
+    "actor": "ebooksproprof-dot",
+    "source": "owner_workflow_dispatch",
+    "run_id": "46550459527",
+    "approved": true,
+    "candidate_id": "unmute-lara",
+    "reference_sha256": "8fea595097a2281149a9bbc1287d2b387bab562442afb9a537cafdf11c902fbf",
+    "sample_sha256": "e3ffa68a4cc185b60c02f3083d33a5d5277f04ebb40adb98c0e4529ebac55559",
+    "engine_name": "chatterbox-multilingual-v3-pt-br@b3952f18bc2e",
+    "inference_sha256": "fb4f36ba2e417d97995114de204919b4a0b10b0e7f2f2b87577a8af09ad21351",
+    "scope": "Female Brazilian identity, naturalness and clarity; episode content still independently validated"
   }
 }
