@@ -10595,6 +10595,12 @@
       "at": "2026-12-01T18:13:59.875932Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "casasemesforco-daily.yml"
+    },
+    "2026-12-01T18:00:00+00:00|acquire-media.yml": {
+      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "at": "2026-12-01T18:28:51.656760Z",
+      "trigger": "LOW_STOCK_MAINTENANCE",
+      "target_workflow": "acquire-media.yml"
     }
   },
   "script_holds": {
