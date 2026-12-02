@@ -206,6 +206,28 @@
       },
       "sha256": "abb99783b8191cd55424a3dbe17aece8b5752bf3f2e7434194cc3e5f934914f2",
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-abb99783b8191cd55424a3db.mp4"
+    },
+    "73652775961841e4869bf6d9d99e1b5fd2940d9408e3a3c09efd12b29b00f61f": {
+      "status": "INTENT_RECORDED_NO_RETRY",
+      "at": "2026-12-02T07:20:19.805852+00:00",
+      "spec": {
+        "editorial_id": "copos-secos",
+        "space": "Upsampler/wan-2-2-5b-video",
+        "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+        "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+        "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+        "prompt": "Photorealistic macro film of the closed circular base of one upside-down clear drinking tumbler resting securely with its open mouth on a flat dish rack. A few small remaining water droplets on the base are visible and remain physically stable. Gentle camera move in natural kitchen light. No people, hands, floating glass, shape changes, text or logos. Five seconds.",
+        "reference_kind": "authored_text_only",
+        "height": 1024,
+        "width": 576,
+        "duration_seconds": 5,
+        "negative_prompt": "text, watermark, logos, people, hands, distorted objects, flicker, frozen frames, impossible motion",
+        "steps": 8,
+        "guidance_scale": 0,
+        "seed": 160007,
+        "randomize_seed": false,
+        "episode_id": "mission16-copos-secos-photoreal-v1"
+      }
     }
   },
   "clips": [
