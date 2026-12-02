@@ -208,7 +208,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-abb99783b8191cd55424a3db.mp4"
     },
     "73652775961841e4869bf6d9d99e1b5fd2940d9408e3a3c09efd12b29b00f61f": {
-      "status": "GENERATED_AWAITING_STORAGE",
+      "status": "GENERATED_DURABLE_PENDING_VISUAL_REVIEW",
       "at": "2026-12-02T07:20:19.805852+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -237,7 +237,9 @@
         "audio_codecs": [],
         "bytes": 993127,
         "sha256": "b1fd39f56f5c90966856aa9a7ea4f1dba3c1dd80286ccda59a7a4d3026277d15"
-      }
+      },
+      "sha256": "b1fd39f56f5c90966856aa9a7ea4f1dba3c1dd80286ccda59a7a4d3026277d15",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-b1fd39f56f5c90966856aa9a.mp4"
     }
   },
   "clips": [
@@ -433,6 +435,39 @@
       "generation_evidence": {
         "request_sha256": "f43e87855a9342d9cec78c01b230ec43c4995f1dcbb1674a01b90034cdcf83c3",
         "provider_job_id": "0ddf5d0b6014459e8d1d80aff9924fc6",
+        "estimated_reserved_seconds": 110,
+        "observed_gpu_seconds": null,
+        "tier": "free",
+        "paid_endpoint_used": false
+      }
+    },
+    {
+      "slot": 6,
+      "episode_id": "mission16-copos-secos-photoreal-v1",
+      "sha256": "b1fd39f56f5c90966856aa9a7ea4f1dba3c1dd80286ccda59a7a4d3026277d15",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-b1fd39f56f5c90966856aa9a.mp4",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 993127,
+        "sha256": "b1fd39f56f5c90966856aa9a7ea4f1dba3c1dd80286ccda59a7a4d3026277d15"
+      },
+      "prompt": "Photorealistic macro film of the closed circular base of one upside-down clear drinking tumbler resting securely with its open mouth on a flat dish rack. A few small remaining water droplets on the base are visible and remain physically stable. Gentle camera move in natural kitchen light. No people, hands, floating glass, shape changes, text or logos. Five seconds.",
+      "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+      "space": "Upsampler/wan-2-2-5b-video",
+      "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+      "reference_kind": "authored_text_only",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "publication_approved": false,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "commercial_license_clearance": true,
+      "generation_evidence": {
+        "request_sha256": "73652775961841e4869bf6d9d99e1b5fd2940d9408e3a3c09efd12b29b00f61f",
+        "provider_job_id": "9c88e34620d84c2291761048d1b36b85",
         "estimated_reserved_seconds": 110,
         "observed_gpu_seconds": null,
         "tier": "free",
