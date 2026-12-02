@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:17:05.817845+00:00",
+        "reviewed_at": "2026-12-02T08:13:15.955805+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6526,7 +6526,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:16:58.359942+00:00",
+        "reviewed_at": "2026-12-02T08:13:09.530124+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8893,7 +8893,7 @@
         "author": "Sang_Soi",
         "commercial_use": true,
         "reviewed_at": "2026-12-01T18:17:58.391510+00:00",
-        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "verification_method": "previously_retrieved_official_evidence_exact_bytes",
         "api_endpoint": "https://pixabay.com/api/videos/",
         "api_response_sha256": "395a4cb88423249247abd819c861d5ddb291003043182c58516c88b6dd6116b4",
         "license_policy": {
@@ -8952,7 +8952,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:19:56.878204+00:00",
+        "reviewed_at": "2026-12-02T08:13:27.724890+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9031,7 +9031,7 @@
         "author": "Sang_Soi",
         "commercial_use": true,
         "reviewed_at": "2026-12-01T18:20:05.131701+00:00",
-        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "verification_method": "previously_retrieved_official_evidence_exact_bytes",
         "api_endpoint": "https://pixabay.com/api/videos/",
         "api_response_sha256": "2f017e3228e0c1a9c0a70b605f5549a08a7bf7bc0de7cd809bca161da431158c",
         "license_policy": {
@@ -9090,7 +9090,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:21:59.062272+00:00",
+        "reviewed_at": "2026-12-02T08:13:34.927641+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9248,7 +9248,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "ACCEPTED",
       "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
       "license": {
         "source_sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
@@ -9320,7 +9320,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:17:11.154707+00:00",
+        "reviewed_at": "2026-12-02T08:13:39.572628+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9386,7 +9386,7 @@
       "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
       "license": {
         "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
@@ -9458,7 +9458,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-01T18:17:17.903194+00:00",
+        "reviewed_at": "2026-12-02T08:13:45.540215+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
