@@ -242,7 +242,7 @@
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-b1fd39f56f5c90966856aa9a.mp4"
     },
     "bf0a820039d3a968220ba3c0d1b2c37c5470970284f67e686054c0e5771b552f": {
-      "status": "GENERATED_AWAITING_STORAGE",
+      "status": "GENERATED_DURABLE_PENDING_VISUAL_REVIEW",
       "at": "2026-12-03T12:06:22.083392+00:00",
       "spec": {
         "editorial_id": "copos-secos",
@@ -271,7 +271,9 @@
         "audio_codecs": [],
         "bytes": 781502,
         "sha256": "8ef5de74570c4287295134d4a544982f134a0aee466280dfb6e8642d4d61f08a"
-      }
+      },
+      "sha256": "8ef5de74570c4287295134d4a544982f134a0aee466280dfb6e8642d4d61f08a",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-8ef5de74570c4287295134d4.mp4"
     }
   },
   "clips": [
@@ -500,6 +502,39 @@
       "generation_evidence": {
         "request_sha256": "73652775961841e4869bf6d9d99e1b5fd2940d9408e3a3c09efd12b29b00f61f",
         "provider_job_id": "9c88e34620d84c2291761048d1b36b85",
+        "estimated_reserved_seconds": 110,
+        "observed_gpu_seconds": null,
+        "tier": "free",
+        "paid_endpoint_used": false
+      }
+    },
+    {
+      "slot": 7,
+      "episode_id": "mission16-copos-secos-photoreal-v1",
+      "sha256": "8ef5de74570c4287295134d4a544982f134a0aee466280dfb6e8642d4d61f08a",
+      "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-8ef5de74570c4287295134d4.mp4",
+      "media": {
+        "duration_seconds": 5.041667,
+        "width": 576,
+        "height": 1024,
+        "video_codec": "h264",
+        "audio_codecs": [],
+        "bytes": 781502,
+        "sha256": "8ef5de74570c4287295134d4a544982f134a0aee466280dfb6e8642d4d61f08a"
+      },
+      "prompt": "Professional photorealistic domestic kitchen film of three completely dry clear drinking tumblers standing upright separately inside an open wooden cupboard. Each closed glass base rests flat on the same level shelf, no overlap, generous safe space between glasses. Slow continuous camera push, realistic wood grain and glass refraction, stable objects and natural light, no people, hands, text or logos. Five seconds.",
+      "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+      "space": "Upsampler/wan-2-2-5b-video",
+      "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+      "reference_kind": "authored_text_only",
+      "visual_status": "GERAÇÃO CONCLUÍDA — AGUARDANDO REVISÃO",
+      "publication_approved": false,
+      "license_url": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/3e187042a324f6f5fb68fd22110a78725253de8f/README.md",
+      "commercial_license_clearance": true,
+      "generation_evidence": {
+        "request_sha256": "bf0a820039d3a968220ba3c0d1b2c37c5470970284f67e686054c0e5771b552f",
+        "provider_job_id": "d4dac2ca98d8443c88037f136f32e56d",
         "estimated_reserved_seconds": 110,
         "observed_gpu_seconds": null,
         "tier": "free",
