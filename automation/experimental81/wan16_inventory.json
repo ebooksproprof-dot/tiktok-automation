@@ -240,6 +240,28 @@
       },
       "sha256": "b1fd39f56f5c90966856aa9a7ea4f1dba3c1dd80286ccda59a7a4d3026277d15",
       "url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/ai30-drafts-2026-W49/ai30-b1fd39f56f5c90966856aa9a.mp4"
+    },
+    "bf0a820039d3a968220ba3c0d1b2c37c5470970284f67e686054c0e5771b552f": {
+      "status": "INTENT_RECORDED_NO_RETRY",
+      "at": "2026-12-03T12:06:22.083392+00:00",
+      "spec": {
+        "editorial_id": "copos-secos",
+        "space": "Upsampler/wan-2-2-5b-video",
+        "space_revision": "1b51b45ea9dffb46932592cdc4d9572af9577189",
+        "model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+        "model_revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+        "prompt": "Professional photorealistic domestic kitchen film of three completely dry clear drinking tumblers standing upright separately inside an open wooden cupboard. Each closed glass base rests flat on the same level shelf, no overlap, generous safe space between glasses. Slow continuous camera push, realistic wood grain and glass refraction, stable objects and natural light, no people, hands, text or logos. Five seconds.",
+        "reference_kind": "authored_text_only",
+        "height": 1024,
+        "width": 576,
+        "duration_seconds": 5,
+        "negative_prompt": "text, watermark, logos, people, hands, distorted objects, flicker, frozen frames, impossible motion",
+        "steps": 8,
+        "guidance_scale": 0,
+        "seed": 160008,
+        "randomize_seed": false,
+        "episode_id": "mission16-copos-secos-photoreal-v1"
+      }
     }
   },
   "clips": [
