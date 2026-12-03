@@ -36,7 +36,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install media validator before integration tests
-        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          # The full suite measures caption glyphs (Pillow); without it every run
+          # failed at "Regression tests" and acquisition never ran (since 2026-12-01).
+          python -m pip install 'Pillow==12.3.0' 'numpy==1.26.4'
       - name: Regression tests
         env:
           GITHUB_STEP_SUMMARY: ''
