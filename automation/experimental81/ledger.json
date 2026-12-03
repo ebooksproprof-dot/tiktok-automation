@@ -295,12 +295,20 @@
       "status": "RESERVED_NO_AUTO_RETRY",
       "profile": "wan16_576x1024_8steps_quality_trial",
       "space": "Upsampler/wan-2-2-5b-video"
+    },
+    {
+      "request_sha256": "bf0a820039d3a968220ba3c0d1b2c37c5470970284f67e686054c0e5771b552f",
+      "claimed_at": "2026-12-03T12:06:20.856014+00:00",
+      "estimated_seconds": 110.0,
+      "status": "RESERVED_NO_AUTO_RETRY",
+      "profile": "wan16_576x1024_8steps_quality_trial",
+      "space": "Upsampler/wan-2-2-5b-video"
     }
   ],
   "schema_version": 1,
   "tier": "free",
   "window_claim_ids": [
-    "73652775961841e4869bf6d9d99e1b5fd2940d9408e3a3c09efd12b29b00f61f"
+    "bf0a820039d3a968220ba3c0d1b2c37c5470970284f67e686054c0e5771b552f"
   ],
-  "window_start": "2026-12-02T07:20:18.764707+00:00"
+  "window_start": "2026-12-03T12:06:20.856014+00:00"
 }
