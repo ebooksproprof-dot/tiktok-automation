@@ -60,6 +60,23 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.2 Verificação de 03/12/2026 (fatos verificados)
+
+- **Livros publicado e verificado**: `casasem-2026-12-03-1`, enviado 13:05:45 UTC,
+  https://www.tiktok.com/@.casasemesforo/video/7715062903161834758 , `publicly_verified=true`
+  (confirmado pelo runner às 13:34 UTC). Total verificado: **42**. O dono não pediu cancelamento.
+- **Flow**: o dono configurou o acesso ao Drive; o run 46917167630 (02/12 15:52 UTC) terminou `OK`
+  com `entrada/` vazia. Nenhum episódio do Flow processado ainda. Direitos continuam `UNVERIFIED`
+  (falta base de uso comercial; decisão do dono).
+- **Regressão encontrada e corrigida (PRs #23–#24)**: desde 01/12 01:15 UTC todas as execuções da
+  aquisição falhavam na etapa de testes (`No module named 'PIL'`), então a aquisição nunca rodava.
+  O workflow agora instala Pillow; a instalação ficou resistente a espelhos lentos do Ubuntu
+  (um run estourou 15 min no apt). Run 47131718200: testes OK, busca real feita, resultado
+  legítimo `NO_NEW_REVIEWABLE_MEDIA` (Pixabay/Wikimedia sem material novo adequado; Pexels sem chave).
+- Produção de reserva: execuções de 02–03/12 terminaram `NO_VALID_OUTPUT` sem candidatos viáveis
+  (fontes adequadas esgotadas). Estoque pronto: 0 vídeos novos. Próxima publicação depende de
+  episódios do Flow (com direitos e resolução liberados) ou de novas fontes (Pexels).
+
 ## 0.1 Google Flow como fonte principal — 01/12/2026 (Prompt B do dono)
 
 Decisões escritas do dono no chat: episódios do Google Flow (Veo, plano gratuito, gerados por um
