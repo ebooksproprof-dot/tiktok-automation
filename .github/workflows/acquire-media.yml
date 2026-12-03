@@ -27,7 +27,7 @@ concurrency:
 jobs:
   acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30  # Slow Ubuntu mirrors once exceeded 15 min during apt (run 47128218128).
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +37,10 @@ jobs:
           python-version: '3.12'
       - name: Install media validator before integration tests
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
           # The full suite measures caption glyphs (Pillow); without it every run
           # failed at "Regression tests" and acquisition never ran (since 2026-12-01).
           python -m pip install 'Pillow==12.3.0' 'numpy==1.26.4'
