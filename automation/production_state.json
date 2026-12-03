@@ -10060,6 +10060,12 @@
       "at": "2026-12-01T15:02:03.400187Z",
       "trigger": "CONFIRMED_CONSUMPTION",
       "target_workflow": "acquire-media.yml"
+    },
+    "casasem-2026-12-03-1": {
+      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "at": "2026-12-03T13:36:45.810247Z",
+      "trigger": "CONFIRMED_CONSUMPTION",
+      "target_workflow": "acquire-media.yml"
     }
   },
   "maintenance_refills": {
