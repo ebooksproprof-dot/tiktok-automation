@@ -3580,24 +3580,96 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796377670,
+    "at": 1796412006,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
-    "skipped_known": 3,
+    "skipped_known": 6,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 1,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "cozinha",
+        "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
           "page": 4,
           "raw_hits": 15,
-          "total_hits": 500,
+          "total_hits": 335,
+          "context_rejected": 14,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 1
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 5,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 8,
+          "total_hits": 8,
+          "context_rejected": 0,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 3
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 1,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 4,
+          "total_hits": 4,
+          "context_rejected": 3,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 4,
+          "raw_hits": 15,
+          "total_hits": 484,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -3606,91 +3678,19 @@
       },
       {
         "provider": "wikimedia",
-        "category": "cozinha",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "armario",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
-        "filters": {
-          "page": 1,
-          "raw_hits": 2,
-          "total_hits": 2,
-          "context_rejected": 2,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 3,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 109,
-          "context_rejected": 11,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
         "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "cleaning plates",
-      "cleaning faucet",
-      "hangers",
-      "wiping faucet"
+      "organizing hangers",
+      "clothesline",
+      "towels",
+      "cleaning countertop"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
