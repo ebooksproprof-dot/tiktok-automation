@@ -231,9 +231,9 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
             summary['held'].append({'folder': name, 'status': record['status'], 'reason': record.get('reason')})
             continue
         files = {f['name'].lower(): f for f in drive.children(folder['id'], folders=False)}
-        if 'episodio.txt' not in files or any(n not in files for n in SCENE_NAMES):
+        if 'episodio.txt' not in files:
             inventory['episodes'][folder['id']] = dict(record, folder=name, status='AWAITING_FILES', checked_at=now.isoformat(),
-                missing=[n for n in ['episodio.txt', *SCENE_NAMES] if n not in files])
+                                                       missing=['episodio.txt'])
             summary['waiting'].append(name)
             continue
         if handled >= limit:
@@ -248,10 +248,17 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
             inventory['episodes'][folder['id']] = dict(record, folder=name, status='AWAITING_COMPLETE', checked_at=now.isoformat())
             summary['waiting'].append(name)
             continue
+        sources, missing = resolve_scenes(drive, episode, files, root)
+        if missing:
+            inventory['episodes'][folder['id']] = dict(record, folder=name, status='AWAITING_FILES',
+                                                       checked_at=now.isoformat(), missing=missing)
+            summary['waiting'].append(name)
+            continue
         handled += 1
-        scenes = [drive.download(files[n]['id'], target/n) for n in SCENE_NAMES]
+        scenes = [drive.download(src['drive_file_id'], target/f"cena{src['scene']}.mp4") for src in sources]
         entry = {'folder': name, 'drive_folder_id': folder['id'], 'checked_at': now.isoformat(),
-                 'drive_files': {n: {'id': files[n]['id'], 'md5': files[n].get('md5Checksum')} for n in ['episodio.txt', *SCENE_NAMES]},
+                 'drive_files': {'episodio.txt': {'id': files['episodio.txt']['id'], 'md5': files['episodio.txt'].get('md5Checksum')}},
+                 'scene_sources': sources,
                  'episodio_txt_sha256': hashlib.sha256((target/'episodio.txt').read_bytes()).hexdigest()}
         try:
             if not FOLDER.fullmatch(name):
@@ -283,6 +290,9 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
             if status in HELD:
                 entry['hold_key'] = hold_key(rights)
         if entry['status'] in FINAL:
+            # Scene files delivered by arquivo_id (e.g. in baixados/) travel with the episode.
+            entry['scene_file_moves'] = {f"cena{src['scene']}": drive.move_file(src['drive_file_id'], folder['id'])
+                                         for src in sources if src['source'] == 'arquivo_id'}
             destination = folders['processados' if entry['status'] == 'QUEUED' else 'reprovados']
             entry['drive_move'] = drive.move(folder['id'], folders['entrada'], destination, note(entry))
             entry['drive_moved'] = entry['drive_move'].get('moved') is True
@@ -290,6 +300,43 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
     inventory['last_run'] = summary
     store.save(inventory, revision)
     return summary
+
+
+DRIVE_ID = re.compile(r'[A-Za-z0-9_-]{10,200}')
+
+
+def resolve_scenes(drive, episode, files, root):
+    """Each scene comes from cenaN.mp4 in the folder or from its arquivo_id (a video under
+    casasemesforco-flow, e.g. baixados/). Returns (sources, missing reasons)."""
+    sources, missing, used = [], [], set()
+    for number, scene in enumerate(episode.get('cenas', []), 1):
+        name = f'cena{number}.mp4'
+        if name in files:
+            item = files[name]
+            sources.append({'scene': number, 'source': 'folder', 'drive_file_id': item['id'],
+                            'name': item.get('name'), 'md5': item.get('md5Checksum')})
+            used.add(item['id'])
+            continue
+        file_id = str(scene.get('arquivo_id') or '').strip()
+        if not file_id:
+            missing.append(f'cena{number}: sem cena{number}.mp4 nem arquivo_id'); continue
+        if not DRIVE_ID.fullmatch(file_id):
+            missing.append(f'cena{number}: arquivo_id invalido'); continue
+        if file_id in used:
+            missing.append(f'cena{number}: arquivo_id repetido'); continue
+        meta = drive.metadata(file_id)
+        if not meta or meta.get('trashed'):
+            missing.append(f'cena{number}: arquivo_id inexistente ou sem acesso'); continue
+        if not str(meta.get('mimeType', '')).startswith('video/'):
+            missing.append(f'cena{number}: arquivo_id nao e video'); continue
+        if not drive.within(meta, root):
+            missing.append(f'cena{number}: arquivo_id fora de casasemesforco-flow'); continue
+        used.add(file_id)
+        sources.append({'scene': number, 'source': 'arquivo_id', 'drive_file_id': file_id,
+                        'name': meta.get('name'), 'md5': meta.get('md5Checksum')})
+    if len(episode.get('cenas', [])) != len(SCENE_NAMES):
+        missing.append('cenas: o episodio precisa de 4 blocos de cena')
+    return sources, missing
 
 
 def summarize(scenes):

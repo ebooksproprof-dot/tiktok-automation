@@ -30,9 +30,16 @@ ou aguarde o próximo horário (a cada 3 h). O resumo da execução mostra o est
   inventário do repositório (`automation/flow_inventory.json`), e o episódio não é reprocessado.
 - Não apaga nem manda arquivos para a lixeira.
 
-## Decisões ainda pendentes do dono
+## Pasta `baixados/` (entrega por `arquivo_id`)
 
-- `flow_upscale_allowed` em `automation/owner_review_policy.json` (seção `google_flow`): se o Flow
-  gratuito entregar menos que 1080×1920, os episódios ficam em `HELD_UPSCALE_DECISION`.
-- `commercial_use_confirmed_by_owner`: usado só se as páginas oficiais do Google não trouxerem uma
-  afirmação clara de uso comercial para o seu plano (veja `automation/flow_rights.json`).
+1. Crie `casasemesforco-flow/baixados` (já existe: ID `10l4_Th7X6XwHnsKksFJymGVEZD6TvJkk`).
+2. No computador, o **Google Drive para computador** sincroniza essa pasta; no Chrome, defina a
+   pasta de downloads para ela (Configurações > Downloads > Local).
+3. O agente registra `arquivo_id: <ID>` em cada cena do `episodio.txt`. A conta de serviço já é
+   Editor de `casasemesforco-flow` inteira, então enxerga os arquivos de `baixados/`.
+
+## Decisões do dono registradas
+
+- `flow_upscale_allowed=true` (02/12/2026, reafirmado em 03/12): 720p do Flow é ampliado para 1080×1920.
+- `commercial_use_confirmed_by_owner=true` (02/12/2026, reafirmado em 03/12), depois da resposta oficial
+  do Google ("Google won't claim ownership"). A evidência oficial continua sendo coletada no runner.

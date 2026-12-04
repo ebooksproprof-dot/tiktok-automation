@@ -148,19 +148,33 @@ class OwnerDecisions(unittest.TestCase):
         self.assertEqual(identity['selected_candidate_id'], 'unmute-lara')
         self.assertEqual(list(identity['approved_sources']), ['google_flow_veo'])
 
-    def test_upscale_and_commercial_confirmation_default_off(self):
+    def test_owner_enabled_upscale_and_commercial_use_with_date_and_origin(self):
         policy = json.loads((ROOT/'owner_review_policy.json').read_text())['google_flow']
-        self.assertIs(policy['flow_upscale_allowed'], False)
-        self.assertIs(policy['commercial_use_confirmed_by_owner'], False)
+        self.assertIs(policy['flow_upscale_allowed'], True)
+        self.assertIs(policy['commercial_use_confirmed_by_owner'], True)
+        for decision in ('flow_upscale_decision', 'commercial_use_decision'):
+            self.assertEqual(policy[decision]['decided_at'], '2026-12-02')
+            self.assertIn('decisão escrita do dono no chat, 02/12/2026', policy[decision]['origin'])
+        evidence = {'retrieved_at': '2026-12-04T00:00:00+00:00', 'pages': {'help': {'url': 'u', 'status': 'FETCHED',
+                    'excerpts': {'ownership': "Google won't claim ownership"}}}}
+        now = dt.datetime(2026, 12, 4, 12, tzinfo=dt.timezone.utc)
+        result = flow_rights.evaluate(evidence, now=now)  # Reads the real policy file.
+        self.assertEqual((result['status'], result['commercial_basis']), ('VERIFIED', 'owner_confirmation'))
 
     def test_flow_output_contract_holds_until_rights_and_resolution_allow(self):
         from mission14_policy import require_output
+        import photoreal_policy
         base = {'video_origin': 'google_flow_veo', 'sha256': 'a' * 64}
         with self.assertRaisesRegex(ValueError, 'HELD_FLOW_RIGHTS_UNVERIFIED'):
             require_output(dict(base, flow_rights={'status': 'UNVERIFIED'}))
-        with self.assertRaisesRegex(ValueError, 'HELD_UPSCALE_DECISION'):
-            require_output(dict(base, flow_rights={'status': 'VERIFIED', 'evidence_sha256': 'e' * 64},
-                                flow_native_min=[720, 1280]))
+        with tempfile.TemporaryDirectory() as folder:
+            pinned = Path(folder)/'policy.json'
+            data = json.loads((ROOT/'owner_review_policy.json').read_text())
+            data['google_flow']['flow_upscale_allowed'] = False
+            pinned.write_text(json.dumps(data))
+            with patch.object(photoreal_policy, 'POLICY', pinned), self.assertRaisesRegex(ValueError, 'HELD_UPSCALE_DECISION'):
+                require_output(dict(base, flow_rights={'status': 'VERIFIED', 'evidence_sha256': 'e' * 64},
+                                    flow_native_min=[720, 1280]))
 
     def test_drive_client_cannot_delete_or_trash(self):
         source = (ROOT/'flow_drive.py').read_text()
@@ -220,11 +234,19 @@ class EndToEnd(unittest.TestCase):
         from mission14_policy import require_output
         require_output(quality)
 
-    def test_low_resolution_is_held_for_the_owner_decision(self):
-        with self.assertRaises(flow_ingest.FlowOutcome) as caught:
+    def test_low_resolution_is_held_when_upscale_is_off(self):
+        off = dict(flow_ingest.policy(), flow_upscale_allowed=False)
+        with patch.object(flow_ingest, 'policy', return_value=off), self.assertRaises(flow_ingest.FlowOutcome) as caught:
             self.run_process('low', self.rights)
         self.assertEqual((caught.exception.status, caught.exception.reason),
                          ('HELD_UPSCALE_DECISION', 'resolucao_nativa=720x1280'))
+
+    def test_owner_allowed_720p_is_upscaled_to_full_hd_and_passes_the_contract(self):
+        prepared = self.run_process('low', self.rights)
+        quality = prepared['quality']
+        self.assertEqual((quality['width'], quality['height'], quality['flow_native_min']), (1080, 1920, [720, 1280]))
+        from mission14_policy import require_output
+        require_output(quality)
 
     def test_unverified_rights_hold_before_assembly(self):
         with patch.object(flow_assemble, 'render') as render, self.assertRaises(flow_ingest.FlowOutcome) as caught:
@@ -244,6 +266,165 @@ class IngestWithoutCredentials(unittest.TestCase):
         self.assertEqual(summary['status'], 'FLOW_DRIVE_CREDENTIAL_MISSING')
         self.assertEqual(summary['rights_status'], 'UNVERIFIED')
         store.save.assert_called_once()
+
+
+REAL_LIKE = """status: completo
+tema: Panela queimada com bicarbonato
+modelo: Veo 3.1 - Lite
+data: 2026-12-02
+legenda_tiktok: Panela queimada não precisa ir pro lixo! Você já tentou esse truque?
+hashtags: #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha
+
+## Cena 1
+prompt: Vertical 9:16 photorealistic video.
+fala: Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.
+arquivo_id: 1AAAAAAAAAAAAAAAAAAAAA
+
+## Cena 2
+fala: Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo.
+arquivo id: 1BBBBBBBBBBBBBBBBBBBBB
+
+## Cena 3
+fala: Deixe ferver cinco minutos, espere amornar e a crosta sai fácil com esponja.
+file_id: 1CCCCCCCCCCCCCCCCCCCCC
+
+## Cena 4
+fala: Olha o fundo brilhando de novo! Salva pra não esquecer e segue pra mais dicas.
+arquivo_id: 1DDDDDDDDDDDDDDDDDDDDD
+
+## Registro
+creditos_inicio: 50 (sessão 02/12)
+observacoes: Cenas conferidas na imagem.
+"""
+IDS = ['1AAAAAAAAAAAAAAAAAAAAA', '1BBBBBBBBBBBBBBBBBBBBB', '1CCCCCCCCCCCCCCCCCCCCC', '1DDDDDDDDDDDDDDDDDDDDD']
+
+
+class RealEpisodeFile(unittest.TestCase):
+    def test_registro_section_never_leaks_into_the_last_scene(self):
+        episode = flow_episode.parse(REAL_LIKE)
+        self.assertEqual(episode['cenas'][3]['fala'],
+                         'Olha o fundo brilhando de novo! Salva pra não esquecer e segue pra mais dicas.')
+        self.assertEqual([c['arquivo_id'] for c in episode['cenas']], IDS)
+        self.assertEqual(sorted(episode['extras']), ['creditos_inicio', 'observacoes'])
+
+    def test_a_capitalized_word_with_colon_stays_in_the_fala(self):
+        episode = flow_episode.parse('## Cena 1\nfala: Separe a panela.\nAtenção: não use palha de aço.\n')
+        self.assertEqual(episode['cenas'][0]['fala'], 'Separe a panela. Atenção: não use palha de aço.')
+
+
+class FakeDrive:
+    """In-memory Drive: root > entrada/processados/reprovados/baixados. No deletes exist."""
+    within = __import__('flow_drive').Drive.within
+
+    def __init__(self, folder_files, baixados_ids=(), outside_ids=(), refuse_moves=False, text=REAL_LIKE):
+        self.items = {'root': {'id': 'root', 'parents': []}, 'ent': {'id': 'ent', 'parents': ['root']},
+                      'proc': {'id': 'proc', 'parents': ['root']}, 'rep': {'id': 'rep', 'parents': ['root']},
+                      'baix': {'id': 'baix', 'parents': ['root']}, 'other': {'id': 'other', 'parents': []},
+                      'ep': {'id': 'ep', 'name': 'casasem-2026-12-02-panela-queimada', 'parents': ['ent'],
+                             'mimeType': 'application/vnd.google-apps.folder'},
+                      'txt': {'id': 'txt', 'name': 'episodio.txt', 'parents': ['ep'], 'mimeType': 'text/plain'}}
+        for name in folder_files:
+            self.items['f-' + name] = {'id': 'f-' + name, 'name': name, 'parents': ['ep'], 'mimeType': 'video/mp4'}
+        for file_id in baixados_ids:
+            self.items[file_id] = {'id': file_id, 'name': 'Hand turning pot.mp4', 'parents': ['baix'], 'mimeType': 'video/mp4'}
+        for file_id in outside_ids:
+            self.items[file_id] = {'id': file_id, 'name': 'x.mp4', 'parents': ['other'], 'mimeType': 'video/mp4'}
+        self.text, self.refuse, self.file_moves, self.folder_moves, self.downloads = text, refuse_moves, [], [], []
+
+    def find_root(self, folder_id=None):
+        return 'root'
+
+    def layout(self, root):
+        return {'entrada': 'ent', 'processados': 'proc', 'reprovados': 'rep'}
+
+    def children(self, folder_id, folders=None):
+        found = [i for i in self.items.values() if folder_id in i.get('parents', []) and 'name' in i]
+        is_folder = lambda i: i.get('mimeType') == 'application/vnd.google-apps.folder'
+        return [i for i in found if folders is None or is_folder(i) == folders]
+
+    def metadata(self, file_id):
+        return self.items.get(file_id)
+
+    def download(self, file_id, target, limit=None):
+        self.downloads.append(file_id)
+        Path(target).write_bytes(self.text.encode() if file_id == 'txt' else b'video-' + file_id.encode())
+        return target
+
+    def move_file(self, file_id, to_id):
+        self.file_moves.append((file_id, to_id))
+        return {'moved': False, 'http_status': 403} if self.refuse else {'moved': True}
+
+    def move(self, item_id, from_id, to_id, note):
+        self.folder_moves.append((item_id, to_id, note))
+        return {'moved': False, 'http_status': 403, 'noted': True} if self.refuse else {'moved': True}
+
+
+class ArquivoIdDelivery(unittest.TestCase):
+    def run_with(self, drive):
+        from unittest.mock import Mock
+        store = Mock(); store.load.return_value = (flow_ingest.empty_inventory(), 'rev')
+        rights = {'status': 'VERIFIED', 'missing': [], 'evidence_sha256': 'e' * 64}
+        prepared = {'quality': {'sha256': 'f' * 64}, 'result': {'scenes': [], 'rights': {}, 'native_min': [720, 1280], 'cuts': []}}
+        cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as folder:
+            import os
+            os.chdir(folder)
+            try:
+                with patch('video_stock.GitHubStore', return_value=store), \
+                     patch.object(flow_rights, 'current', return_value=rights), \
+                     patch('flow_drive.session_from_env', return_value=(None, 'sa@example.invalid')), \
+                     patch('flow_drive.Drive', return_value=drive), \
+                     patch.object(flow_ingest, 'process', return_value=prepared) as process, \
+                     patch.object(flow_ingest, 'queue_episode', return_value=('casasem-2026-12-05-1', '2026-12-05T10:00:00-03:00')), \
+                     patch.dict('os.environ', {'GH_TOKEN': 'fixture'}):
+                    summary = flow_ingest.run()
+                    scene_paths = process.call_args.args[2] if process.called else None
+            finally:
+                os.chdir(cwd)
+        saved = store.save.call_args.args[0]
+        return summary, saved['episodes'].get('ep', {}), scene_paths, process
+
+    def test_scenes_only_by_arquivo_id_are_downloaded_and_moved_into_the_episode(self):
+        drive = FakeDrive([], baixados_ids=IDS)
+        summary, entry, paths, _ = self.run_with(drive)
+        self.assertEqual(entry['status'], 'QUEUED')
+        self.assertEqual([s['source'] for s in entry['scene_sources']], ['arquivo_id'] * 4)
+        self.assertEqual([Path(p).name for p in paths], ['cena1.mp4', 'cena2.mp4', 'cena3.mp4', 'cena4.mp4'])
+        self.assertEqual(drive.file_moves, [(i, 'ep') for i in IDS])
+        self.assertEqual(drive.folder_moves[0][:2], ('ep', 'proc'))
+
+    def test_scenes_only_as_files_need_no_arquivo_id_moves(self):
+        drive = FakeDrive(['cena1.mp4', 'cena2.mp4', 'cena3.mp4', 'cena4.mp4'],
+                          text=REAL_LIKE.replace('arquivo_id: ', 'x: ').replace('arquivo id: ', 'x: ').replace('file_id: ', 'x: '))
+        summary, entry, paths, _ = self.run_with(drive)
+        self.assertEqual(entry['status'], 'QUEUED')
+        self.assertEqual([s['source'] for s in entry['scene_sources']], ['folder'] * 4)
+        self.assertEqual(drive.file_moves, [])
+
+    def test_mixed_delivery_uses_folder_files_first(self):
+        drive = FakeDrive(['cena1.mp4', 'cena2.mp4'], baixados_ids=IDS[2:])
+        summary, entry, paths, _ = self.run_with(drive)
+        self.assertEqual([s['source'] for s in entry['scene_sources']], ['folder', 'folder', 'arquivo_id', 'arquivo_id'])
+        self.assertEqual(drive.file_moves, [(IDS[2], 'ep'), (IDS[3], 'ep')])
+
+    def test_missing_or_outside_arquivo_id_waits_without_processing(self):
+        for drive, reason in ((FakeDrive([], baixados_ids=IDS[:3]), 'cena4: arquivo_id inexistente ou sem acesso'),
+                              (FakeDrive([], baixados_ids=IDS[:3], outside_ids=IDS[3:]), 'cena4: arquivo_id fora de casasemesforco-flow')):
+            with self.subTest(reason=reason):
+                summary, entry, paths, process = self.run_with(drive)
+                self.assertEqual(entry['status'], 'AWAITING_FILES')
+                self.assertEqual(entry['missing'], [reason])
+                process.assert_not_called()
+                self.assertEqual((drive.file_moves, drive.folder_moves), ([], []))
+                self.assertNotIn(IDS[0], drive.downloads)  # No scene download before all four resolve.
+
+    def test_refused_moves_are_recorded_and_never_delete(self):
+        drive = FakeDrive([], baixados_ids=IDS, refuse_moves=True)
+        summary, entry, paths, _ = self.run_with(drive)
+        self.assertEqual(entry['status'], 'QUEUED')
+        self.assertEqual(set(m['moved'] for m in entry['scene_file_moves'].values()), {False})
+        self.assertIs(entry['drive_moved'], False)
+        self.assertFalse(hasattr(drive, 'delete'))
 
 
 if __name__ == '__main__':

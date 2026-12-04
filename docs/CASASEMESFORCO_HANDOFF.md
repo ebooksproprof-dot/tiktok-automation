@@ -60,6 +60,21 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.3 Flow 100% automático — 04/12/2026 (decisões escritas do dono em 02/12, reafirmadas em 03/12)
+
+- `owner_review_policy.json > google_flow`: `commercial_use_confirmed_by_owner=true`,
+  `flow_upscale_allowed=true`, publicação automática autorizada (data e origem registradas).
+- Entrega por `arquivo_id`: downloads do Chrome vão para `casasemesforco-flow/baixados`
+  (`10l4_Th7X6XwHnsKksFJymGVEZD6TvJkk`); `flow_ingest.resolve_scenes` aceita `cenaN.mp4` ou
+  `arquivo_id` (vídeo existente sob `casasemesforco-flow`), baixa por ID sem copiar no Drive e, ao
+  final, move os arquivos para a pasta do episódio. Nada é apagado.
+- Correção do leitor a partir do `episodio.txt` real da panela: a seção `## Registro` era colada na
+  fala da cena 4 (o Whisper reprovaria). Agora títulos não-cena encerram o bloco e chaves
+  `snake_case` desconhecidas vão para `extras`.
+- Estado em 04/12: `entrada/casasem-2026-12-02-panela-queimada` com `status: incompleto` e sem
+  `arquivo_id`; `baixados/` vazia. O episódio segue sozinho quando o agente gravar os IDs e
+  marcar `status: completo`.
+
 ## 0.2 Verificação de 03/12/2026 (fatos verificados)
 
 - **Livros publicado e verificado**: `casasem-2026-12-03-1`, enviado 13:05:45 UTC,
