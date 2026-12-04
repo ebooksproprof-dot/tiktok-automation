@@ -245,7 +245,8 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
         drive.download(files['episodio.txt']['id'], target/'episodio.txt', limit=200_000)
         episode = parse((target/'episodio.txt').read_text(encoding='utf-8', errors='replace'))
         if str(episode.get('status', '')).strip().lower() != 'completo':
-            inventory['episodes'][folder['id']] = dict(record, folder=name, status='AWAITING_COMPLETE', checked_at=now.isoformat())
+            inventory['episodes'][folder['id']] = dict(record, folder=name, status='AWAITING_COMPLETE', checked_at=now.isoformat(),
+                                                       missing=['episodio.txt: status ainda nao e completo'])
             summary['waiting'].append(name)
             continue
         sources, missing = resolve_scenes(drive, episode, files, root)
