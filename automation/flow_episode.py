@@ -9,7 +9,8 @@ import unicodedata
 
 SCENES = 4
 SCENE_FIELDS = {'fala': ('fala', 'narracao', 'narração', 'roteiro', 'texto', 'locucao', 'locução'),
-                'prompt': ('prompt', 'prompt_veo', 'descricao', 'descrição')}
+                'prompt': ('prompt', 'prompt_veo', 'descricao', 'descrição'),
+                'arquivo_id': ('arquivo_id', 'arquivo id', 'file_id', 'id_arquivo', 'drive_id')}
 GLOBAL_ALIASES = {'status': ('status', 'estado'), 'tema': ('tema', 'titulo', 'título', 'assunto'),
                   'modelo': ('modelo', 'model', 'modelo_veo'), 'data': ('data', 'data_geracao', 'gerado_em', 'data_de_geracao'),
                   'legenda_tiktok': ('legenda_tiktok', 'legenda', 'caption', 'legenda_do_tiktok'),
@@ -40,6 +41,9 @@ def parse(text):
         if header and int(header.group(1)) in scenes and ':' not in header.group(2):
             scene, last = int(header.group(1)), None
             continue
+        if re.match(r'#{1,6}\s', line):
+            scene, last = None, None  # Another section (e.g. "## Registro") ends the scene block.
+            continue
         match = re.match(r'^[-*•]?\s*([^:]{1,40}):\s*(.*)$', line)
         name = key(match.group(1)) if match else None
         per = re.fullmatch(r'cena_?(\d+)_(.+)', name or '')
@@ -56,6 +60,9 @@ def parse(text):
             field = canonical(name, GLOBAL_ALIASES)
             data[field] = match.group(2).strip(); last = (data, field); scene = None if field in REQUIRED else scene
             continue
+        if match and re.fullmatch(r'[a-z0-9_]+', match.group(1).strip()):
+            data.setdefault('extras', {})[name] = match.group(2).strip(); last = None
+            continue  # Unknown structured key (creditos_inicio, observacoes...): never part of a fala.
         if last:  # Continuation of a multi-line value.
             target, field = last
             target[field] = (target[field] + ' ' + line).strip()

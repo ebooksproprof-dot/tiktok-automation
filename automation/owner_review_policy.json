@@ -30,11 +30,32 @@
     "decided_at": "2026-12-01",
     "decided_by": "decisão escrita do dono no chat, 01/12/2026",
     "statement": "Episódios gerados no Google Flow (Veo, plano gratuito) por um agente no Chrome passam a ser a fonte principal; 4 cenas de 8 s com narração PT-BR do Veo; validação automática sem revisão humana.",
-    "flow_upscale_allowed": false,
-    "flow_upscale_note": "Pendente de decisão do dono. Enquanto false, episódio com resolução nativa abaixo de 1080x1920 fica HELD_UPSCALE_DECISION e não é publicado.",
-    "commercial_use_confirmed_by_owner": false,
-    "commercial_use_note": "Direitos comerciais exigem evidência oficial vigente (consultada no runner) ou confirmação explícita do dono; sem isso o episódio fica HELD_FLOW_RIGHTS_UNVERIFIED.",
+    "flow_upscale_allowed": true,
+    "flow_upscale_note": "Liberado pelo dono. Fontes do Flow em 720x1280 são ampliadas para 1080x1920; abaixo de 720x1280 o recibo automático continua recusando.",
+    "commercial_use_confirmed_by_owner": true,
+    "commercial_use_note": "Confirmado pelo dono; a evidência oficial vigente continua sendo coletada no runner (ownership + página fresca) e vinculada aos hashes das cenas.",
     "loudness_lufs": -14,
-    "fallback_pipeline": "filmagem licenciada + Lara (autonomous_production) continua como reserva"
+    "fallback_pipeline": "filmagem licenciada + Lara (autonomous_production) continua como reserva",
+    "commercial_use_decision": {
+      "decided_at": "2026-12-02",
+      "reaffirmed_at": "2026-12-03",
+      "recorded_at": "2026-12-04",
+      "origin": "decisão escrita do dono no chat, 02/12/2026 (reafirmada em 03/12/2026)",
+      "statement": "O dono confirma o uso comercial dos vídeos gerados no Google Flow no canal.",
+      "official_evidence_seen": "Ajuda do Flow: \"The Terms of Service govern how these tools may be used ... Google won't claim ownership over that content\" (flow_rights.json, runner 2026-12-01)."
+    },
+    "flow_upscale_decision": {
+      "decided_at": "2026-12-02",
+      "reaffirmed_at": "2026-12-03",
+      "recorded_at": "2026-12-04",
+      "origin": "decisão escrita do dono no chat, 02/12/2026 (reafirmada em 03/12/2026)",
+      "statement": "O dono libera a ampliação dos episódios do Flow de 720p para 1080x1920.",
+      "scope": "Somente episódios do Google Flow; ampliação Lanczos proporcional; o piso de definição (720x1280 sem revisão extra) continua valendo."
+    },
+    "automatic_publication": {
+      "authorized_at": "2026-12-02",
+      "origin": "decisão escrita do dono no chat, 02/12/2026 (reafirmada em 03/12/2026)",
+      "scope": "Publicar automaticamente os episódios do Flow dentro das regras permanentes (R$0, cadência, originalidade, publicly_verified)."
+    }
   }
 }

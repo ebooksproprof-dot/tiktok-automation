@@ -36,8 +36,10 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 - **Google Flow é a fonte principal (decisão escrita do dono, 01/12/2026)**: episódios de 4 cenas de
   8 s com narração PT-BR do Veo, entregues no Drive `casasemesforco-flow/entrada/`. A narração do
   Veo está aprovada **só** para esses episódios (`voice_identity.json > approved_sources.google_flow_veo`).
-  Ampliação abaixo de 1080×1920 fica `HELD_UPSCALE_DECISION` enquanto `flow_upscale_allowed=false`;
-  sem evidência vigente de uso comercial, `HELD_FLOW_RIGHTS_UNVERIFIED`. O pipeline de filmagem
+  O dono liberou a ampliação 720p→1080×1920 só para o Flow (`flow_upscale_allowed=true`) e confirmou
+  o uso comercial (`commercial_use_confirmed_by_owner=true`), ambos em 02/12/2026; sem evidência oficial
+  fresca no runner, o episódio fica `HELD_FLOW_RIGHTS_UNVERIFIED`. Cenas chegam como `cenaN.mp4` ou por
+  `arquivo_id` (arquivos em `casasemesforco-flow/baixados/`). O pipeline de filmagem
   licenciada + Lara continua como reserva. Formato: `docs/FLOW_EPISODE_FORMAT.md`;
   credencial: `docs/FLOW_SETUP.md` (secret `GDRIVE_SERVICE_ACCOUNT_JSON`).
 - Sem teto de MB nos vídeos (decisão do dono, 01/12/2026); só o piso de 100 KB contra arquivo vazio.

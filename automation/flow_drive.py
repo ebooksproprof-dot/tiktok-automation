@@ -97,6 +97,48 @@ class Drive:
                 out.write(chunk)
         return target
 
+    def metadata(self, file_id):
+        """File metadata, or None when it does not exist or is not shared with the account."""
+        response = self.session.get(f'{API}/{urllib.parse.quote(file_id)}', timeout=60, params={
+            'fields': 'id, name, mimeType, size, parents, trashed, md5Checksum', 'supportsAllDrives': 'true'})
+        if response.status_code in (403, 404):
+            return None
+        if response.status_code == 401:
+            raise DriveUnavailable('FLOW_DRIVE_ACCESS_DENIED_HTTP_401')
+        response.raise_for_status()
+        return response.json()
+
+    def within(self, item, root_id, max_depth=6):
+        """True only when the item sits somewhere under casasemesforco-flow."""
+        parents, seen = list(item.get('parents') or []), set()
+        for _ in range(max_depth):
+            if root_id in parents:
+                return True
+            upper = []
+            for parent in parents:
+                if parent in seen:
+                    continue
+                seen.add(parent)
+                meta = self.metadata(parent)
+                upper += (meta or {}).get('parents') or []
+            if not upper:
+                return False
+            parents = upper
+        return False
+
+    def move_file(self, file_id, to_id):
+        """Move one file (e.g. from baixados/) into the episode folder; never copies or deletes."""
+        meta = self.metadata(file_id) or {}
+        current = [p for p in meta.get('parents') or [] if p != to_id]
+        if to_id in (meta.get('parents') or []) and not current:
+            return {'moved': True, 'already_there': True}
+        params = {'addParents': to_id, 'removeParents': ','.join(current), 'fields': 'id, parents',
+                  'supportsAllDrives': 'true'}
+        response = self.session.patch(f'{API}/{urllib.parse.quote(file_id)}', params=params, json={}, timeout=60)
+        if response.status_code >= 400:
+            return {'moved': False, 'http_status': response.status_code}
+        return {'moved': True, 'parents': response.json().get('parents', [])}
+
     def move(self, item_id, from_id, to_id, note):
         """Move a folder and leave the reason in its description; never deletes."""
         params = {'addParents': to_id, 'removeParents': from_id, 'fields': 'id, parents',
