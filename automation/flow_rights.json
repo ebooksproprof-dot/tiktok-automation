@@ -56,10 +56,8 @@
     "google_terms"
   ],
   "commercial_pages": [],
-  "status": "UNVERIFIED",
-  "missing": [
-    "commercial_use_basis"
-  ],
-  "commercial_basis": null,
+  "status": "VERIFIED",
+  "missing": [],
+  "commercial_basis": "owner_confirmation",
   "evidence_sha256": "12a935b27940b9442816029abb497e062554927c9107f79cdb3e49080e81a7a5"
 }
