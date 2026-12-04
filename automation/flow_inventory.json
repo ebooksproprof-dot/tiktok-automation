@@ -3,8 +3,8 @@
   "episodes": {
     "1eGFrgMkml7dn1HaQRfM914weN3iy264p": {
       "folder": "casasem-2026-12-02-panela-queimada",
-      "status": "AWAITING_FILES",
-      "checked_at": "2026-12-03T17:31:47.534390+00:00",
+      "status": "AWAITING_COMPLETE",
+      "checked_at": "2026-12-04T03:07:58.450217+00:00",
       "missing": [
         "cena1.mp4",
         "cena2.mp4",
@@ -14,7 +14,7 @@
     }
   },
   "last_run": {
-    "at": "2026-12-03T17:31:47.534390+00:00",
+    "at": "2026-12-04T03:07:58.450217+00:00",
     "status": "OK",
     "queued": [],
     "held": [],
@@ -22,10 +22,8 @@
     "waiting": [
       "casasem-2026-12-02-panela-queimada"
     ],
-    "rights_status": "UNVERIFIED",
-    "rights_missing": [
-      "commercial_use_basis"
-    ],
+    "rights_status": "VERIFIED",
+    "rights_missing": [],
     "rights_evidence_sha256": "12a935b27940b9442816029abb497e062554927c9107f79cdb3e49080e81a7a5"
   }
 }
