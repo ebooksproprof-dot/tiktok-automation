@@ -418,6 +418,13 @@ class ArquivoIdDelivery(unittest.TestCase):
                 self.assertEqual((drive.file_moves, drive.folder_moves), ([], []))
                 self.assertNotIn(IDS[0], drive.downloads)  # No scene download before all four resolve.
 
+    def test_incomplete_status_replaces_stale_missing_reasons(self):
+        drive = FakeDrive([], baixados_ids=IDS, text=REAL_LIKE.replace('status: completo', 'status: incompleto'))
+        summary, entry, paths, process = self.run_with(drive)
+        self.assertEqual((entry['status'], entry['missing']),
+                         ('AWAITING_COMPLETE', ['episodio.txt: status ainda nao e completo']))
+        process.assert_not_called()
+
     def test_refused_moves_are_recorded_and_never_delete(self):
         drive = FakeDrive([], baixados_ids=IDS, refuse_moves=True)
         summary, entry, paths, _ = self.run_with(drive)
