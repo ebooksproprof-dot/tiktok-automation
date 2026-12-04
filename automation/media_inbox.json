@@ -3580,62 +3580,14 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796371882,
+    "at": 1796377670,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
-    "skipped_known": 4,
+    "skipped_known": 3,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 0,
+    "skipped_semantic_nomination": 1,
     "diagnostics": [
-      {
-        "provider": "pixabay",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 363,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 2,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 293,
-          "context_rejected": 13,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
       {
         "provider": "pixabay",
         "category": "cozinha",
@@ -3645,7 +3597,7 @@
         "filters": {
           "page": 4,
           "raw_hits": 15,
-          "total_hits": 242,
+          "total_hits": 500,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -3664,13 +3616,61 @@
         "provider": "pixabay",
         "category": "manutencao",
         "status": "search_ok",
-        "eligible_candidates": 2,
+        "eligible_candidates": 1,
         "response_source": "live_api",
         "filters": {
           "page": 4,
           "raw_hits": 15,
-          "total_hits": 98,
-          "context_rejected": 12,
+          "total_hits": 500,
+          "context_rejected": 14,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 2,
+          "total_hits": 2,
+          "context_rejected": 2,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 3,
+        "response_source": "live_api",
+        "filters": {
+          "page": 4,
+          "raw_hits": 15,
+          "total_hits": 109,
+          "context_rejected": 11,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 1
@@ -3681,16 +3681,16 @@
         "category": "manutencao",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "live_api",
+        "response_source": "cache",
         "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing spoons",
-      "arranging books",
-      "washing plates",
-      "faucet"
+      "cleaning plates",
+      "cleaning faucet",
+      "hangers",
+      "wiping faucet"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
