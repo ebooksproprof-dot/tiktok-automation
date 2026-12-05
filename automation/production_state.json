@@ -100,7 +100,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/03/19/111280-690770681_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
       "license": {
         "source_sha256": "05d7e7a3e662d6f5719ba1d37786b5fa26cf4b9d1d055449a4cf413a8ebf7a8a",
@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:10.532109+00:00",
+        "reviewed_at": "2026-12-05T18:57:38.025981+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -298,7 +298,8 @@
           "The image shows a person's hand with the index finger extended upward. The hand is positioned near the bottom of a book, which is open. The book has a light yellow cover with yellow text printed on it. The text appears to be",
           "The image shows a book open to a page with text. The page is dark, likely due to the lighting conditions, and the text is in a serif font. The text is arranged in paragraphs, with each paragraph separated by a line"
         ]
-      }
+      },
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2022/11/20/139804-773444500_large.mp4": {
       "status": "REJECTED",
@@ -6526,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:04.035862+00:00",
+        "reviewed_at": "2026-12-05T18:57:31.656064+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8871,7 +8872,7 @@
       "retry_after": 0
     },
     "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "ACCEPTED",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -8952,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:21.958646+00:00",
+        "reviewed_at": "2026-12-05T18:57:49.152839+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9009,7 +9010,7 @@
       "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4": {
-      "status": "ACCEPTED",
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
       "hold_history": [
         {
           "error": "SOURCE_OR_RENDER_UNAVAILABLE",
@@ -9090,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:28.554476+00:00",
+        "reviewed_at": "2026-12-05T18:57:56.054639+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9143,7 +9144,8 @@
           "The image shows a stack of books placed on a surface. The books are of various sizes and colors, indicating they might be different volumes or editions. The top book is slightly tilted, and its spine is visible, showing the title and possibly",
           "The image shows a library shelf with books arranged in rows. The books are placed in a somewhat organized manner, with some books standing upright and others leaning against each other. The shelf is made of wood and appears to be sturdy, with a"
         ]
-      }
+      },
+      "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2022/10/18/135507-762107169_large.mp4": {
       "status": "REJECTED",
@@ -9320,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:32.913138+00:00",
+        "reviewed_at": "2026-12-05T18:57:25.875181+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9386,7 +9388,7 @@
       "editorial_hold": "NO_COHERENT_NOVEL_TIP"
     },
     "https://cdn.pixabay.com/video/2020/06/08/41505-429661318_large.mp4": {
-      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "status": "ACCEPTED",
       "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
       "license": {
         "source_sha256": "5556bd4fc42c9b96eaa00ba7558beaaabdf6eab6880b67e4c7977e8ad28fdb6f",
@@ -9458,7 +9460,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-05T15:42:38.656763+00:00",
+        "reviewed_at": "2026-12-05T18:58:01.766210+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
