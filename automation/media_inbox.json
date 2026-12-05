@@ -3576,125 +3576,171 @@
       "bytes": 24959922,
       "acquired_at": 1795978124,
       "automatic_review_status": "REJECTED"
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "215473",
+      "url": "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4",
+      "source_page": "https://pixabay.com/videos/id-215473/",
+      "author": "Vacampbe",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Vacampbe / Pixabay — https://pixabay.com/videos/id-215473/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: books, literature, library, read, study, education, learning, school",
+      "requires_crop_review": false,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2024/06/06/215473_small.mp4",
+      "sha256": "edfdf05928d1a6f12f03a2923f7fbaf0a434a1267ab3a97d487a9cf8ef9a1a17",
+      "dhash": [
+        "53130134568acacb",
+        "f295000b1d980406",
+        "a7a6909b19109a8a",
+        "4f0d003330f01d0d",
+        "4d4d0037b3793575"
+      ],
+      "crop_dhash": {
+        "full": [
+          "53130134568acacb",
+          "f295000b1d980406",
+          "a7a6909b19109a8a",
+          "4f0d003330f01d0d",
+          "4d4d0037b3793575"
+        ],
+        "inner90": [
+          "33030476520acacb",
+          "b295000b1a9a0a16",
+          "a6a6809b1a129a9a",
+          "4e45003330b01c0d",
+          "4d01003723ad3535"
+        ],
+        "inner80": [
+          "b3010476930bcbdb",
+          "b200002b3a1a0a16",
+          "2700001918121a1a",
+          "4e0000333230bc1c",
+          "cd20003761a53575"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1080,
+      "height": 2048,
+      "duration": 16.8,
+      "bytes": 6909400,
+      "acquired_at": 1796496828
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "20156",
+      "url": "https://cdn.pixabay.com/video/2018/12/20/20156-307814496_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-20156/",
+      "author": "JoteF",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: JoteF / Pixabay — https://pixabay.com/videos/id-20156/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: book, text, reading, romance, in the evening, words, glasses, librarian, books, library, to read, smart, science, literature",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2018/12/20/20156-307814496_large.mp4",
+      "sha256": "2ab162e061d904c9281eb58c0f0e340f2389fd240a8375853d5c991f80f8a393",
+      "dhash": [
+        "035f0f0f3c79098f",
+        "035f0f0f3c79098f",
+        "074f0d0f1971098d",
+        "0f170766363c3033",
+        "03273fdc3c3c3f3f"
+      ],
+      "crop_dhash": {
+        "full": [
+          "035f0f0f3c79098f",
+          "035f0f0f3c79098f",
+          "074f0d0f1971098d",
+          "0f170766363c3033",
+          "03273fdc3c3c3f3f"
+        ],
+        "inner90": [
+          "635f0f2b7cf8290d",
+          "635f0f2b7cf8290d",
+          "634f0f0b18f0280d",
+          "2f1706e2323c3033",
+          "03273e9e3e3c3e3f"
+        ],
+        "inner80": [
+          "e38e0f2b76e8680c",
+          "e38e0f2b66e8680c",
+          "e31c1f091890601c",
+          "270747a3733c7472",
+          "c36b7e9e3e3e7e7f"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 14.378333,
+      "bytes": 33408021,
+      "acquired_at": 1796496836
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796474632,
-    "acquired": 0,
+    "at": 1796496823,
+    "acquired": 2,
     "rejected": 0,
-    "download_attempts": 0,
-    "skipped_known": 0,
+    "download_attempts": 2,
+    "skipped_known": 2,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 39,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "lavanderia",
+        "category": "livros2",
         "status": "search_ok",
-        "eligible_candidates": 1,
+        "eligible_candidates": 11,
         "response_source": "live_api",
         "filters": {
           "page": 4,
           "raw_hits": 15,
-          "total_hits": 285,
-          "context_rejected": 13,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 15,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 325,
-          "context_rejected": 0,
+          "total_hits": 302,
+          "context_rejected": 4,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 15,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 334,
-          "context_rejected": 0,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 8,
-        "response_source": "live_api",
-        "filters": {
-          "page": 4,
-          "raw_hits": 15,
-          "total_hits": 91,
-          "context_rejected": 7,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "drying clothes",
-      "window",
-      "wiping window",
-      "mirror"
+      "library books",
+      "ironing",
+      "cleaning window",
+      "microfiber"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 87,
+    "unreviewed_media_count": 89,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
