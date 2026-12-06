@@ -3706,7 +3706,7 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796497549,
+    "at": 1796519509,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
@@ -3716,38 +3716,14 @@
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "ferro",
+        "category": "louca",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 5,
-          "raw_hits": 2,
-          "total_hits": 62,
-          "context_rejected": 2,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "ferro",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "janelas",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
+          "page": 7,
           "raw_hits": 15,
-          "total_hits": 500,
+          "total_hits": 319,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -3756,7 +3732,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "janelas",
+        "category": "louca",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -3764,15 +3740,15 @@
       },
       {
         "provider": "pixabay",
-        "category": "panos3",
+        "category": "cabides",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
-          "raw_hits": 0,
-          "total_hits": 0,
-          "context_rejected": 0,
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 97,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3780,7 +3756,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "panos3",
+        "category": "cabides",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -3788,12 +3764,36 @@
       },
       {
         "provider": "pixabay",
-        "category": "roupas3",
+        "category": "livros",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 5,
+          "page": 7,
+          "raw_hits": 15,
+          "total_hits": 275,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "livros",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "roupas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 7,
           "raw_hits": 15,
           "total_hits": 106,
           "context_rejected": 15,
@@ -3804,7 +3804,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "roupas3",
+        "category": "roupas",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -3813,10 +3813,10 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "ironing",
-      "cleaning window",
-      "microfiber",
-      "clothes folding"
+      "washing dishes",
+      "clothes hangers",
+      "books shelf",
+      "folding clothes"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
