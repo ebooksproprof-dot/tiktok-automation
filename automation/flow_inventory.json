@@ -4,20 +4,29 @@
     "1eGFrgMkml7dn1HaQRfM914weN3iy264p": {
       "folder": "casasem-2026-12-02-panela-queimada",
       "status": "AWAITING_COMPLETE",
-      "checked_at": "2026-12-07T02:54:22.047456+00:00",
+      "checked_at": "2026-12-07T14:13:05.596066+00:00",
+      "missing": [
+        "episodio.txt: status ainda nao e completo"
+      ]
+    },
+    "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt": {
+      "folder": "casasem-2026-12-07-microondas-limao",
+      "status": "AWAITING_COMPLETE",
+      "checked_at": "2026-12-07T14:13:05.596066+00:00",
       "missing": [
         "episodio.txt: status ainda nao e completo"
       ]
     }
   },
   "last_run": {
-    "at": "2026-12-07T02:54:22.047456+00:00",
+    "at": "2026-12-07T14:13:05.596066+00:00",
     "status": "OK",
     "queued": [],
     "held": [],
     "rejected": [],
     "waiting": [
-      "casasem-2026-12-02-panela-queimada"
+      "casasem-2026-12-02-panela-queimada",
+      "casasem-2026-12-07-microondas-limao"
     ],
     "rights_status": "VERIFIED",
     "rights_missing": [],
