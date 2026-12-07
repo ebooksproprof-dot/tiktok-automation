@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-07T01:18:24.213483+00:00",
+        "reviewed_at": "2026-12-07T19:49:27.329394+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-07T01:18:15.405385+00:00",
+        "reviewed_at": "2026-12-07T19:49:20.443759+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-07T01:18:07.410543+00:00",
+        "reviewed_at": "2026-12-07T19:49:14.072584+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9515,6 +9515,247 @@
         ]
       },
       "editorial_hold": "NO_COHERENT_NOVEL_TIP"
+    },
+    "https://cdn.pixabay.com/video/2025/02/07/257090_large.mp4": {
+      "status": "REJECTED",
+      "source_sha256": "7163fe36ac45a6093de3034cae56aeaf8d96bcca002ea52e08570f24b99e9d85",
+      "license": {
+        "source_sha256": "7163fe36ac45a6093de3034cae56aeaf8d96bcca002ea52e08570f24b99e9d85",
+        "source_url": "https://cdn.pixabay.com/video/2025/02/07/257090_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-257090/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "160e1b8f4b2e33e5f7fccfb1804991e920502a96016054126a0a0fc07a556a01",
+        "author": "padrinan",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-07T19:41:26.401945+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "160e1b8f4b2e33e5f7fccfb1804991e920502a96016054126a0a0fc07a556a01",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 20.75
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "drain",
+        "captions": [
+          "The image features a close-up view of a metal object, specifically a part of a vehicle's bumper. The bumper is painted in a dark, possibly black or dark gray color, and it appears to be made of a durable",
+          "The image features a close-up view of a metal object, specifically a part of a vehicle's handle. The handle appears to be a black, possibly stainless steel, piece that is attached to the vehicle's frame. The handle is curved",
+          "The image features a close-up view of a metal object, specifically a pipe. The pipe is dark in color, possibly black or dark gray, and appears to be made of a sturdy material, possibly steel or aluminum. The pipe is"
+        ],
+        "frame_sha256": [
+          "661d9f5029610d4f98cfba5e4bd6cd383dddd1edadecced085d74722e9251c6e",
+          "1c87b5ae45357b9fd7e2414f9f78bf5cc893d15f5c8a94341a652e05b657cd67",
+          "a302a008f4be372ef049e69d7b4786e70e80b9a26eb1eac190bf2abb4fbc30ab"
+        ],
+        "source_sha256": "7163fe36ac45a6093de3034cae56aeaf8d96bcca002ea52e08570f24b99e9d85",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": false,
+        "review_seconds": 70.034,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "error": "PORTRAIT_VISUAL_CONTEXT_REJECTED",
+      "error_type": "ValueError",
+      "error_stage": "semantic_review",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2025/02/07/257092_large.mp4": {
+      "status": "ACCEPTED_AWAITING_NEW_EDITORIAL",
+      "source_sha256": "fe92d84787ff30ed098dfb00e78a76f5fc7f2ff8564ff1e78863f7a524acd9c6",
+      "license": {
+        "source_sha256": "fe92d84787ff30ed098dfb00e78a76f5fc7f2ff8564ff1e78863f7a524acd9c6",
+        "source_url": "https://cdn.pixabay.com/video/2025/02/07/257092_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-257092/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "54eff8a3051fe43651b597b89f6fc84fe7f95dac5f0f5fddfd05afd0e8948030",
+        "author": "padrinan",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-07T19:42:59.412632+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "54eff8a3051fe43651b597b89f6fc84fe7f95dac5f0f5fddfd05afd0e8948030",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 20.75
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "drain",
+        "captions": [
+          "The image features a metallic faucet mounted on a green countertop. The faucet is positioned to the right of the image, with its spout directed towards the left. The faucet appears to be made of stainless steel, with a brushed finish that",
+          "The image features a metallic object, likely a faucet, resting on a green surface. The faucet appears to be made of stainless steel, with a smooth, polished surface. The faucet has a cylindrical body with a slightly flared rim, and",
+          "The image shows a close-up view of a sink or basin. The sink appears to be made of a light-colored material, possibly ceramic or plastic, and is rectangular in shape. The surface of the sink is slightly reflective, indicating"
+        ],
+        "frame_sha256": [
+          "12bf80457556556d91be394f6590eac4bb775a8cb6c638e0234dd8ebad1d6664",
+          "000a25327cde6bd21a83cbd8e2fbd813cb2e3cb66ddea39ceaad5c5b8b45cd56",
+          "5bee6fd25c0a8684456add4c198e22a6f3a02046ec99f16ccb5a790b66b642e5"
+        ],
+        "source_sha256": "fe92d84787ff30ed098dfb00e78a76f5fc7f2ff8564ff1e78863f7a524acd9c6",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": true,
+        "review_seconds": 71.399,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "photoreal_source": {
+        "source_sha256": "fe92d84787ff30ed098dfb00e78a76f5fc7f2ff8564ff1e78863f7a524acd9c6",
+        "status": "APPROVED",
+        "style": "photorealistic",
+        "method": "automated_cpu_policy_review",
+        "scope": "licensed_real_footage",
+        "automated": true,
+        "human_review": false,
+        "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+        "reviewed_at": "2026-12-07T19:44:18.436457+00:00",
+        "commercial_rights_verified": true,
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "native_dimensions": [
+          3840,
+          2160
+        ],
+        "portrait_crop": [
+          1312,
+          0,
+          1215,
+          2160
+        ],
+        "definition": {
+          "native_crop_width": 1215,
+          "native_crop_height": 2160,
+          "upscale_factor": 0.8888888888888888,
+          "native_full_hd": true
+        },
+        "sequence_artifact": {
+          "kind": "semantic_review_frames",
+          "frame_sha256": [
+            "12bf80457556556d91be394f6590eac4bb775a8cb6c638e0234dd8ebad1d6664",
+            "000a25327cde6bd21a83cbd8e2fbd813cb2e3cb66ddea39ceaad5c5b8b45cd56",
+            "5bee6fd25c0a8684456add4c198e22a6f3a02046ec99f16ccb5a790b66b642e5"
+          ],
+          "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+          "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47"
+        },
+        "native_probe_artifact": {
+          "width": 3840,
+          "height": 2160,
+          "duration": 30.063367,
+          "sha256": "fe92d84787ff30ed098dfb00e78a76f5fc7f2ff8564ff1e78863f7a524acd9c6"
+        },
+        "criteria": {
+          "photorealism": true,
+          "clarity": true,
+          "physical_coherence": true,
+          "motion": true
+        },
+        "criteria_basis": {
+          "photorealism": "camera footage from a licensed stock provider; no illustrated metadata",
+          "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+          "physical_coherence": "camera-captured footage",
+          "motion": "full decode, no freeze over 1s at -50dB"
+        },
+        "semantic_family": "drain",
+        "semantic_captions": [
+          "The image features a metallic faucet mounted on a green countertop. The faucet is positioned to the right of the image, with its spout directed towards the left. The faucet appears to be made of stainless steel, with a brushed finish that",
+          "The image features a metallic object, likely a faucet, resting on a green surface. The faucet appears to be made of stainless steel, with a smooth, polished surface. The faucet has a cylindrical body with a slightly flared rim, and",
+          "The image shows a close-up view of a sink or basin. The sink appears to be made of a light-colored material, possibly ceramic or plastic, and is rectangular in shape. The surface of the sink is slightly reflective, indicating"
+        ]
+      },
+      "editorial_hold": "NO_SCRIPT_PASSED_NARRATION_CHECKS"
+    },
+    "https://cdn.pixabay.com/video/2025/02/07/257093_large.mp4": {
+      "status": "REJECTED",
+      "source_sha256": "d6d9525c11f4500b21f66d5feb040f94596d4fb48568e41997c8954c31d8012c",
+      "license": {
+        "source_sha256": "d6d9525c11f4500b21f66d5feb040f94596d4fb48568e41997c8954c31d8012c",
+        "source_url": "https://cdn.pixabay.com/video/2025/02/07/257093_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-257093/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "638f04a89c3f01bfa78908ee9779be77e162e57fa295b43c4d852383823b75f7",
+        "author": "padrinan",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-07T19:49:01.475055+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "638f04a89c3f01bfa78908ee9779be77e162e57fa295b43c4d852383823b75f7",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 20.75
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "error": "SOURCE_FROZEN_OR_UNDECODABLE",
+      "error_type": "ValueError",
+      "error_stage": "semantic_review",
+      "http_status": null,
+      "retry_after": 0
     }
   },
   "outputs": {
@@ -10846,6 +11087,71 @@
         "primary_transcript": "Você puxa o livro pela parte de cima? Quando os volumes estão apertados, fica difícil tirar um deles com firmeza. O ideal é abrir um pequeno espaço ao lado e tirar o livro com as duas mãos. Evite forçar a parte superior ou comprimir os outros volumes. Deixe uma folga que permita retirar cada livro com cuidado. Solve esta dica para a sua estante."
       },
       "at": "2026-12-01T15:26:28.251085+00:00",
+      "note": "Deterministic narration failed this exact script; edit the script to retry."
+    },
+    "f3d4e78210c7e399722b3d3048319a761cba4aae0e03399826875d63bfe212e4": {
+      "concept": "tip12-torneira-base",
+      "reason": "AUDIO_CONTENT_REQUIRES_AUDITORY_REVIEW",
+      "asr_mismatches": {
+        "primary": [
+          {
+            "operation": "replace",
+            "expected": [
+              "acumulada"
+            ],
+            "recognized": [
+              "com",
+              "um",
+              "lodo"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "reter",
+              "agua"
+            ],
+            "recognized": [
+              "retera",
+              "lo"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "seque"
+            ],
+            "recognized": [
+              "sei",
+              "que"
+            ]
+          },
+          {
+            "operation": "replace",
+            "expected": [
+              "repetir"
+            ],
+            "recognized": [
+              "repitir"
+            ]
+          }
+        ],
+        "secondary": [
+          {
+            "operation": "replace",
+            "expected": [
+              "acumulada"
+            ],
+            "recognized": [
+              "com",
+              "um",
+              "lode"
+            ]
+          }
+        ],
+        "primary_transcript": "A água fica com um lodo na base da torneira, depois da limpeza permitida pelo fabricante observe com atenção a junção com a bancada. Esse cantinho costuma reterá-lo e resíduos que passam despercebidos. Sei que a base e a junção com um pano macio e limpo sem usar materiais ásperos. Repetir esse cuidado ajuda a conservar o acabamento. Vale repitir na próxima limpeza."
+      },
+      "at": "2026-12-07T19:48:47.823558+00:00",
       "note": "Deterministic narration failed this exact script; edit the script to retry."
     }
   }
