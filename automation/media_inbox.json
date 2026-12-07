@@ -3706,25 +3706,25 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796583792,
+    "at": 1796606792,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
     "skipped_known": 1,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 9,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "limpeza",
+        "category": "cozinha",
         "status": "search_ok",
-        "eligible_candidates": 9,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 102,
-          "context_rejected": 6,
+          "total_hits": 500,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3732,7 +3732,55 @@
       },
       {
         "provider": "wikimedia",
-        "category": "limpeza",
+        "category": "cozinha",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "utensilios",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 5,
+          "raw_hits": 15,
+          "total_hits": 140,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "utensilios",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 1,
+        "response_source": "live_api",
+        "filters": {
+          "page": 5,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 14,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "organizacao",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
@@ -3747,7 +3795,7 @@
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 209,
+          "total_hits": 131,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -3761,62 +3809,14 @@
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 2,
-          "raw_hits": 14,
-          "total_hits": 29,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 273,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "wiping mirror",
-      "dishes",
-      "spoons",
-      "books"
+      "cleaning dishes",
+      "washing spoons",
+      "organizing books",
+      "plates"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
