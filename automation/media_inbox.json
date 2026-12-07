@@ -3828,29 +3828,92 @@
       "duration": 30.063367,
       "bytes": 81102925,
       "acquired_at": 1796633806
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "257090",
+      "url": "https://cdn.pixabay.com/video/2025/02/07/257090_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-257090/",
+      "author": "padrinan",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: padrinan / Pixabay — https://pixabay.com/videos/id-257090/",
+      "category": "manutencao",
+      "query": "wiping faucet",
+      "selection_reason": "Provider tags: water, close up, drip, gout, key, faucet, ecology, economy, broken, old, home, drain, plumbing, liquid, metal, pipeline, rusty, steel, waste",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2025/02/07/257090_large.mp4",
+      "sha256": "7163fe36ac45a6093de3034cae56aeaf8d96bcca002ea52e08570f24b99e9d85",
+      "dhash": [
+        "c0c08090d934be3f",
+        "c0c08090d974be7f",
+        "c0c08090d974be7f",
+        "c0c08090d934be3f",
+        "c0c08090d974be7f"
+      ],
+      "crop_dhash": {
+        "full": [
+          "c0c08090d934be3f",
+          "c0c08090d974be7f",
+          "c0c08090d974be7f",
+          "c0c08090d934be3f",
+          "c0c08090d974be7f"
+        ],
+        "inner90": [
+          "c080a090d9f436ff",
+          "c080a290d9f436ff",
+          "c080a090d9f436ff",
+          "c080a290d9f436ff",
+          "c080a290d9f436ff"
+        ],
+        "inner80": [
+          "80a0b251a9b436ff",
+          "80a0b251a9b436ff",
+          "80a0b251a9f436ff",
+          "80a0b251a9b436ff",
+          "80a0b251a9b436ff"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 20.2202,
+      "bytes": 18245756,
+      "acquired_at": 1796653319
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796633766,
-    "acquired": 2,
+    "at": 1796653304,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 2,
-    "skipped_known": 1,
+    "download_attempts": 1,
+    "skipped_known": 2,
     "skipped_cooldown": 0,
     "skipped_semantic_nomination": 2,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "utensilios",
+        "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 362,
-          "context_rejected": 15,
+          "page": 1,
+          "raw_hits": 2,
+          "total_hits": 2,
+          "context_rejected": 2,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3858,23 +3921,23 @@
       },
       {
         "provider": "wikimedia",
-        "category": "utensilios",
+        "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "cache",
+        "response_source": "live_api",
         "filters": {}
       },
       {
         "provider": "pixabay",
-        "category": "organizacao",
+        "category": "manutencao",
         "status": "search_ok",
-        "eligible_candidates": 1,
+        "eligible_candidates": 5,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 293,
-          "context_rejected": 14,
+          "total_hits": 109,
+          "context_rejected": 10,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3882,10 +3945,10 @@
       },
       {
         "provider": "wikimedia",
-        "category": "organizacao",
+        "category": "manutencao",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "cache",
+        "response_source": "live_api",
         "filters": {}
       },
       {
@@ -3897,7 +3960,7 @@
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 233,
+          "total_hits": 500,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -3916,29 +3979,37 @@
         "provider": "pixabay",
         "category": "manutencao",
         "status": "search_ok",
-        "eligible_candidates": 9,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 98,
-          "context_rejected": 6,
+          "total_hits": 500,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing spoons",
-      "arranging books",
-      "washing plates",
-      "faucet"
+      "hangers",
+      "wiping faucet",
+      "cleaning plates",
+      "cleaning faucet"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 91,
+    "unreviewed_media_count": 92,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
