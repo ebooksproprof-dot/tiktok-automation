@@ -234,6 +234,46 @@ class EndToEnd(unittest.TestCase):
         from mission14_policy import require_output
         require_output(quality)
 
+    def test_approved_episode_gets_a_bound_automated_editorial_receipt_the_runner_accepts(self):
+        quality = self.run_process('cena', self.rights)['quality']
+        receipt = quality['flow_editorial_review']
+        self.assertIs(quality['editorial_approved'], True)
+        self.assertIs(receipt['human_review'], False)
+        self.assertEqual(receipt['video_sha256'], quality['sha256'])
+        self.assertEqual(receipt['scene_sha256'], [v['sha256'] for v in quality['visual_sources']])
+        # The exact Buffer runner gate that failed for casasem-2026-12-08-1.
+        self.assertTrue(quality['technical_pass'] is True and quality['editorial_approved'] is True)
+        import flow_review
+        self.assertEqual(flow_review.validate(quality)['status'], 'APPROVED')
+        unreceipted = dict(quality, editorial_approved=False)
+        unreceipted.pop('flow_editorial_review')
+        with self.assertRaisesRegex(ValueError, 'FLOW_EDITORIAL_REVIEW_REQUIRED'):
+            flow_review.validate(unreceipted)  # Like the entry queued before this fix.
+
+    def test_explicit_rejections_prevail_over_the_automated_receipt(self):
+        import photoreal_policy
+        import flow_review
+        quality = self.run_process('cena', self.rights)['quality']
+        scene = quality['visual_sources'][1]['sha256']
+        with tempfile.TemporaryDirectory() as folder:
+            reviews, decisions = Path(folder)/'reviews.json', Path(folder)/'decisions.json'
+            data = json.loads((ROOT/'photoreal_reviews.json').read_text())
+            data['sources'][scene] = {'status': 'REJECTED', 'reason': 'FIXTURE'}
+            reviews.write_text(json.dumps(data))
+            decisions.write_text((ROOT/'editorial_decisions.json').read_text())
+            with patch.object(photoreal_policy, 'REVIEWS', reviews), patch.object(photoreal_policy, 'DECISIONS', decisions):
+                with self.assertRaisesRegex(ValueError, 'FLOW_EXPLICIT_REJECTION_PREVAILS'):
+                    flow_review.validate(quality)  # A later rejection blocks the stored receipt.
+                with self.assertRaises(ValueError):
+                    self.run_process('cena', self.rights)  # No receipt is issued at ingestion.
+            reviews.write_text((ROOT/'photoreal_reviews.json').read_text())
+            book = json.loads((ROOT/'editorial_decisions.json').read_text())
+            book['decisions'].append({'status': 'REJECTED', 'episode_id': 'casasem-2026-12-02-fixture'})
+            decisions.write_text(json.dumps(book))
+            with patch.object(photoreal_policy, 'REVIEWS', reviews), patch.object(photoreal_policy, 'DECISIONS', decisions), \
+                    self.assertRaisesRegex(ValueError, 'VISUAL_STYLE_NOT_PHOTOREALISTIC'):
+                flow_review.validate(quality)
+
     def test_low_resolution_is_held_when_upscale_is_off(self):
         off = dict(flow_ingest.policy(), flow_upscale_allowed=False)
         with patch.object(flow_ingest, 'policy', return_value=off), self.assertRaises(flow_ingest.FlowOutcome) as caught:
