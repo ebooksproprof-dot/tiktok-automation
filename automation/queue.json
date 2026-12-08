@@ -9856,8 +9856,8 @@
       "owner_mission": "flow-1",
       "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
       "scheduled_at": "2026-12-08T18:00:00-03:00",
-      "approved": true,
-      "consented_at": "2026-12-08T16:45:51.006840+00:00",
+      "approved": false,
+      "consented_at": null,
       "approval_scope": "owner_authorized_flow_automated_checks_2026_12_01",
       "script_lines": [
         "Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.",
@@ -10499,7 +10499,7 @@
         "visual_editorial_approved": true
       },
       "media_storage": "release",
-      "publishing_status": "READY_FOR_EXISTING_BUFFER_RUNNER",
+      "publishing_status": "EDITORIALLY_REJECTED_SUPERSEDED",
       "editorial": {
         "topic_id": "flow-panela-queimada-com-bicarbonato",
         "problem_id": "flow-panela-queimada-com-bicarbonato",
@@ -10510,7 +10510,12 @@
         "objects": [],
         "instruction_ids": []
       },
-      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-1-0804ab67f7b35422.mp4"
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-1-0804ab67f7b35422.mp4",
+      "previous_publishing_status": "READY_FOR_EXISTING_BUFFER_RUNNER",
+      "previous_approved": true,
+      "previous_consented_at": "2026-12-08T16:45:51.006840+00:00",
+      "superseded_at": "2026-12-08T17:31:39.110395+00:00",
+      "superseded_reason": "Pedido do dono 08/12/2026: enfileirado sem recibo editorial; pasta casasem-2026-12-08-panela-queimada-v2 sera reprocessada do zero"
     }
   ]
 }
