@@ -1,8 +1,8 @@
 {
   "schema": "casasem-review-preview-4.4",
-  "generated_at": "2026-12-08T17:31:13.594989+00:00",
-  "expires_at": "2026-12-08T17:31:13.594989+00:00",
-  "queue_snapshot_sha256": "0a9989d623b71eac116913e572faccea82734f53413634be0744bbd3626528f9",
+  "generated_at": "2026-12-08T17:35:39.787946+00:00",
+  "expires_at": "2026-12-08T17:35:39.787946+00:00",
+  "queue_snapshot_sha256": "9986cab8cfca1f3c733f4ee2e92d210ed00932e1485d62d084d2eb49ebc95ed4",
   "state_snapshot_sha256": "9136c8c21f1b128a0ee9e9f78eb17761a7a2e0a60632e64aadb029f28bd2a3ad",
   "archived_history_sha256": "9404ed84ea61217ba3a1513c8c5ce427343f17512351d623f4db5a59c04b31da",
   "route": "buffer",
@@ -232,7 +232,7 @@
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-1-0804ab67f7b35422.mp4",
       "sha256": "0804ab67f7b35422dc034cddeb60fe5a27e2ccd31f2c22c4d3d893f8ab22f8f1",
       "script_hash": "7f44643daa5d4ad36dead8a692441c7b81cb0ee07fed83b9fddb9a7402f048c8",
-      "post_snapshot_sha256": "e912d66b29869c53e48070fbdb09e2835e4b9db62bcc2abe3482588f1a3b53a2",
+      "post_snapshot_sha256": "4bcd621406b6cd05f16073cea5f3a09bc5e214a4353d4c92f818ac8a01f51048",
       "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
       "script_lines": [
         "Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.",
@@ -246,7 +246,7 @@
       "schedule_changed": false,
       "selectable": false,
       "blockers": [
-        "Já aprovado; requer tratamento separado, não reautorizar."
+        "Rejeitado editorialmente: revisão necessária"
       ],
       "editorial_review": "PENDING",
       "audit_notes": null,
@@ -255,5 +255,5 @@
     }
   ],
   "notice": "Proposta somente. Selecionar/copiar não aprova nem agenda. Envie consentimento explícito no chat após assistir; hashes, revisão editorial e horários serão revalidados.",
-  "manifest_sha256": "ed23b283f752902f0f58e08e942d6ef7a4a7eeb0706f12c405115721a284bbe9"
+  "manifest_sha256": "8a00e6b821642bfc5a276655cc31de2b6accc42364b4c34507c3dc227cbb91d5"
 }
