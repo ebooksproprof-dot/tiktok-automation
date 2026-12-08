@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+  "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
   "pages": {
     "flow_help_get_started": {
       "url": "https://support.google.com/flow/answer/16353333?hl=en",
-      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
-      "text_sha256": "78ee22a43ce1b876d3a48197ac1143f28c4ee9951c56b124271f429d6725a0e2",
+      "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
+      "text_sha256": "080d69203390477d8f0c08d186b07e4b387ffa9ff2dead97be9062a90d532ab0",
       "characters": 9388,
       "excerpts": {
         "ownership": "es? The Terms of Service govern how these tools may be used, and must be consulted and followed in their entirety. Per those terms: Some of our services allow you to generate original content. Google won't claim ownership over that content Related resources Create videos in Google Flow Learn about Google Flow models & supported features Where you can use Google Flow Report a problem or send general feedback Computer A",
@@ -16,15 +16,15 @@
     },
     "flow_faq": {
       "url": "https://labs.google/fx/tools/flow/faq",
-      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
-      "text_sha256": "a5b665b7278ec69a46799dab83f49833dc32b419d93d4274abc8c47b74813ec1",
-      "characters": 2206,
+      "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
+      "text_sha256": "7c0355590c36c98565c7d6bcc2d0346057b7a23cc72c9217d7ef9e0ac55feb2c",
+      "characters": 2205,
       "excerpts": {},
       "status": "FETCHED"
     },
     "google_terms": {
       "url": "https://policies.google.com/terms?hl=en",
-      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
       "text_sha256": "156ff962d860bdeecaf158753b1d09a1a5f1be8f77cb89dbfb0247d5e2f81f1c",
       "characters": 29500,
       "excerpts": {
@@ -36,7 +36,7 @@
     },
     "generative_ai_additional_terms": {
       "url": "https://policies.google.com/terms/generative-ai?hl=en",
-      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+      "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
       "text_sha256": "cfaf7cd7a1409a6db3e6584f81e0cbc9fc4af921909e2f5f5af93a42aca2648f",
       "characters": 3420,
       "excerpts": {},
@@ -44,20 +44,20 @@
     },
     "generative_ai_prohibited_use": {
       "url": "https://policies.google.com/terms/generative-ai/use-policy?hl=en",
-      "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
-      "text_sha256": "48af2df074564edb7c0cadbdbd2aa353b8f9d5cfcb74da3bb179bdee79467621",
-      "characters": 3972,
+      "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
+      "text_sha256": "6d9b035a603486284fe839f7d409f53594ff8fe6865ab3882136490f519f71f1",
+      "characters": 4112,
       "excerpts": {},
       "status": "FETCHED"
     }
   },
+  "status": "VERIFIED",
+  "missing": [],
+  "commercial_basis": "owner_confirmation",
   "ownership_pages": [
     "flow_help_get_started",
     "google_terms"
   ],
   "commercial_pages": [],
-  "status": "VERIFIED",
-  "missing": [],
-  "commercial_basis": "owner_confirmation",
-  "evidence_sha256": "12a935b27940b9442816029abb497e062554927c9107f79cdb3e49080e81a7a5"
+  "evidence_sha256": "8955024a851208d5377732a7d9e42457196b110d1ffd373c203fcf77ee97e051"
 }
