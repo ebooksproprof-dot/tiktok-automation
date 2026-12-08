@@ -10966,6 +10966,12 @@
       "at": "2026-12-07T19:12:26.034929Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "acquire-media.yml"
+    },
+    "2026-12-08T00:00:00+00:00|acquire-media.yml": {
+      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "at": "2026-12-08T00:09:17.197593Z",
+      "trigger": "LOW_STOCK_MAINTENANCE",
+      "target_workflow": "acquire-media.yml"
     }
   },
   "script_holds": {
