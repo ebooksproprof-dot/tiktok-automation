@@ -3960,36 +3960,84 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796715915,
-    "acquired": 1,
+    "at": 1796740973,
+    "acquired": 0,
     "rejected": 0,
-    "download_attempts": 1,
-    "skipped_known": 1,
+    "download_attempts": 0,
+    "skipped_known": 3,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 15,
+    "skipped_semantic_nomination": 10,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "limpeza",
+        "category": "organizacao",
         "status": "search_ok",
-        "eligible_candidates": 7,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
+          "page": 2,
           "raw_hits": 15,
-          "total_hits": 30,
-          "context_rejected": 6,
+          "total_hits": 39,
+          "context_rejected": 14,
           "duration_rejected": 0,
-          "geometry_or_origin_rejected": 2,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 1
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 5,
+          "raw_hits": 15,
+          "total_hits": 267,
+          "context_rejected": 13,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 2
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 5,
+        "response_source": "live_api",
+        "filters": {
+          "page": 4,
+          "raw_hits": 15,
+          "total_hits": 67,
+          "context_rejected": 10,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
       },
       {
         "provider": "wikimedia",
-        "category": "limpeza",
+        "category": "organizacao",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "cache",
+        "response_source": "live_api",
         "filters": {}
       },
       {
@@ -4001,56 +4049,8 @@
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 117,
+          "total_hits": 189,
           "context_rejected": 7,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 234,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 447,
-          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -4067,10 +4067,10 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "wiping countertop",
-      "clothes",
-      "drying clothesline",
-      "organizing clothes"
+      "arranging towels",
+      "washing clothes",
+      "basket",
+      "storage clothes"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
