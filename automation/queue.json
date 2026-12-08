@@ -10516,6 +10516,695 @@
       "previous_consented_at": "2026-12-08T16:45:51.006840+00:00",
       "superseded_at": "2026-12-08T17:31:39.110395+00:00",
       "superseded_reason": "Pedido do dono 08/12/2026: enfileirado sem recibo editorial; pasta casasem-2026-12-08-panela-queimada-v2 sera reprocessada do zero"
+    },
+    {
+      "id": "casasem-2026-12-08-2",
+      "origin_draft_id": "casasem-2026-12-08-panela-queimada-v2",
+      "concept": "flow-panela-queimada-com-bicarbonato",
+      "video_origin": "google_flow_veo",
+      "publication_provider": "buffer",
+      "owner_mission": "flow-1",
+      "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
+      "scheduled_at": "2026-12-08T18:00:00-03:00",
+      "approved": true,
+      "consented_at": "2026-12-08T17:40:55.310399+00:00",
+      "approval_scope": "owner_authorized_flow_automated_checks_2026_12_01",
+      "script_lines": [
+        "Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.",
+        "Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo.",
+        "Deixe ferver cinco minutos, espere amornar e a crosta sai fácil com esponja.",
+        "Olhe o fundo brilhando de novo! Salva pra não esquecer e segue pra mais dicas."
+      ],
+      "script_sha256": "7f44643daa5d4ad36dead8a692441c7b81cb0ee07fed83b9fddb9a7402f048c8",
+      "quality": {
+        "technical_pass": true,
+        "editorial_approved": true,
+        "sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
+        "duration": 30.1,
+        "size": 16380518,
+        "width": 1080,
+        "height": 1920,
+        "audio_mean_db": -18.2,
+        "black_intervals_over_300ms": 0,
+        "silence_intervals_over_800ms": 0,
+        "av_start_delta_seconds": 0.0,
+        "av_end_delta_seconds": 0.0,
+        "lip_sync_verified": false,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "fps": 30,
+        "rotation": 0,
+        "faststart": true,
+        "black_border_samples": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "embedded_border_check_pass": true,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50,
+        "visual_policy_version": 1,
+        "visual_distinct": true,
+        "visual_sources": [
+          {
+            "source_id": "flow:panela-queimada-com-bicarbonato:cena1:a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+            "sha256": "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+            "dhash": [
+              "777fb7b736709ce0",
+              "5771f0c08ccc3cc0",
+              "7df8808c96c76610",
+              "7df8800c1687ee30",
+              "1df8c08c9787e630"
+            ],
+            "crop_dhash": {
+              "full": [
+                "777fb7b736709ce0",
+                "5771f0c08ccc3cc0",
+                "7df8808c96c76610",
+                "7df8800c1687ee30",
+                "1df8c08c9787e630"
+              ],
+              "inner90": [
+                "777fb73732623cc4",
+                "17f9e08986c63e98",
+                "fce0800c1793c730",
+                "f8e0001c1797c778",
+                "78f8800c179bc778"
+              ],
+              "inner80": [
+                "b37f37377262780c",
+                "13f8c09806966e36",
+                "f8c0001c171ac766",
+                "f8800014271a87fc",
+                "fcc0000e171987fc"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:panela-queimada-com-bicarbonato:cena2:51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+            "sha256": "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+            "dhash": [
+              "6865074fed6533b7",
+              "2713eae3e561e129",
+              "1613e6a161616329",
+              "171bffe535b5b2b0",
+              "2b097f771d199391"
+            ],
+            "crop_dhash": {
+              "full": [
+                "6865074fed6533b7",
+                "2713eae3e561e129",
+                "1613e6a161616329",
+                "171bffe535b5b2b0",
+                "2b097f771d199391"
+              ],
+              "inner90": [
+                "6967074fed6633b7",
+                "071be381c5606161",
+                "1353e785e1616169",
+                "1319ffe534353220",
+                "0b29ff773d3d9b99"
+              ],
+              "inner80": [
+                "452605c5ace23233",
+                "0359e345c4646461",
+                "13d7e745e461e141",
+                "1958e7a636363273",
+                "09a8f7e6343c3999"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:panela-queimada-com-bicarbonato:cena3:c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+            "sha256": "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+            "dhash": [
+              "8192d4c38e9e5d49",
+              "838685879eb64c08",
+              "838694e193b27c41",
+              "8396946186be6cc5",
+              "83869c438e8e6cab"
+            ],
+            "crop_dhash": {
+              "full": [
+                "8192d4c38e9e5d49",
+                "838685879eb64c08",
+                "838694e193b27c41",
+                "8396946186be6cc5",
+                "83869c438e8e6cab"
+              ],
+              "inner90": [
+                "8396a4c38e1ede58",
+                "939685861eb6ce4c",
+                "8396b4e0a3b3726c",
+                "8397a0c087aefe4c",
+                "8386a4c38eaeee6c"
+              ],
+              "inner80": [
+                "9396e4810b1e9edc",
+                "939685061e37becc",
+                "9396b0c0a333f3ec",
+                "9397a0c0832ffece",
+                "8796a4810b2fae6c"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:panela-queimada-com-bicarbonato:cena4:dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd",
+            "sha256": "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd",
+            "dhash": [
+              "ec7d6f1c97d161e7",
+              "ed7d6d1c94d461e7",
+              "e6767a12d6133bef",
+              "ecfc6343868c79ef",
+              "ecfe634387cc58ef"
+            ],
+            "crop_dhash": {
+              "full": [
+                "ec7d6f1c97d161e7",
+                "ed7d6d1c94d461e7",
+                "e6767a12d6133bef",
+                "ecfc6343868c79ef",
+                "ecfe634387cc58ef"
+              ],
+              "inner90": [
+                "edfe6f1cb5b5d1ef",
+                "edfd6c1c95b5d1ef",
+                "e6f27a12969333af",
+                "ecff63c3068ed8bb",
+                "ecfb63c3278ed8bb"
+              ],
+              "inner80": [
+                "eefecd1c35b5d0e3",
+                "ecfc4e1db5b5d0e3",
+                "eafa5b139393337b",
+                "edfbc383870f9878",
+                "edf3c383a78f9c78"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          }
+        ],
+        "mission": "flow-1",
+        "video_origin": "google_flow_veo",
+        "voice": "google-flow-veo",
+        "visual_style": "photorealistic",
+        "scene_reuse_policy": "sequential_no_loop",
+        "audio_content_verified": true,
+        "audio_review": {
+          "method": "per-scene faster-whisper vs scripted line (coverage/precision/language)",
+          "scenes": [
+            {
+              "expected_words": 13,
+              "recognized_words": 13,
+              "word_coverage": 0.9230769230769231,
+              "word_precision": 0.9230769230769231,
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": [
+                    "assim"
+                  ],
+                  "recognized": [
+                    "sim"
+                  ]
+                }
+              ],
+              "audio_content_verified": false,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9988962411880493,
+              "speech_start": 0.0,
+              "speech_end": 7.32
+            },
+            {
+              "expected_words": 14,
+              "recognized_words": 14,
+              "word_coverage": 1.0,
+              "word_precision": 1.0,
+              "mismatches": [],
+              "audio_content_verified": true,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9981852173805237,
+              "speech_start": 0.0,
+              "speech_end": 5.42
+            },
+            {
+              "expected_words": 13,
+              "recognized_words": 13,
+              "word_coverage": 0.9230769230769231,
+              "word_precision": 0.9230769230769231,
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": [
+                    "cinco"
+                  ],
+                  "recognized": [
+                    "5"
+                  ]
+                }
+              ],
+              "audio_content_verified": false,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9952763319015503,
+              "speech_start": 0.0,
+              "speech_end": 6.08
+            },
+            {
+              "expected_words": 15,
+              "recognized_words": 15,
+              "word_coverage": 1.0,
+              "word_precision": 1.0,
+              "mismatches": [],
+              "audio_content_verified": true,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.999505877494812,
+              "speech_start": 0.0,
+              "speech_end": 5.78
+            }
+          ]
+        },
+        "captions_reviewed": true,
+        "caption_review_method": "script text timed by observed words; measured glyph bounds",
+        "full_frame_reviewed": true,
+        "framing_review_method": "native vertical scenes, proportional 9:16 crop",
+        "flow_native_min": [
+          720,
+          1280
+        ],
+        "flow_rights": {
+          "status": "VERIFIED",
+          "evidence_sha256": "12a935b27940b9442816029abb497e062554927c9107f79cdb3e49080e81a7a5",
+          "commercial_basis": "owner_confirmation",
+          "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+          "pages": {
+            "flow_help_get_started": "https://support.google.com/flow/answer/16353333?hl=en",
+            "flow_faq": "https://labs.google/fx/tools/flow/faq",
+            "google_terms": "https://policies.google.com/terms?hl=en",
+            "generative_ai_additional_terms": "https://policies.google.com/terms/generative-ai?hl=en",
+            "generative_ai_prohibited_use": "https://policies.google.com/terms/generative-ai/use-policy?hl=en"
+          },
+          "scene_sha256": [
+            "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+            "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+            "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+            "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+          ],
+          "missing": []
+        },
+        "flow_cuts": [
+          [
+            0.0,
+            7.829
+          ],
+          [
+            0.0,
+            7.295
+          ],
+          [
+            0.0,
+            7.48
+          ],
+          [
+            0.0,
+            7.396
+          ]
+        ],
+        "flow_model": "Veo 3.1 - Lite",
+        "human_perceptual_review": false,
+        "source_urls": [
+          "flow:51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+          "flow:a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+          "flow:c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+          "flow:dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+        ],
+        "automated_photoreal_review": {
+          "id": "auto-9b5b808843817e61",
+          "video_sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
+          "status": "APPROVED",
+          "policy_version": 16,
+          "method": "automated_cpu_policy_review",
+          "automated": true,
+          "human_review": false,
+          "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+          "reviewed_at": "2026-12-08T17:42:10.228503+00:00",
+          "criteria": {
+            "photorealism": true,
+            "clarity": true,
+            "physical_coherence": true,
+            "motion": true,
+            "narrative": true,
+            "editing": true,
+            "variety": true,
+            "framing": true
+          },
+          "source_sha256": [
+            "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+            "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+            "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+            "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+          ],
+          "source_receipts": [
+            {
+              "source_sha256": "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-08T17:42:10.226519+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "5fc465159d85a812b7491286186d6f66c987facd9f46449cf9566ce423295a22",
+                  "205aebea562edcdd85eb30d83dc2f756cff4162bed18ae48ba01659ad878d8ff",
+                  "b5afba00999bb8aae82af5e74385950b85a594a690abc938904adc9a7aa3e8c7"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-08T17:42:10.226250+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "bed61b85a4fa1922afebe1115e222a16aa176c1fac27d905810b4d4d416393e3",
+                  "aed842a643f97fa9d38c6e2ee680304f8872b72a908af8458daf08ff4ac4299e",
+                  "41152d56851487b28de27c16f269d4e0ab7c784ff245ca353114d88f45acf6fb"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-08T17:42:10.226743+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "7b1d748e88430b4f615d39bff39212cea89ad9bb2f177ff5c8db2edf9bf4d8f0",
+                  "eb55a339c2a7da8646483a72eaabd7ac1050d61722aebbfabef6db962bf1c252",
+                  "a995814ab66a806346af0bc0ac571b26c262fead42bd152ecc6c5c7dc09d6961"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-08T17:42:10.226976+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "2a5949ab2a78b6bca4c00a627988a636f63019989985171388df00bc33ef2ff9",
+                  "b2e5e0ce42bda046d5b664fdbbfb98a3d3b93e8ab1df837fcb3455e75d06b8be",
+                  "190a20974af020aedff51a79192bb3516237de8b89fedab72824ec1517fe9f3a"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            }
+          ]
+        },
+        "photorealistic_review_id": "auto-9b5b808843817e61",
+        "visual_editorial_approved": true,
+        "flow_editorial_review": {
+          "method": "automated_flow_editorial_checks",
+          "human_review": false,
+          "status": "APPROVED",
+          "episode_id": "casasem-2026-12-08-panela-queimada-v2",
+          "video_sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
+          "scene_sha256": [
+            "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+            "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+            "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+            "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+          ],
+          "checks": {
+            "photoreal_receipt": true,
+            "rights_verified": true,
+            "speech_matches_script": true,
+            "captions_and_framing": true,
+            "technical": true
+          },
+          "originality": "editorial_policy.reason passed at ingestion; re-checked by the Buffer runner",
+          "reviewed_at": "2026-12-08T17:42:10.229600+00:00",
+          "authorized_by": "owner_review_policy.json > google_flow.automatic_publication"
+        },
+        "editorial_review_status": "AUTOMATED_CHECKS_PASSED"
+      },
+      "media_storage": "release",
+      "publishing_status": "READY_FOR_EXISTING_BUFFER_RUNNER",
+      "editorial": {
+        "topic_id": "flow-panela-queimada-com-bicarbonato",
+        "problem_id": "flow-panela-queimada-com-bicarbonato",
+        "solution_id": "flow-panela-queimada-com-bicarbonato",
+        "narrative_id": "hook-problem-demonstration-solution-cta",
+        "hook_id": "panela queimada assim nao joga fora isso aqui resolve sem esfregar ate cansar",
+        "environment": "unknown",
+        "objects": [],
+        "instruction_ids": []
+      },
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-2-9b5b808843817e61.mp4"
     }
   ]
 }
