@@ -18,6 +18,7 @@ on:
       - "automation/queue.json"
       - "automation/readiness.py"
       - "automation/daily_coverage.py"
+      - "automation/slot_recovery.py"
       - ".github/workflows/tiktok-online-runner.yml"
   workflow_dispatch:
     inputs:
@@ -89,6 +90,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python automation/cloud_lease.py
+          git pull --ff-only origin main
+
+      - name: Move never-sent episodes whose slot passed to the next valid slot
+        if: ${{ inputs.buffer_check_only != true && inputs.confirm_post_id == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd automation && python slot_recovery.py)
           git pull --ff-only origin main
 
       - name: Run existing publication queue

@@ -21,7 +21,9 @@ def inspect(queue, state, concepts, media_bytes, environ):
                 blockers.append(name + '_MISSING')
     if remaining < 2:
         blockers.append('CATALOG_EXHAUSTED: fewer than two unused concepts; do not recycle old scripts')
-    pending = [p for p in queue.get('posts', []) if p.get('id') not in state.get('posts', {})]
+    from flow_supersede import is_superseded
+    pending = [p for p in queue.get('posts', []) if p.get('id') not in state.get('posts', {})
+               and not is_superseded(p, state)]
     for p in pending:
         reasons = []
         if not p.get('quality', {}).get('editorial_approved'):

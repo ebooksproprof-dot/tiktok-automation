@@ -47,13 +47,14 @@ def confirmed_live_tests(queue, state, day):
 
 
 def inspect(queue, state, now):
+    from flow_supersede import is_superseded
     day = now.astimezone(TZ).date()
     rows = []
     for hour in (10, 18):
         due = dt.datetime.combine(day, dt.time(hour), TZ)
         submitted, drafts = [], []
         for source, entries in ((submitted, state.get('posts', {}).values()),
-                                (drafts, queue.get('posts', []))):
+                                (drafts, [p for p in queue.get('posts', []) if not is_superseded(p, state)])):
             for entry in entries:
                 try:
                     if stamp(entry.get('scheduled_at')) == due:

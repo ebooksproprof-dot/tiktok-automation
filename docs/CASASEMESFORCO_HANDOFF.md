@@ -60,6 +60,29 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.4 Recibo editorial do Flow, substituição e reagendamento — 08/12/2026 (pedido do dono, "opção 2")
+
+- **Recibo editorial automático (PR #28)**: `flow_review.py`. A ingestão emite `flow_editorial_review`
+  (`method=automated_flow_editorial_checks`, `human_review=false`, vinculado ao SHA do MP4 e das 4 cenas) e
+  `editorial_approved=true` só se recibo fotorrealista, direitos `VERIFIED`, fala das 4 cenas, legendas/enquadramento
+  e técnica passarem. `require_flow_output` revalida a cada envio; reprovações explícitas em
+  `photoreal_reviews.json`/`editorial_decisions.json` prevalecem.
+- **Substituição (`flow_supersede.py`)**: um post nunca enviado (ausente de `state.json`) pode ser marcado
+  `EDITORIALLY_REJECTED_SUPERSEDED` (`approved=false`, `consented_at=null`, valores anteriores preservados em
+  `previous_*`); recusa qualquer post que o provedor já tenha (inclusive `SUBMISSION_UNKNOWN`). O registro do
+  inventário vira `SUPERSEDED` com `superseded_history`. Runner, prontidão, cobertura e históricos editorial/visual
+  ignoram o post substituído; `choose_slot` libera o horário e nunca reutiliza o ID. Execução: `flow-ingest.yml`
+  com `supersede_post_id` + `supersede_reason` (workflow_dispatch).
+- **Reprocessamento**: pasta com registro `SUPERSEDED` que volte a `entrada/` é processada do zero (novo download,
+  validação, recibos, novo ID); a tentativa anterior fica em `superseded_history`. Registro `QUEUED` nunca é reaberto.
+- **Reagendamento permanente (`slot_recovery.py`)**: no `tiktok-online-runner.yml`, depois do lease e antes da
+  publicação, post aprovado, publicável e nunca enviado cujo horário passou (margem 30 min) vai para o próximo slot de
+  `choose_slot` (≤3/7 dias, ≥48 h, 10h/18h BRT). Registra `original_scheduled_at` e `schedule_recovery`; espelha em
+  `production_state.json` e `flow_inventory.json`. Post bloqueado pelo contrato de saída não é movido.
+  Simulação: `cd automation && python slot_recovery.py --dry-run`.
+- Caso real: `casasem-2026-12-08-1` (pasta `casasem-2026-12-08-panela-queimada-v2`) foi enfileirado sem recibo e
+  nunca chegou ao Buffer (ausente de `state.json` em 08/12 17:17 UTC). Testes: `tests/test_supersede_and_slots.py`.
+
 ## 0.3 Flow 100% automático — 04/12/2026 (decisões escritas do dono em 02/12, reafirmadas em 03/12)
 
 - `owner_review_policy.json > google_flow`: `commercial_use_confirmed_by_owner=true`,
