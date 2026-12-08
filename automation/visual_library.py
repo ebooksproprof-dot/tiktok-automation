@@ -70,7 +70,8 @@ def similar(a, b):
 
 
 def history(queue, state, exclude_id=None):
-    entries = [(p.get('id'), p) for p in queue.get('posts', [])]
+    from flow_supersede import is_superseded  # A replaced, never-sent entry never aired.
+    entries = [(p.get('id'), p) for p in queue.get('posts', []) if not is_superseded(p, state)]
     entries += list(state.get('posts', {}).items())
     return [p.get('quality', p) for key, p in entries if key != exclude_id]
 

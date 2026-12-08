@@ -375,7 +375,10 @@ def main(check_only=False):
         cancellations = cancellable_editorial_rejections(queue, state) if not check_only else []
         eligible = 0
         invalid = 0
+        from flow_supersede import is_superseded
         for post in queue['posts']:
+            if is_superseded(post, state):
+                continue  # Never sent and replaced by a reprocessed episode: nothing to do.
             try:
                 from mission14_policy import require_output
                 require_output(post.get("quality", {}))
@@ -439,7 +442,7 @@ def main(check_only=False):
         for post in queue["posts"]:
             if post.get("publication_provider") != "buffer":
                 continue
-            if post.get("id") in state["posts"] or not post.get("id", "").startswith("casasem-"):
+            if post.get("id") in state["posts"] or not post.get("id", "").startswith("casasem-") or is_superseded(post, state):
                 continue
             when = common.parse_time(post.get("scheduled_at"))
             if when and when <= common.utc_now() + timedelta(hours=LOOKAHEAD_HOURS):

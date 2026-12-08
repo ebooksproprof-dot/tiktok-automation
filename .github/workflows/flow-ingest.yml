@@ -6,6 +6,15 @@ on:
   schedule:
     - cron: '41 */3 * * *'  # Every 3 h; GitHub may delay scheduled runs.
   workflow_dispatch:
+    inputs:
+      supersede_post_id:
+        description: 'Owner request only: mark a never-sent queue entry superseded so its folder can be reprocessed'
+        type: string
+        default: ''
+      supersede_reason:
+        description: 'Why the entry is superseded (recorded in queue and inventory)'
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -46,6 +55,16 @@ jobs:
         run: |
           python automation/cloud_lease.py
           git pull --ff-only origin main
+      - name: Supersede a never-sent queue entry (owner request; refuses anything a provider has)
+        if: ${{ inputs.supersede_post_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_ID: ${{ inputs.supersede_post_id }}
+          REASON: ${{ inputs.supersede_reason }}
+        run: |
+          test -n "$REASON" || { echo '::error::supersede_reason is required'; exit 2; }
+          cd automation && python flow_supersede.py --post-id "$POST_ID" --reason "$REASON"
+          cd .. && git pull --ff-only origin main
       - name: Ingest Flow episodes (validate, assemble, queue; never deletes Drive files)
         env:
           GH_TOKEN: ${{ github.token }}

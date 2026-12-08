@@ -171,7 +171,9 @@ def queue_episode(prepared, folder_name, output, token, now=None):
     queue_store = GitHubStore(token, path='automation/queue.json', validate=False)
     queue, revision = queue_store.load()
     state, _ = GitHubStore(token, path='automation/state.json', validate=False).load()
-    existing = next((p for p in queue['posts'] if p.get('origin_draft_id') == folder_name), None)
+    from flow_supersede import is_superseded
+    existing = next((p for p in queue['posts'] if p.get('origin_draft_id') == folder_name
+                     and not is_superseded(p, state)), None)
     if existing:
         if existing['quality']['sha256'] != prepared['quality']['sha256']:
             raise ValueError('EXISTING_FLOW_EPISODE_MEDIA_CHANGED')
@@ -300,6 +302,8 @@ def run(limit=MAX_EPISODES_PER_RUN, now=None):
             destination = folders['processados' if entry['status'] == 'QUEUED' else 'reprovados']
             entry['drive_move'] = drive.move(folder['id'], folders['entrada'], destination, note(entry))
             entry['drive_moved'] = entry['drive_move'].get('moved') is True
+        if record.get('superseded_history'):
+            entry['superseded_history'] = record['superseded_history']  # Keep the replaced attempt.
         inventory['episodes'][folder['id']] = entry
     inventory['last_run'] = summary
     store.save(inventory, revision)
