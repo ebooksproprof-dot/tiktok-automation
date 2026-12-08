@@ -259,7 +259,7 @@
       "episodio_txt_sha256": "e42fa4e294f1832a50a5175727869b9b5b6f5ed15544647891f7d6c5622b0e7e",
       "status": "QUEUED",
       "post_id": "casasem-2026-12-08-2",
-      "scheduled_at": "2026-12-08T18:00:00-03:00",
+      "scheduled_at": "2026-12-09T10:00:00-03:00",
       "video_sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
       "scenes": [
         {
@@ -658,7 +658,9 @@
           },
           "drive_moved": true
         }
-      ]
+      ],
+      "original_scheduled_at": "2026-12-08T18:00:00-03:00",
+      "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE"
     }
   },
   "last_run": {
