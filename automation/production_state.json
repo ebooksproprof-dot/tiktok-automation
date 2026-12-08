@@ -10161,9 +10161,11 @@
     "casasem-2026-12-08-2": {
       "status": "QUEUED",
       "sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
-      "scheduled_at": "2026-12-08T18:00:00-03:00",
+      "scheduled_at": "2026-12-09T10:00:00-03:00",
       "origin_draft_id": "casasem-2026-12-08-panela-queimada-v2",
-      "publicly_verified": false
+      "publicly_verified": false,
+      "original_scheduled_at": "2026-12-08T18:00:00-03:00",
+      "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE"
     }
   },
   "last_run": {
