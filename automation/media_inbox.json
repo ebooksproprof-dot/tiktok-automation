@@ -3956,125 +3956,171 @@
       "duration": 32.44,
       "bytes": 18271462,
       "acquired_at": 1796715918
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "128875",
+      "url": "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-128875/",
+      "author": "Sang_Soi",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Sang_Soi / Pixabay — https://pixabay.com/videos/id-128875/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: books, read, library, man, study, write, learn",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/08/23/128875-742339684_large.mp4",
+      "sha256": "d6cf930b03f47f51346ad878b701d8bd64e3e6798fdc2022822f57c96bb40658",
+      "dhash": [
+        "4fcba3adc9cdccce",
+        "4fc3a78c81a48c8f",
+        "4ec3a78a90a6a687",
+        "6e83074a90b3a787",
+        "2f874e531433a303"
+      ],
+      "crop_dhash": {
+        "full": [
+          "4fcba3adc9cdccce",
+          "4fc3a78c81a48c8f",
+          "4ec3a78a90a6a687",
+          "6e83074a90b3a787",
+          "2f874e531433a303"
+        ],
+        "inner90": [
+          "5fc3a3a8898c8c8f",
+          "4bc32f8a88a6868f",
+          "6b836f4a5266a687",
+          "af834f5b5453332f",
+          "9f874f531473330b"
+        ],
+        "inner80": [
+          "c983288a88cc8eae",
+          "8b836d4a5a6606ae",
+          "ab836b5b50622727",
+          "9b834f5912513347",
+          "13875b9196d1334b"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 10.815,
+      "bytes": 18067662,
+      "acquired_at": 1796768409
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "127679",
+      "url": "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-127679/",
+      "author": "Sang_Soi",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Sang_Soi / Pixabay — https://pixabay.com/videos/id-127679/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: man, student, books, studying, library, write, read, study",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/08/12/127679-739144731_large.mp4",
+      "sha256": "4354e138a8d75a4d7b9863bdc8968065867a464f0e56fee5d6f2a4d45fdc31f2",
+      "dhash": [
+        "88cc4e4b8818184d",
+        "c84c4c4bca1838ca",
+        "6e6c6cac6b081948",
+        "28296daf49081948",
+        "2929afaa4830184a"
+      ],
+      "crop_dhash": {
+        "full": [
+          "88cc4e4b8818184d",
+          "c84c4c4bca1838ca",
+          "6e6c6cac6b081948",
+          "28296daf49081948",
+          "2929afaa4830184a"
+        ],
+        "inner90": [
+          "cece4d49891838cd",
+          "c8cc4c4bca1830c8",
+          "6c6c6c6c4bc81818",
+          "696d6d2bc9083048",
+          "696d6fe9c830384a"
+        ],
+        "inner80": [
+          "cece4dcd0959398c",
+          "cccccccb9a583098",
+          "4c6c6e6ccd882838",
+          "6c4c4c4bca883008",
+          "6c6c6f49c88830c8"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 22.826667,
+      "bytes": 72445069,
+      "acquired_at": 1796768423
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796757471,
-    "acquired": 0,
+    "at": 1796768400,
+    "acquired": 2,
     "rejected": 0,
-    "download_attempts": 0,
-    "skipped_known": 0,
+    "download_attempts": 2,
+    "skipped_known": 3,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 42,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "lavanderia",
+        "category": "livros2",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 5,
         "response_source": "live_api",
         "filters": {
-          "page": 5,
+          "page": 4,
           "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 13,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 2
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 15,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 0,
+          "total_hits": 317,
+          "context_rejected": 10,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 15,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 0,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 12,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 111,
-          "context_rejected": 3,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "drying clothes",
-      "window",
-      "wiping window",
-      "mirror"
+      "library books",
+      "ironing",
+      "cleaning window",
+      "microfiber"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 93,
+    "unreviewed_media_count": 95,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
