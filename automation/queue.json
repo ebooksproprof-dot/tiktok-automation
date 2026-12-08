@@ -10525,7 +10525,7 @@
       "publication_provider": "buffer",
       "owner_mission": "flow-1",
       "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
-      "scheduled_at": "2026-12-08T18:00:00-03:00",
+      "scheduled_at": "2026-12-09T10:00:00-03:00",
       "approved": true,
       "consented_at": "2026-12-08T17:40:55.310399+00:00",
       "approval_scope": "owner_authorized_flow_automated_checks_2026_12_01",
@@ -11204,7 +11204,10 @@
         "objects": [],
         "instruction_ids": []
       },
-      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-2-9b5b808843817e61.mp4"
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-2-9b5b808843817e61.mp4",
+      "original_scheduled_at": "2026-12-08T18:00:00-03:00",
+      "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE",
+      "schedule_recovered_at": "2026-12-08T21:42:04.939245+00:00"
     }
   ]
 }
