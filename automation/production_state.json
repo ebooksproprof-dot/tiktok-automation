@@ -11000,7 +11000,7 @@
       "target_workflow": "casasemesforco-daily.yml"
     },
     "2026-12-08T18:00:00+00:00|casasemesforco-daily.yml": {
-      "status": "INTENT_RECORDED_NO_BLIND_RETRY",
+      "status": "DISPATCHED",
       "at": "2026-12-08T19:02:19.321339Z",
       "trigger": "LOW_STOCK_MAINTENANCE",
       "target_workflow": "casasemesforco-daily.yml"
