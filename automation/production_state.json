@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:07:44.783097+00:00",
+        "reviewed_at": "2026-12-08T22:28:14.808495+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:07:38.042004+00:00",
+        "reviewed_at": "2026-12-08T22:28:06.058511+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8953,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:07:57.145949+00:00",
+        "reviewed_at": "2026-12-08T22:27:22.791217+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9091,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:08:04.826044+00:00",
+        "reviewed_at": "2026-12-08T22:27:31.826653+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:07:32.000056+00:00",
+        "reviewed_at": "2026-12-08T22:27:57.943481+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9659,7 +9659,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T19:07:27.050424+00:00",
+        "reviewed_at": "2026-12-08T22:27:51.571147+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -10159,13 +10159,15 @@
       "publicly_verified": false
     },
     "casasem-2026-12-08-2": {
-      "status": "QUEUED",
+      "status": "SCHEDULED",
       "sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
       "scheduled_at": "2026-12-09T10:00:00-03:00",
       "origin_draft_id": "casasem-2026-12-08-panela-queimada-v2",
       "publicly_verified": false,
       "original_scheduled_at": "2026-12-08T18:00:00-03:00",
-      "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE"
+      "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE",
+      "provider_id": "6b1879b9d03b47c28315427d",
+      "public_urls": []
     }
   },
   "last_run": {
