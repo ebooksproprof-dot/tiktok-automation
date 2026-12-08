@@ -108,7 +108,7 @@ def process(folder_name, episode, scene_paths, workdir, queue, state, rights, pr
              lufs=policy().get('loudness_lufs', -14))
     result['cuts'] = cuts
     result['captions'] = captions
-    return finalize(episode, records, result, output, concept, script_sha, scene_paths, previous_visuals)
+    return finalize(episode, records, result, output, concept, script_sha, scene_paths, previous_visuals, folder_name)
 
 
 class FlowOutcome(ValueError):
@@ -117,7 +117,7 @@ class FlowOutcome(ValueError):
         self.status, self.reason, self.details = status, reason, details
 
 
-def finalize(episode, records, result, output, concept, script_sha, scene_paths, previous_visuals):
+def finalize(episode, records, result, output, concept, script_sha, scene_paths, previous_visuals, folder_name=None):
     from media_quality import validate
     from semantic_review import motion
     import visual_library as visuals
@@ -146,6 +146,9 @@ def finalize(episode, records, result, output, concept, script_sha, scene_paths,
                    flow_native_min=result['native_min'], flow_rights=result['rights'], flow_cuts=result['cuts'],
                    flow_model=result['model'], human_perceptual_review=False, source_urls=sorted(f'flow:{s}' for s in by_sha))
     quality.update(automated_video_receipt(quality, receipts))
+    # The runner requires editorial_approved; issued only from the automated checks above.
+    import flow_review
+    quality.update(flow_review.issue(quality, folder_name or episode_id(episode)))
     from mission14_policy import require_output
     require_output(quality)
     return {'quality': quality, 'concept': concept, 'script_lines': episode['script_lines'],

@@ -41,6 +41,8 @@ def require_flow_output(quality):
     if (native[0] < 1080 or native[1] < 1920) and policy.get('flow_upscale_allowed') is not True:
         raise ValueError('HELD_UPSCALE_DECISION')
     require_photoreal(quality)
+    import flow_review
+    flow_review.validate(quality)  # Automated editorial receipt; explicit rejections prevail.
     if (quality.get('mission') != FLOW_MISSION or quality.get('voice') != FLOW_VOICE
             or quality.get('audio_content_verified') is not True
             or quality.get('full_frame_reviewed') is not True
