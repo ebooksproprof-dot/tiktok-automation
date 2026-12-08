@@ -211,7 +211,7 @@
     "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt": {
       "folder": "casasem-2026-12-07-microondas-limao",
       "status": "AWAITING_COMPLETE",
-      "checked_at": "2026-12-08T16:45:51.006840+00:00",
+      "checked_at": "2026-12-08T17:31:42.661305+00:00",
       "missing": [
         "episodio.txt: status ainda nao e completo"
       ]
@@ -450,15 +450,9 @@
     }
   },
   "last_run": {
-    "at": "2026-12-08T16:45:51.006840+00:00",
+    "at": "2026-12-08T17:31:42.661305+00:00",
     "status": "OK",
-    "queued": [
-      {
-        "folder": "casasem-2026-12-08-panela-queimada-v2",
-        "post_id": "casasem-2026-12-08-1",
-        "scheduled_at": "2026-12-08T18:00:00-03:00"
-      }
-    ],
+    "queued": [],
     "held": [],
     "rejected": [],
     "waiting": [
