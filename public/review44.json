@@ -1,15 +1,15 @@
 {
   "schema": "casasem-review-preview-4.4",
-  "generated_at": "2026-12-08T19:09:29.631535+00:00",
-  "expires_at": "2026-12-08T19:09:29.631535+00:00",
-  "queue_snapshot_sha256": "12749440201aca6a2caddaf144ec653ec52a8ba0e1d4ba8a36640ecd02f220c2",
-  "state_snapshot_sha256": "ef73bcd63c3132de78e500fcebdefac1c86689c482bd1203b0a5c01d8c0c58ee",
+  "generated_at": "2026-12-08T21:42:21.355230+00:00",
+  "expires_at": "2026-12-08T21:42:21.355230+00:00",
+  "queue_snapshot_sha256": "d83960d8feda4007789812a090487cb04e662e4db368642645d3ec2cf98417a2",
+  "state_snapshot_sha256": "3ddb983cc3d215258ff0a871dc21f62c72b5fcd91925f136ba9b39b814ebea21",
   "archived_history_sha256": "9404ed84ea61217ba3a1513c8c5ce427343f17512351d623f4db5a59c04b31da",
   "route": "buffer",
   "approved": false,
   "consented_at": null,
   "submitted": false,
-  "pending_count": 8,
+  "pending_count": 7,
   "selectable_count": 0,
   "items": [
     {
@@ -253,34 +253,8 @@
       "audit_notes": null,
       "approved": false,
       "consented_at": null
-    },
-    {
-      "id": "casasem-2026-12-08-2",
-      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-2-9b5b808843817e61.mp4",
-      "sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
-      "script_hash": "7f44643daa5d4ad36dead8a692441c7b81cb0ee07fed83b9fddb9a7402f048c8",
-      "post_snapshot_sha256": "44818e88c5a22676120c1e15714fb2a96d783737392a1880d7fcd87aecf09d71",
-      "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
-      "script_lines": [
-        "Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.",
-        "Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo.",
-        "Deixe ferver cinco minutos, espere amornar e a crosta sai fácil com esponja.",
-        "Olhe o fundo brilhando de novo! Salva pra não esquecer e segue pra mais dicas."
-      ],
-      "voice": "google-flow-veo",
-      "original_scheduled_at": "2026-12-08T18:00:00-03:00",
-      "proposed_scheduled_at": null,
-      "schedule_changed": false,
-      "selectable": false,
-      "blockers": [
-        "Já aprovado; requer tratamento separado, não reautorizar."
-      ],
-      "editorial_review": "PENDING",
-      "audit_notes": null,
-      "approved": false,
-      "consented_at": null
     }
   ],
   "notice": "Proposta somente. Selecionar/copiar não aprova nem agenda. Envie consentimento explícito no chat após assistir; hashes, revisão editorial e horários serão revalidados.",
-  "manifest_sha256": "87f8eacf6986ef4300f9b4deb45d3c1ea697d2dac540366cf1fcb8fb2ac48e75"
+  "manifest_sha256": "6041c8d69a95c8eb4e4c2acdf886b6f5e33a1e2de3b925d3b9ed7f8dc24eba2a"
 }
