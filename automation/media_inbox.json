@@ -3893,29 +3893,116 @@
       "bytes": 18245756,
       "acquired_at": 1796653319,
       "automatic_review_status": "REJECTED"
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "8945",
+      "url": "https://cdn.pixabay.com/video/2017/05/03/8945-215890476_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-8945/",
+      "author": "krzys16",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: krzys16 / Pixabay — https://pixabay.com/videos/id-8945/",
+      "category": "limpeza",
+      "query": "wiping countertop",
+      "selection_reason": "Provider tags: dough, pastry dough, folding, baker, hand, flour, rolling pin, pastry, baking, bakery, preparation, cooking, countertop, wooden board, handmade, food, recipe, layered dough, sheet dough, kitchen",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2017/05/03/8945-215890476_large.mp4",
+      "sha256": "8a0b36e4426dfec3e2c9e33ff1624f68b1ef97661c7afb210f2d7bfa835cfe2f",
+      "dhash": [
+        "0c1e06030303071c",
+        "1406060303030f0c",
+        "0c0692130303071c",
+        "64721a030303090c",
+        "9c9e0e071303090c"
+      ],
+      "crop_dhash": {
+        "full": [
+          "0c1e06030303071c",
+          "1406060303030f0c",
+          "0c0692130303071c",
+          "64721a030303090c",
+          "9c9e0e071303090c"
+        ],
+        "inner90": [
+          "0e1603030101031e",
+          "0606030301031b0e",
+          "0632b31b1303031e",
+          "62721b032103080c",
+          "9e9e07071313000c"
+        ],
+        "inner80": [
+          "1f07030101210307",
+          "070303010101111f",
+          "0733391111010107",
+          "f3731b0121030808",
+          "9f8f070313534008"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 32.44,
+      "bytes": 18271462,
+      "acquired_at": 1796715918
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796688684,
-    "acquired": 0,
+    "at": 1796715915,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 0,
-    "skipped_known": 0,
+    "download_attempts": 1,
+    "skipped_known": 1,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 0,
+    "skipped_semantic_nomination": 15,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "armario",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 7,
         "response_source": "live_api",
         "filters": {
-          "page": 2,
-          "raw_hits": 10,
-          "total_hits": 25,
-          "context_rejected": 10,
+          "page": 1,
+          "raw_hits": 15,
+          "total_hits": 30,
+          "context_rejected": 6,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 2,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 8,
+        "response_source": "live_api",
+        "filters": {
+          "page": 5,
+          "raw_hits": 15,
+          "total_hits": 117,
+          "context_rejected": 7,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3926,20 +4013,20 @@
         "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "cache",
+        "response_source": "live_api",
         "filters": {}
       },
       {
         "provider": "pixabay",
         "category": "lavanderia",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 1,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 119,
-          "context_rejected": 15,
+          "total_hits": 234,
+          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3955,15 +4042,15 @@
       },
       {
         "provider": "pixabay",
-        "category": "utensilios",
+        "category": "armario",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 1,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 453,
-          "context_rejected": 15,
+          "total_hits": 447,
+          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -3971,31 +4058,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 5,
-          "raw_hits": 15,
-          "total_hits": 338,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
+        "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
@@ -4004,14 +4067,14 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "storage hangers",
-      "washing clothesline",
-      "organizing plates",
-      "organizing towels"
+      "wiping countertop",
+      "clothes",
+      "drying clothesline",
+      "organizing clothes"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 92,
+    "unreviewed_media_count": 93,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
