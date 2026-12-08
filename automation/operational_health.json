@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "at": "2026-12-08T16:53:52.445113+00:00",
+  "at": "2026-12-08T16:59:09.434021+00:00",
   "stock": {
     "ready": 1,
     "held_uncertain": 0,
@@ -41,6 +41,20 @@
         "PHOTOREAL_SOURCE_REVIEW_REQUIRED": 1,
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
       }
+    },
+    "NO_APPROVED_PRODUCTION_OUTPUT": {
+      "code": "NO_APPROVED_PRODUCTION_OUTPUT",
+      "details": {
+        "status": "NO_VALID_OUTPUT",
+        "created": 0,
+        "ready_before": 1,
+        "ready_after": 1,
+        "target": 4,
+        "source": "licensed_stock_fallback",
+        "new_generative_ai_calls": 0,
+        "paid_services_enabled": false,
+        "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
+      }
     }
   },
   "historical_similar_scripts": 20,
@@ -51,7 +65,7 @@
   "incidents": {
     "STOCK_BELOW_TARGET": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 504,
+      "occurrences": 505,
       "code": "STOCK_BELOW_TARGET",
       "details": {
         "ready": 1,
@@ -59,7 +73,7 @@
         "held_uncertain": 0
       },
       "active": true,
-      "last_seen": "2026-12-08T16:53:52.445113+00:00"
+      "last_seen": "2026-12-08T16:59:09.434021+00:00"
     },
     "SIMILAR_FUTURE_CONTENT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
@@ -81,7 +95,7 @@
     },
     "PRODUCTION_SOURCE_HOLDS": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 504,
+      "occurrences": 505,
       "code": "PRODUCTION_SOURCE_HOLDS",
       "details": {
         "SOURCE_FROZEN_OR_UNDECODABLE": 25,
@@ -92,25 +106,25 @@
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
       },
       "active": true,
-      "last_seen": "2026-12-08T16:53:52.445113+00:00"
+      "last_seen": "2026-12-08T16:59:09.434021+00:00"
     },
     "NO_APPROVED_PRODUCTION_OUTPUT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 384,
+      "occurrences": 385,
       "code": "NO_APPROVED_PRODUCTION_OUTPUT",
       "details": {
         "status": "NO_VALID_OUTPUT",
         "created": 0,
-        "ready_before": 0,
-        "ready_after": 0,
+        "ready_before": 1,
+        "ready_after": 1,
         "target": 4,
         "source": "licensed_stock_fallback",
         "new_generative_ai_calls": 0,
         "paid_services_enabled": false,
         "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
       },
-      "active": false,
-      "last_seen": "2026-12-08T14:44:50.684279+00:00",
+      "active": true,
+      "last_seen": "2026-12-08T16:59:09.434021+00:00",
       "resolved_at": "2026-12-08T16:51:11.042984+00:00"
     },
     "WAN_FREE_QUOTA_WAIT": {

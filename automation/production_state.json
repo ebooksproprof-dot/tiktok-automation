@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:17:38.745058+00:00",
+        "reviewed_at": "2026-12-08T16:58:44.359821+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:17:30.957593+00:00",
+        "reviewed_at": "2026-12-08T16:58:35.533745+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8953,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:17:53.440584+00:00",
+        "reviewed_at": "2026-12-08T16:58:59.335022+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9091,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:18:01.693092+00:00",
+        "reviewed_at": "2026-12-08T16:59:08.359168+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:17:23.912582+00:00",
+        "reviewed_at": "2026-12-08T16:58:27.426124+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9659,7 +9659,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-08T08:17:18.477801+00:00",
+        "reviewed_at": "2026-12-08T16:58:21.055731+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -10160,9 +10160,15 @@
     }
   },
   "last_run": {
-    "status": "REVIEWED_PHOTOREAL_EPISODE_QUEUED",
-    "created": 1,
-    "publication_confirmed": false
+    "status": "NO_VALID_OUTPUT",
+    "created": 0,
+    "ready_before": 1,
+    "ready_after": 1,
+    "target": 4,
+    "source": "licensed_stock_fallback",
+    "new_generative_ai_calls": 0,
+    "paid_services_enabled": false,
+    "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
   },
   "refill_events": {
     "casasem-2026-11-07-1": {
