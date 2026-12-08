@@ -87,6 +87,10 @@ def require_schedule(post, queue, state):
     for key,p in merged.items():
         if key==post.get('id') or not p.get('scheduled_at'):continue
         if p.get('status')=='CANCELLED_EDITORIAL' and p.get('buffer_status')=='deleted':continue
+        # A superseded entry no provider ever received holds no slot (same rule as the
+        # runner, daily coverage and choose_slot); its replacement must not clash with it.
+        from flow_supersede import is_superseded
+        if is_superseded(p,state):continue
         reservations.append(stamp(p['scheduled_at']))
     when=stamp(post['scheduled_at'])
     if not allowed_slot(when,reservations):

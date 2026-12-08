@@ -71,7 +71,7 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 | Monitoramento | `operational_health.py` → `operational_health.json`, `operational_audit.py`, `notify_failure.py` |
 
 Workflows (`.github/workflows/`): `flow-ingest.yml` (Flow, a cada 3 h), `casasemesforco-daily.yml` (produção de reserva),
-`video-stock.yml` (monitor de estoque), `tiktok-online-runner.yml` (Buffer),
+`video-stock.yml` (monitor de estoque), `tiktok-online-runner.yml` (Buffer), `publish-watch.yml` (a cada 20 min acorda o runner quando há envio/remarcação/verificação devida),
 `acquire-media.yml` (Pixabay/Wikimedia/Pexels), `mission16-wan.yml` (1 cena Wan/execução),
 `mission15-approve-identity.yml` (aprovação de voz pelo dono) →
 `reviewed-photoreal-episode.yml` (revalida e enfileira) → `tiktok-online-runner.yml`.

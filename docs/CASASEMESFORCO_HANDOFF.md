@@ -60,6 +60,21 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.5 Publicação perdida de 08/12 18:00 — causas e correções (08/12/2026)
+
+- **Cadência**: `mission14_policy.require_schedule` (chamado em `buffer_runner.submit`) contava como reserva o
+  `casasem-2026-12-08-1` substituído, no mesmo horário 18:00 do substituto `casasem-2026-12-08-2`, então o espaçamento
+  era 0 h e o runner #1158 falhou com `MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED`. Agora a validação ignora
+  entradas `is_superseded` (nunca recebidas pelo provedor), como runner, cobertura e `choose_slot` já faziam. A regra
+  em si (≤3/7 dias, ≥48 h) não mudou; um ID substituído que esteja em `state.json` continua contando.
+- **Gatilho**: os crons do runner chegam com horas de atraso ou nem rodam (08/12: nada entre 16:06 e 18:00 BRT).
+  Novo `publish-watch.yml` (a cada 20 min, só stdlib, sem segredos de publicação) roda `publish_watch.py`, que
+  dispara `tiktok-online-runner.yml` apenas quando há post dentro da janela de envio (5 min..52 h antes do slot), slot
+  perdido antes de qualquer envio (o runner remarca via `slot_recovery`) ou verificação pública pendente após o horário.
+  Não dispara se o runner estiver na fila/rodando ou tiver começado há <25 min. O Buffer recebe `dueAt=scheduled_at`
+  (sempre 10h/18h BRT via `choose_slot`); nada é publicado atrasado.
+- Testes: `tests/test_publication_timing.py`.
+
 ## 0.4 Recibo editorial do Flow, substituição e reagendamento — 08/12/2026 (pedido do dono, "opção 2")
 
 - **Recibo editorial automático (PR #28)**: `flow_review.py`. A ingestão emite `flow_editorial_review`
