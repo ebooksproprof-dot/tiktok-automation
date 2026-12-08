@@ -3960,38 +3960,14 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796740973,
+    "at": 1796757471,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
-    "skipped_known": 3,
+    "skipped_known": 0,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 10,
+    "skipped_semantic_nomination": 42,
     "diagnostics": [
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 2,
-          "raw_hits": 15,
-          "total_hits": 39,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
       {
         "provider": "pixabay",
         "category": "lavanderia",
@@ -4001,7 +3977,7 @@
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 267,
+          "total_hits": 500,
           "context_rejected": 13,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4018,15 +3994,15 @@
       },
       {
         "provider": "pixabay",
-        "category": "organizacao",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 5,
+        "eligible_candidates": 15,
         "response_source": "live_api",
         "filters": {
-          "page": 4,
+          "page": 5,
           "raw_hits": 15,
-          "total_hits": 67,
-          "context_rejected": 10,
+          "total_hits": 500,
+          "context_rejected": 0,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -4034,7 +4010,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "organizacao",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -4042,15 +4018,15 @@
       },
       {
         "provider": "pixabay",
-        "category": "armario",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 8,
+        "eligible_candidates": 15,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 189,
-          "context_rejected": 7,
+          "total_hits": 500,
+          "context_rejected": 0,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -4058,19 +4034,43 @@
       },
       {
         "provider": "wikimedia",
-        "category": "armario",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 12,
+        "response_source": "live_api",
+        "filters": {
+          "page": 5,
+          "raw_hits": 15,
+          "total_hits": 111,
+          "context_rejected": 3,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
         "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "arranging towels",
-      "washing clothes",
-      "basket",
-      "storage clothes"
+      "drying clothes",
+      "window",
+      "wiping window",
+      "mirror"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
