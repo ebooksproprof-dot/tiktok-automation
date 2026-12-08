@@ -1,15 +1,15 @@
 {
   "schema": "casasem-review-preview-4.4",
-  "generated_at": "2026-12-08T14:39:27.653979+00:00",
-  "expires_at": "2026-12-08T14:39:27.653979+00:00",
-  "queue_snapshot_sha256": "37a57d4ab9e311b72da61ae28f21df16a2f70a04ed1459426fd7c492250eaaa8",
+  "generated_at": "2026-12-08T16:51:11.113174+00:00",
+  "expires_at": "2026-12-08T16:51:11.113174+00:00",
+  "queue_snapshot_sha256": "0a9989d623b71eac116913e572faccea82734f53413634be0744bbd3626528f9",
   "state_snapshot_sha256": "9136c8c21f1b128a0ee9e9f78eb17761a7a2e0a60632e64aadb029f28bd2a3ad",
   "archived_history_sha256": "9404ed84ea61217ba3a1513c8c5ce427343f17512351d623f4db5a59c04b31da",
   "route": "buffer",
   "approved": false,
   "consented_at": null,
   "submitted": false,
-  "pending_count": 6,
+  "pending_count": 7,
   "selectable_count": 0,
   "items": [
     {
@@ -226,8 +226,34 @@
       },
       "approved": false,
       "consented_at": null
+    },
+    {
+      "id": "casasem-2026-12-08-1",
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-1-0804ab67f7b35422.mp4",
+      "sha256": "0804ab67f7b35422dc034cddeb60fe5a27e2ccd31f2c22c4d3d893f8ab22f8f1",
+      "script_hash": "7f44643daa5d4ad36dead8a692441c7b81cb0ee07fed83b9fddb9a7402f048c8",
+      "post_snapshot_sha256": "e912d66b29869c53e48070fbdb09e2835e4b9db62bcc2abe3482588f1a3b53a2",
+      "title": "Panela queimada não precisa ir pro lixo! Água, bicarbonato e cinco minutinhos no fogo. Você já tentou esse truque? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
+      "script_lines": [
+        "Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.",
+        "Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo.",
+        "Deixe ferver cinco minutos, espere amornar e a crosta sai fácil com esponja.",
+        "Olhe o fundo brilhando de novo! Salva pra não esquecer e segue pra mais dicas."
+      ],
+      "voice": "google-flow-veo",
+      "original_scheduled_at": "2026-12-08T18:00:00-03:00",
+      "proposed_scheduled_at": null,
+      "schedule_changed": false,
+      "selectable": false,
+      "blockers": [
+        "Já aprovado; requer tratamento separado, não reautorizar."
+      ],
+      "editorial_review": "PENDING",
+      "audit_notes": null,
+      "approved": false,
+      "consented_at": null
     }
   ],
   "notice": "Proposta somente. Selecionar/copiar não aprova nem agenda. Envie consentimento explícito no chat após assistir; hashes, revisão editorial e horários serão revalidados.",
-  "manifest_sha256": "41802f26eca598c249355da5a7c21d7ca6294f2273569836610c349274520107"
+  "manifest_sha256": "65f9b3d170fd12940201bd33f6c80645f1154fdfcadc1926ffbe5678ffb59d74"
 }
