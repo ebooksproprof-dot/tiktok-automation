@@ -211,7 +211,7 @@
     "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt": {
       "folder": "casasem-2026-12-07-microondas-limao",
       "status": "AWAITING_COMPLETE",
-      "checked_at": "2026-12-08T17:31:42.661305+00:00",
+      "checked_at": "2026-12-08T17:40:55.310399+00:00",
       "missing": [
         "episodio.txt: status ainda nao e completo"
       ]
@@ -219,11 +219,223 @@
     "1SabKPS1aIYYVEA5jKV-XZzSQZbJF8KAm": {
       "folder": "casasem-2026-12-08-panela-queimada-v2",
       "drive_folder_id": "1SabKPS1aIYYVEA5jKV-XZzSQZbJF8KAm",
-      "status": "SUPERSEDED",
-      "superseded_post_id": "casasem-2026-12-08-1",
-      "superseded_at": "2026-12-08T17:31:39.110395+00:00",
-      "reason": "Pedido do dono 08/12/2026: enfileirado sem recibo editorial; pasta casasem-2026-12-08-panela-queimada-v2 sera reprocessada do zero",
-      "reprocess_when_in_entrada": true,
+      "checked_at": "2026-12-08T17:40:55.310399+00:00",
+      "drive_files": {
+        "episodio.txt": {
+          "id": "1_u3Ql2AjvkuG6ADnNOBSBkgnWKlKewTY",
+          "md5": "1d4948625af75cd26f28c398ecf3c47c"
+        }
+      },
+      "scene_sources": [
+        {
+          "scene": 1,
+          "source": "folder",
+          "drive_file_id": "1LnPeeusEiFgxIcGJBMmjETdrAwzyNzV9",
+          "name": "cena1.mp4",
+          "md5": "3f16d882f3f39b3d2399e439364a5a4e"
+        },
+        {
+          "scene": 2,
+          "source": "folder",
+          "drive_file_id": "1brb_OOw8sVkG3w5xr-yl_5p36No4AQO1",
+          "name": "cena2.mp4",
+          "md5": "848484b0fe6ce3ff11d1750b3ca83ea9"
+        },
+        {
+          "scene": 3,
+          "source": "folder",
+          "drive_file_id": "1kOLpdlppCZ_ijeclRLU9g3751g5MHFf2",
+          "name": "cena3.mp4",
+          "md5": "0f8d9996e43be74fb38552ef84d674f0"
+        },
+        {
+          "scene": 4,
+          "source": "folder",
+          "drive_file_id": "1GOejK8r9jWOHYeWJz71F2rlPZavdjG3q",
+          "name": "cena4.mp4",
+          "md5": "007f057f39996e93ca596a5d48a9b674"
+        }
+      ],
+      "episodio_txt_sha256": "e42fa4e294f1832a50a5175727869b9b5b6f5ed15544647891f7d6c5622b0e7e",
+      "status": "QUEUED",
+      "post_id": "casasem-2026-12-08-2",
+      "scheduled_at": "2026-12-08T18:00:00-03:00",
+      "video_sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
+      "scenes": [
+        {
+          "scene": 1,
+          "sha256": "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+          "bytes": 2146925,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -22.2,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, filmed handheld in a real, lived-in Brazilian home kitchen with white tiles and a gas stove. Close-up of a stainless steel cooking pot with a thick black burnt crust stuck to the bottom; a person's hand tilts the pot toward the camera to show the burnt bottom, camera moves slightly closer. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of burnt food, water and foam. Soft natural morning light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No faces, no one on screen speaking, no on-screen text, no captions, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. She says in Brazilian Portuguese: \"Panela queimada assim? Não joga fora: isso aqui resolve sem esfregar até cansar.\" Audio: the narrator's voice clearly in front, subtle ambient kitchen sound underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 0.9230769230769231,
+            "word_precision": 0.9230769230769231,
+            "language": "pt",
+            "language_probability": 0.9988962411880493,
+            "reasons": [],
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": [
+                  "assim"
+                ],
+                "recognized": [
+                  "sim"
+                ]
+              }
+            ]
+          },
+          "transcript": "Panela queimada, sim, não joga fora. Isso aqui resolve sem esfregar até cansar."
+        },
+        {
+          "scene": 2,
+          "sha256": "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+          "bytes": 2443466,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -22.2,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, filmed handheld in a real, lived-in Brazilian home kitchen with beige countertop and a gas stove. A person's hands pour tap water into a stainless steel pot with a burnt black bottom until the bottom is covered, then add two spoons of white baking soda powder from a plain unlabeled glass jar, and place the pot on the gas burner. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of water, powder and burnt residue. Soft natural afternoon light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No faces, no one on screen speaking, no on-screen text, no captions, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. She says in Brazilian Portuguese: \"Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo.\" Audio: the narrator's voice clearly in front, subtle sound of pouring water underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 1.0,
+            "word_precision": 1.0,
+            "language": "pt",
+            "language_probability": 0.9981852173805237,
+            "reasons": [],
+            "mismatches": []
+          },
+          "transcript": "Cubra o fundo com água, coloque duas colheres de bicarbonato e leve ao fogo."
+        },
+        {
+          "scene": 3,
+          "sha256": "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+          "bytes": 5332142,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -21.9,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, filmed handheld in a real, lived-in Brazilian home kitchen sink area with green tiles. From the very first frame, a person's hand holding a yellow and green kitchen sponge is actively scrubbing inside a stainless steel pot in continuous circular motions; the loosened black burnt crust lifts off in flakes with each pass and the shiny clean metal bottom becomes more visible second by second. Constant movement throughout the whole clip, no static moments. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of soapy water, foam and burnt residue. Warm natural light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No faces, no one on screen speaking, no on-screen text, no captions, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. She says in Brazilian Portuguese: \"Deixe ferver cinco minutos, espere amornar e a crosta sai fácil com esponja.\" Audio: the narrator's voice clearly in front, subtle sound of sponge scrubbing underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [
+              "RES"
+            ],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 0.9230769230769231,
+            "word_precision": 0.9230769230769231,
+            "language": "pt",
+            "language_probability": 0.9952763319015503,
+            "reasons": [],
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": [
+                  "cinco"
+                ],
+                "recognized": [
+                  "5"
+                ]
+              }
+            ]
+          },
+          "transcript": "Deixe ferver 5 minutos, espere amornar e a crosta sai fácil com esponja."
+        },
+        {
+          "scene": 4,
+          "sha256": "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd",
+          "bytes": 2652229,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -22.3,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, one single continuous shot with no cuts and no transitions, the first second is silent ambient sound only, filmed handheld in a real, lived-in Brazilian home kitchen with a window and light wood cabinets. A clean, shiny, empty stainless steel pot rests on a folded kitchen towel on the counter next to the sink. During the whole clip, one adult hand with five normal fingers stays clearly visible holding the pot handle and slowly turns the pot around on the towel, then tilts it toward the camera so the spotless shiny bottom reflects the sunlight, while the camera gently pushes in. The hand keeps moving the entire time, no static moments. No steam, no spoon, no other objects entering the frame. Close-up on hands and objects, natural realistic movements, real-world physics, believable metal reflections and droplets of water. Bright natural late-morning sunlight through the window, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No faces, no one on screen speaking, no on-screen text, no captions, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. After a one-second silent pause at the start, she says in Brazilian Portuguese: \"Olha o fundo brilhando de novo! Salva pra nao esquecer e segue pra mais dicas.\" Audio: the narrator's voice clearly in front, subtle ambient kitchen sound underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 1.0,
+            "word_precision": 1.0,
+            "language": "pt",
+            "language_probability": 0.999505877494812,
+            "reasons": [],
+            "mismatches": []
+          },
+          "transcript": "Olhe o fundo brilhando de novo. Salva pra não esquecer e segue pra mais dicas."
+        }
+      ],
+      "rights": {
+        "status": "VERIFIED",
+        "evidence_sha256": "12a935b27940b9442816029abb497e062554927c9107f79cdb3e49080e81a7a5",
+        "commercial_basis": "owner_confirmation",
+        "retrieved_at": "2026-12-01T18:31:40.207003+00:00",
+        "pages": {
+          "flow_help_get_started": "https://support.google.com/flow/answer/16353333?hl=en",
+          "flow_faq": "https://labs.google/fx/tools/flow/faq",
+          "google_terms": "https://policies.google.com/terms?hl=en",
+          "generative_ai_additional_terms": "https://policies.google.com/terms/generative-ai?hl=en",
+          "generative_ai_prohibited_use": "https://policies.google.com/terms/generative-ai/use-policy?hl=en"
+        },
+        "scene_sha256": [
+          "a8359be9eb7ce9e5bb64edaeeaf96da255756a8b2240f08a530ca54be7d94f1d",
+          "51ee79f91f6a3aa6c770167837bdd9debeabd35ffdd3c5655e987760879bc939",
+          "c77eb7051a52732fd8130dd52a8390688eab2acf337024b1a2616e132fd863b5",
+          "dc7901d88de47bf4ff9ac71e9a0878d080757dbbb1d75be327ab2dfbd0631edd"
+        ],
+        "missing": []
+      },
+      "native_min": [
+        720,
+        1280
+      ],
+      "cuts": [
+        [
+          0.0,
+          7.829
+        ],
+        [
+          0.0,
+          7.295
+        ],
+        [
+          0.0,
+          7.48
+        ],
+        [
+          0.0,
+          7.396
+        ]
+      ],
+      "publication_confirmed": false,
+      "scene_file_moves": {},
+      "drive_move": {
+        "moved": true,
+        "parents": [
+          "1WJL32_h8TVIXszjwv5zDCEnsF9pyncoA"
+        ]
+      },
+      "drive_moved": true,
       "superseded_history": [
         {
           "folder": "casasem-2026-12-08-panela-queimada-v2",
@@ -450,9 +662,15 @@
     }
   },
   "last_run": {
-    "at": "2026-12-08T17:31:42.661305+00:00",
+    "at": "2026-12-08T17:40:55.310399+00:00",
     "status": "OK",
-    "queued": [],
+    "queued": [
+      {
+        "folder": "casasem-2026-12-08-panela-queimada-v2",
+        "post_id": "casasem-2026-12-08-2",
+        "scheduled_at": "2026-12-08T18:00:00-03:00"
+      }
+    ],
     "held": [],
     "rejected": [],
     "waiting": [
