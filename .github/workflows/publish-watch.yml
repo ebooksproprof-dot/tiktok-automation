@@ -1,0 +1,31 @@
+name: CasaSemEsforco Publication Watch
+# Scheduled runs of the full runner arrive hours late or not at all (2026-12-08: no run
+# between 16:06 and the 18:00 BRT slot). This cheap watcher (stdlib only, ~30 s) dispatches
+# tiktok-online-runner.yml only when an episode is inside the submission window, missed its
+# slot before any provider write, or awaits public verification. It never publishes, never
+# changes a schedule and never bypasses the runner's approval, rights or cadence gates.
+on:
+  schedule:
+    - cron: '3,23,43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: casasemesforco-publication-watch
+  cancel-in-progress: true
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dispatch the publication runner when work is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd automation && python publish_watch.py
