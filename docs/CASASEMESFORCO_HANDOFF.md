@@ -60,6 +60,32 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.6 Erro do Buffer em `casasem-2026-12-08-2` — tratamento automático (09/12/2026)
+
+- Fato: o Buffer terminou o post `6b1879b9d03b47c28315427d` com status `error` ("The media for this post hit some
+  delays while processing..."). Nada saiu no TikTok. `state.json` ficou `SCHEDULED` porque ninguém leu o Buffer depois
+  das 10:00: o vigia agendado rodou uma vez em 17 h. O dono remarcou o mesmo post à mão para 09/12 18:00 BRT.
+- `buffer_retry.py` + `buffer_runner.py`:
+  1. `error` lido do Buffer vira `BUFFER_ERROR`, com `buffer_error` (mensagem), contagem e histórico.
+     Antes virava `FAILED`, sem mensagem.
+  2. Reagendamento **no mesmo post do Buffer** (`editPost`, nunca `createPost`) para o próximo slot de `choose_slot`
+     (10h/18h, ≤3/7 dias, ≥48 h), com no máximo `MAX_RETRIES=2` remarcações. Depois disso, o status vira
+     `BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED` com o motivo. A intenção `RETRY_UNKNOWN` é gravada antes da escrita
+     e reconciliada pelo ID.
+  3. `prepare` recusa um segundo post para o mesmo episódio (mesmo `sha256` ou `script_sha256`) com
+     `BUFFER_POST_ALREADY_EXISTS_FOR_EPISODE`.
+  4. Remarcação feita no próprio Buffer é adotada só se for um slot preferido futuro que passe na cadência.
+     Ela é registrada em `schedule_history` e conta como uma tentativa. Fora disso, continua
+     `BLOCKED_SCHEDULE_MISMATCH` com `schedule_mismatch_reason`.
+- **Não verificado**: o formato exato da mutação `editPost` e do campo `error { message }`. A documentação da API não é
+  acessível da sessão de desenvolvimento, e a introspecção está desligada. Se o Buffer recusar o documento na
+  validação (nada é executado), o post fica `BLOCKED_BUFFER_RESCHEDULE_REJECTED`, sem reenvio. Se o campo de erro não
+  existir, a mensagem fica `BUFFER_ERROR_MESSAGE_UNAVAILABLE` e o runner deixa de consultá-lo.
+- Acompanhamento: `publish_watch.py` espera dentro do próprio job até o próximo momento relevante (slot + 10 min,
+  releitura a cada 30 min, no máximo 5 h por espera) e redispara a si mesmo. O runner dispara o vigia ao terminar,
+  e o cron fica só como partida de reserva.
+- Testes: `tests/test_buffer_errors.py`.
+
 ## 0.5 Publicação perdida de 08/12 18:00 — causas e correções (08/12/2026)
 
 - **Cadência**: `mission14_policy.require_schedule` (chamado em `buffer_runner.submit`) contava como reserva o

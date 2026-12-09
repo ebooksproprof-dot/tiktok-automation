@@ -125,18 +125,23 @@ class PublicationWatch(unittest.TestCase):
             return {'workflow_runs': list(runs)} if method == 'GET' else {}
         with patch.object(publish_watch, 'due_work', return_value=[{'reason': 'SUBMIT_BEFORE_SLOT'}]), \
                 patch.dict('os.environ', {'GH_TOKEN': 'fixture'}):
-            self.assertTrue(publish_watch.main(self.NOW, api=api)['dispatched'])
+            self.assertTrue(publish_watch.main(self.NOW, api=api, sleep=self.fail)['dispatched'])
             self.assertEqual(calls[-1], ('POST', 'actions/workflows/tiktok-online-runner.yml/dispatches', {'ref': 'main'}))
             for runs, reason in (([{'status': 'in_progress', 'created_at': '2026-12-08T18:00:00Z'}], 'RUNNER_ALREADY_QUEUED_OR_RUNNING'),
                                  ([{'status': 'completed', 'created_at': '2026-12-08T19:20:00Z'}], 'RUNNER_STARTED_RECENTLY')):
                 calls.clear()
-                result = publish_watch.main(self.NOW, api=lambda *a, runs=runs, **k: api(*a, runs=runs, **k))
+                waits = []
+                result = publish_watch.main(self.NOW, api=lambda *a, runs=runs, **k: api(*a, runs=runs, **k),
+                                            sleep=waits.append)
                 self.assertEqual((result['dispatched'], result['skipped']), (False, reason))
-                self.assertNotIn('POST', [c[0] for c in calls])
+                self.assertEqual(waits, [publish_watch.QUIET.total_seconds()])  # Looks again later.
+                self.assertEqual([c[1] for c in calls if c[0] == 'POST'],
+                                 ['actions/workflows/publish-watch.yml/dispatches'])  # Never the runner.
         calls.clear()
-        with patch.object(publish_watch, 'due_work', return_value=[]):
-            self.assertFalse(publish_watch.main(self.NOW, api=api)['dispatched'])
-        self.assertEqual(calls, [])  # No due work: not even an API read.
+        with patch.object(publish_watch, 'due_work', return_value=[]), \
+                patch.object(publish_watch, 'next_wake', return_value=None):
+            self.assertFalse(publish_watch.main(self.NOW, api=api, sleep=self.fail)['dispatched'])
+        self.assertEqual(calls, [])  # Nothing due or pending: not even an API read, and no wait.
 
     def test_watch_workflow_is_frequent_cheap_and_has_no_publishing_secret(self):
         text = (ROOT/'.github/workflows/publish-watch.yml').read_text()

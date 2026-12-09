@@ -152,6 +152,10 @@ def prepare(post, state, channel_id):
         raise ValueError("Missing media fingerprint")
     if post.get("id") in state["posts"] or any(p.get("sha256") == sha for p in state["posts"].values()):
         raise ValueError("Media already submitted through a provider")
+    from buffer_retry import existing_buffer_post
+    existing = existing_buffer_post(post, state)
+    if existing:  # Reuse the episode's Buffer post (reschedule it); never create a second one.
+        raise ValueError("BUFFER_POST_ALREADY_EXISTS_FOR_EPISODE:" + existing)
     if post.get("public_url") or post.get("metricool_post_id"):
         raise ValueError("Post already submitted through Metricool")
     when = common.parse_time(post.get("scheduled_at"))
@@ -247,7 +251,9 @@ def record_remote(entry, remote, channel_id):
                      publicly_available_post_id=[match[1]],
                      verification_source="Buffer API sent + automatic + exact-account externalLink")
     elif status == "error":
-        entry["status"] = "FAILED"
+        # Recorded with the provider message by the caller (buffer_retry.record_error);
+        # the post is then rescheduled in place, never recreated.
+        entry["status"] = "BUFFER_ERROR"
     elif status in ("scheduled", "sending"):
         entry["status"] = status.upper()
         scheduled = common.parse_time(entry.get("scheduled_at"))
@@ -373,6 +379,8 @@ def main(check_only=False):
         queue = common.load_json(common.QUEUE_PATH, {"posts": []}) if not check_only else {"posts": []}
         pending = pending_reconciliation(state)
         cancellations = cancellable_editorial_rejections(queue, state) if not check_only else []
+        from buffer_retry import retryable
+        retries = retryable(state) if not check_only else []
         eligible = 0
         invalid = 0
         from flow_supersede import is_superseded
@@ -394,12 +402,13 @@ def main(check_only=False):
                         invalid += 1
                         print(f"::warning::{post.get('id', 'missing-id')}: {exc}")
                 continue
-        if not check_only and not pending and not eligible and not cancellations:
+        if not check_only and not pending and not eligible and not cancellations and not retries:
             print("Buffer: no due reconciliation or eligible submission; 0 API calls")
             blocked = invalid + unresolved_count(state)
             return 2 if blocked else 0
         client = Client(state)
-        required = 5 if check_only else bool(pending) + 2 * len(cancellations) + (2 + 2 * min(eligible, max_new) if eligible else 0)
+        required = 5 if check_only else (bool(pending) + 2 * len(cancellations) + 4 * len(retries)
+                                         + (2 + 2 * min(eligible, max_new) if eligible else 0))
         # Publishing reserves the full cycle; read-only reconciliation needs no channel query.
         client.check_budget(required=required)
         if check_only or eligible:
@@ -436,8 +445,36 @@ def main(check_only=False):
             selections = [f'p{i}: post(input: {{id: {json.dumps(p["buffer_post_id"])}}}) {{ {POST_FIELDS} }}'
                           for i, p in enumerate(pending)]
             response = client.call("query { " + " ".join(selections) + " }", {})
+            import buffer_retry
+            keys = {id(e): k for k, e in state['posts'].items()}
             for i, entry in enumerate(pending):
-                record_remote(entry, response[f"p{i}"], channel_id)
+                remote = response[f"p{i}"]
+                was_error = entry.get('buffer_status') == 'error'
+                if entry.get('status') == 'RETRY_UNKNOWN':
+                    buffer_retry.finish(entry, remote, channel_id, record_remote)
+                else:
+                    record_remote(entry, remote, channel_id)
+                if remote.get('status') == 'error' and not was_error:
+                    buffer_retry.record_error(entry, buffer_retry.error_message(client, entry['buffer_post_id'], state),
+                                              common.utc_now())
+                elif entry.get('status') == 'BLOCKED_SCHEDULE_MISMATCH' and remote.get('status') == 'scheduled':
+                    if buffer_retry.adopt_remote_schedule(entry, keys[id(entry)], common.parse_time(remote.get('dueAt')),
+                                                          queue, state, common.utc_now()):
+                        message = buffer_retry.error_message(client, entry['buffer_post_id'], state)
+                        if message not in buffer_retry.UNAVAILABLE:
+                            buffer_retry.note_external_retry(entry, message, common.utc_now())
+            common.save_json(common.STATE_PATH, state)
+        if not check_only:
+            import buffer_retry
+            for key in [k for k, e in state['posts'].items() if any(e is r for r in buffer_retry.retryable(state))]:
+                post = next((p for p in queue['posts'] if p.get('id') == key), None)
+                try:
+                    outcome = buffer_retry.retry(client, state['posts'][key], post, queue, state, channel_id,
+                                                 common.utc_now(), common.checkpoint, verify_hosted, record_remote)
+                except buffer_quota.BudgetExceeded:
+                    outcome = 'BUFFER_ERROR (quota cooldown; retried by the next run)'
+                print(f"Buffer error handling for {key}: {outcome}")
+                common.save_json(common.STATE_PATH, state)
         candidates = []
         for post in queue["posts"]:
             if post.get("publication_provider") != "buffer":

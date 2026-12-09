@@ -4,6 +4,8 @@ name: CasaSemEsforco Publication Watch
 # tiktok-online-runner.yml only when an episode is inside the submission window, missed its
 # slot before any provider write, or awaits public verification. It never publishes, never
 # changes a schedule and never bypasses the runner's approval, rights or cadence gates.
+# Between events it waits in-job until the next slot (+10 min) and re-dispatches itself;
+# the runner dispatches it on completion. Cron below is only the fallback starter.
 on:
   schedule:
     - cron: '3,23,43 * * * *'
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 320 # Waits up to 5 h for the next slot, then re-dispatches itself.
     steps:
       - uses: actions/checkout@v4
         with:

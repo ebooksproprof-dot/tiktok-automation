@@ -66,7 +66,7 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 | Episódio revisado → fila | `reviewed_episode_stage.py`, `mission15_stage.register_output` |
 | **Google Flow (principal)** | `flow_ingest.py` (orquestra), `flow_drive.py`, `flow_episode.py`, `flow_validate.py`, `flow_asr.py`, `flow_assemble.py`, `flow_rights.py`, inventário `flow_inventory.json` |
 | Produção automática (reserva) | `autonomous_production.py`, `stock_runner.py`, `video_stock.py` |
-| Publicação | `buffer_runner.py` (rota ativa), `buffer_quota.py`, `tiktok_runner.py` (comum/legado) |
+| Publicação | `buffer_runner.py` (rota ativa), `buffer_retry.py` (erro do Buffer → remarca o mesmo post, limite de tentativas), `buffer_quota.py`, `publish_watch.py`, `tiktok_runner.py` (comum/legado) |
 | Estado durável (CAS via API GitHub) | `queue.json`, `state.json`, `production_state.json`, `video_stock.json`, `cloud_lease.py`, `persist_main.py` |
 | Monitoramento | `operational_health.py` → `operational_health.json`, `operational_audit.py`, `notify_failure.py` |
 
