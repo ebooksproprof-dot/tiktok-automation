@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30  # Slow Ubuntu mirrors once exceeded 15 min during apt (run 47128218128).
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install media validator before integration tests
@@ -75,7 +75,7 @@ jobs:
           fi
       - name: Retain pending review footage (not publication assets)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pending-media-review
           path: tmp/media-review/

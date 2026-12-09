@@ -60,6 +60,40 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.7 Varredura de falhas (09/12/2026, pedido do dono)
+
+Corrigido (cada item tem teste de regressão):
+1. **Mutação de remarcação = `editPost(input: EditPostInput!): PostActionPayload!`** (referência oficial do Buffer
+   indicada pelo dono). Substitui `updatePost`/`UpdatePostInput`. Argumentos inalterados. Teste:
+   `test_buffer_errors.test_reschedule_mutation_is_edit_post_with_edit_post_input`.
+2. **Cadência conta só publicações efetivas**: `mission14_policy.effective_publications` (só `publicly_verified is True`;
+   instante = `sent_at` ou horário agendado). Usado por `require_schedule` e por `choose_slot`. Tentativas,
+   `SCHEDULED`, `SUBMISSION_UNKNOWN`, `BUFFER_ERROR`, `RETRY_UNKNOWN`, `FAILED` e enviado-não-verificado não contam.
+   Mantidos (regras distintas, não alteradas): um post por slot e no máximo 2 por dia.
+   **Risco aberto ao dono**: um post agendado não conta até ser verificado. Com estoque, `choose_slot` pode marcar
+   dois posts no mesmo dia (10h e 18h) ou em dias seguidos, e o runner envia ao Buffer até 52 h antes. Se todos
+   saírem, as publicações efetivas podem ficar a menos de 48 h umas das outras ou passar de 3 em 7 dias. Testes:
+   `test_publication_timing.CadenceCountsOnlyEffectivePublications`.
+3. **Incidente ativo com `resolved_at`**: `operational_health.reconcile` gravava `resolved_at` ao resolver e, quando o
+   código voltava, só mudava `active` para true. Agora a reabertura move a resolução para `resolution_history` e grava
+   `reopened_at`. O arquivo atual se corrige na próxima execução (não editado à mão). `NO_APPROVED_PRODUCTION_OUTPUT`
+   continua ativo de verdade: `production_state.last_run.status = NO_VALID_OUTPUT`. Teste: `tests/test_health_reopen.py`.
+4. **`casasem-2026-10-21-1` "Schedule must be 5 minutes to 52 hours"**: não era o post real, que foi publicado e
+   verificado em 21/10 (`PUBLISH_COMPLETE`, `publicly_verified: true`, link no TikTok). O aviso vinha de um teste
+   (`test_buffer_recovery`) que usava esse ID como fixture. A suíte roda dentro do runner, e o `::warning::` impresso
+   virava anotação em toda execução. A fixture agora é sintética (`casasem-2099-01-01-9`), e a saída é capturada e
+   conferida no próprio teste. O outro aviso recorrente ("1 due videos lack approval") também vinha da etapa de testes
+   (`test_safety`) e foi corrigido igual. `tests/test_no_annotation_leaks.py` impede novos vazamentos.
+   Nada foi reagendado nem marcado como expirado: não havia post real para isso.
+5. **Actions em Node 20**: `checkout@v5`, `setup-python@v6`, `upload-artifact@v6`, `download-artifact@v7`, `cache@v5`
+   (todas `node24`). Teste: `tests/test_workflow_actions.py` (rejeita majors antigos).
+
+Diagnóstico sem correção (decisão do dono): seis episódios de outubro, ver relatório da sessão de 09/12. Nenhum tem
+caminho de recuperação do MP4 atual, porque nenhum cumpre `require_output`: voz Faber/Kokoro não aprovada, 17–21 s
+em vez de 30 s e nenhum recibo fotorrealista. Cinco já têm reprovação editorial explícita.
+`readiness.py` os lista como `EDITORIAL_REVIEW_REQUIRED, POST_ROUTE_NOT_ASSIGNED` porque não filtra `EDITORIALLY_REJECTED_*`.
+Isso é um defeito de rótulo e não foi alterado.
+
 ## 0.6 Erro do Buffer em `casasem-2026-12-08-2` — tratamento automático (09/12/2026)
 
 - Fato: o Buffer terminou o post `6b1879b9d03b47c28315427d` com status `error` ("The media for this post hit some
@@ -68,7 +102,7 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 - `buffer_retry.py` + `buffer_runner.py`:
   1. `error` lido do Buffer vira `BUFFER_ERROR`, com `buffer_error` (mensagem), contagem e histórico.
      Antes virava `FAILED`, sem mensagem.
-  2. Reagendamento **no mesmo post do Buffer** (`updatePost`, nunca `createPost`) para o próximo slot de `choose_slot`
+  2. Reagendamento **no mesmo post do Buffer** (`editPost`, nunca `createPost`) para o próximo slot de `choose_slot`
      (10h/18h, ≤3/7 dias, ≥48 h), com no máximo `MAX_RETRIES=2` remarcações. Depois disso, o status vira
      `BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED` com o motivo. A intenção `RETRY_UNKNOWN` é gravada antes da escrita
      e reconciliada pelo ID.
@@ -77,12 +111,12 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   4. Remarcação feita no próprio Buffer é adotada só se for um slot preferido futuro que passe na cadência.
      Ela é registrada em `schedule_history` e conta como uma tentativa. Fora disso, continua
      `BLOCKED_SCHEDULE_MISMATCH` com `schedule_mismatch_reason`.
-- **Mutação de remarcação (confirmada pelo dono na API real em 09/12, não na documentação, que só cobre `createPost`)**:
-  `allowedActions` do post lista `updatePost`/`updatePostSchedule`; `updatePost` com `{id, mode: "customScheduled",
-  dueAt}` (ISO 8601 com offset) remarcou o post. O runner envia exatamente esses argumentos pelo cliente autenticado
-  existente (`buffer_runner.Client`), seleciona só `__typename` e decide pelo **re-read** do post: precisa voltar
-  `scheduled` no `dueAt` novo. Documento recusado na validação → `BLOCKED_BUFFER_RESCHEDULE_REJECTED`. Ainda presumido:
-  o nome do tipo do input (`UpdatePostInput`, no padrão de `CreatePostInput`/`DeletePostInput`).
+- **Mutação de remarcação (referência oficial do Buffer, indicada pelo dono em 09/12)**:
+  `editPost(input: EditPostInput!): PostActionPayload!`. Não existem `updatePost`, `updatePostSchedule`,
+  `UpdatePostInput` nem `PostUpdateInput` (corrige a nota anterior, que usava `updatePost`). O runner envia
+  `{id, mode: "customScheduled", dueAt}` (ISO 8601 com offset) pelo cliente autenticado existente
+  (`buffer_runner.Client`), seleciona só `__typename` e decide pelo **re-read** do post: precisa voltar
+  `scheduled` no `dueAt` novo. Documento recusado na validação → `BLOCKED_BUFFER_RESCHEDULE_REJECTED`.
   O campo `error { message }` foi confirmado na execução #1168 (`buffer_api_capabilities.post_error_message=true`).
   O campo `error` continua com a mensagem antiga depois de remarcado; o que vale é `status`.
 - Acompanhamento: `publish_watch.py` espera dentro do próprio job até o próximo momento relevante (slot + 10 min,

@@ -19,10 +19,10 @@ jobs:
     env:
       ORT_DISABLE_TELEMETRY: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install free CPU renderer
@@ -54,7 +54,7 @@ jobs:
           git push origin HEAD:main
       - name: Retain proof and audiovisual output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: mission91-reviewed-proof
           path: |

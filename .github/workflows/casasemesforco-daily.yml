@@ -67,10 +67,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Check durable stock before installing review weights
@@ -101,7 +101,7 @@ jobs:
         run: bash automation/setup_chatterbox.sh
       - name: Cache pinned CPU review weights (under 2GB, no inference service)
         if: github.event_name != 'push' && steps.demand.outputs.needed == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: tmp/semantic-model-cache
           key: semantic-cpu-smolvlm-a7da5b986cb59-v1
@@ -174,7 +174,7 @@ jobs:
       - name: Recover exact approved proof artifact
         id: recovered
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.tests.outcome == 'success' && steps.staging.outcome == 'success' && steps.staging.outputs.run_id != '' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: requested-quality-proof
           run-id: ${{ steps.staging.outputs.run_id }}
@@ -224,7 +224,7 @@ jobs:
           python automation/persist_main.py
       - name: Retain requested proof for visual review
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: requested-quality-proof
           path: tmp/review-v3/
@@ -232,7 +232,7 @@ jobs:
           if-no-files-found: ignore
       - name: Retain automatic production evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: automatic-production-proof
           path: |

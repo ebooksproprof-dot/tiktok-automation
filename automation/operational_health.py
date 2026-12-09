@@ -129,6 +129,12 @@ def reconcile(old, snapshot, now):
     incidents=old.get('incidents', {})
     for code,entry in snapshot['active_incidents'].items():
         incident=incidents.setdefault(code, {'first_seen':now.isoformat(), 'occurrences':0})
+        if 'resolved_at' in incident:
+            # A code that comes back is reopened: an active incident never carries the
+            # resolution of an earlier episode (it stayed behind before 2026-12-09).
+            incident.setdefault('resolution_history', []).append(
+                {'resolved_at': incident.pop('resolved_at'), 'reopened_at': now.isoformat()})
+            incident['reopened_at'] = now.isoformat()
         incident.update(entry, active=True, last_seen=now.isoformat(), occurrences=incident['occurrences']+1)
     for code,entry in incidents.items():
         if code not in snapshot['active_incidents'] and entry.get('active'):

@@ -228,7 +228,9 @@ class PolicyTests(unittest.TestCase):
         state = {'posts': {str(i): {'scheduled_at': '2026-11-07T10:00:00-03:00',
                                     'status': 'SUBMISSION_UNKNOWN'} for i in (1, 2)}}
         _, chosen = production.choose_slot({'posts': []}, state, now)
-        self.assertEqual(chosen.date(), dt.date(2026, 11, 9))
+        # The day is full (two reservations); unverified attempts hold no 48 h cadence
+        # (owner, 2026-12-09), so the next free slot is the following morning.
+        self.assertEqual(chosen.date(), dt.date(2026, 11, 8))
         self.assertEqual(chosen.hour, 10)
 
     def test_a_scheduled_video_counts_as_stock_until_actual_publication(self):

@@ -54,10 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify AI30 no-charge controls
@@ -73,11 +73,11 @@ jobs:
       collection_status: ${{ steps.collect.outputs.collection_status }}
     steps:
       - name: Checkout tested licensed route without changing preserved A14B inventory
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
       - name: Prepare Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify offline publishing and budget guards
@@ -104,7 +104,7 @@ jobs:
           python automation/experimental81/wan104.py
       - name: Preserve partial generated files even on failure
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: wan104-generated-source-proof
           path: |
@@ -129,10 +129,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Test exact profile, shared quota and durable intent
@@ -153,7 +153,7 @@ jobs:
           python automation/experimental81/wan104.py --trial "${args[@]}"
       - name: Preserve partial responses and footage on failure
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: wan104-generated-source-proof
           path: |
@@ -174,10 +174,10 @@ jobs:
       ORT_DISABLE_TELEMETRY: '1'
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install existing CPU compositor and pf_dora
@@ -190,7 +190,7 @@ jobs:
         env:
           CHATTERBOX_REFERENCE_WAV_B64: ${{ secrets.CHATTERBOX_REFERENCE_WAV_B64 }}
         run: bash automation/setup_chatterbox.sh
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: tmp/semantic-model-cache
           key: semantic-cpu-smolvlm-a7da5b986cb59-v1
@@ -220,7 +220,7 @@ jobs:
           python automation/experimental81/wan104_finish.py "${args[@]}"
       - name: Keep rendering and review evidence independently of publication
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: wan104-reviewed-assembly
           # Sources/final MP4 live in Releases. Do not archive the 140MB voice

@@ -14,10 +14,11 @@ the post by hand. Rules implemented here:
 3. A schedule changed in Buffer outside the automation (e.g. the owner's manual retry) is
    adopted only if it is a preferred slot that passes the same cadence check; otherwise
    the post stays BLOCKED_SCHEDULE_MISMATCH for the owner.
-Reschedule mutation (owner, 2026-12-09, confirmed against the real API, not the public docs,
-which only cover createPost): the post's allowedActions list updatePost/updatePostSchedule,
-and updatePost with {id, mode: "customScheduled", dueAt: ISO 8601 with offset} rescheduled
-this post today. It goes through the existing authenticated buffer_runner.Client (same
+Reschedule mutation (owner, 2026-12-09, from the official Buffer GraphQL reference):
+"MUTATION editPost ( input : EditPostInput ! ) : PostActionPayload !". There is no updatePost,
+updatePostSchedule, UpdatePostInput or PostUpdateInput (this replaces the earlier updatePost
+note). The input carries {id, mode: "customScheduled", dueAt: ISO 8601 with offset}.
+It goes through the existing authenticated buffer_runner.Client (same
 https://api.buffer.com GraphQL endpoint as createPost). Only `__typename` is selected from
 the result, and success is decided by reading the post back (status scheduled at the new
 dueAt), never by the mutation response alone. If Buffer rejects the document at validation,
@@ -31,15 +32,16 @@ PREFERRED_HOURS = (10, 18)
 MAX_RETRIES = 2            # Reschedules after the first failure: three attempts in total.
 RETRY_LEAD = dt.timedelta(hours=2)
 ERROR_QUERY = 'query($input: PostInput!) { post(input: $input) { id status error { message } } }'
-RESCHEDULE_QUERY = """mutation($input: UpdatePostInput!) {
-  updatePost(input: $input) { __typename }
+RESCHEDULE_MUTATION = 'editPost'
+RESCHEDULE_QUERY = """mutation($input: EditPostInput!) {
+  editPost(input: $input) { __typename }
 }"""
 READ_QUERY = ('query($input: PostInput!) { post(input: $input) { '
               'id channelId status schedulingType dueAt sentAt externalLink } }')
 
 
 def reschedule_input(buffer_post_id, target):
-    """Exactly the arguments the owner verified on 2026-12-09; nothing else is changed."""
+    """EditPostInput with only the schedule fields; nothing else on the post is changed."""
     return {'input': {'id': buffer_post_id, 'mode': 'customScheduled', 'dueAt': target}}
 SAFE_REJECTIONS = ('GRAPHQL_VALIDATION_FAILED', 'BAD_USER_INPUT')
 
@@ -174,7 +176,7 @@ def retry(client, entry, post, queue, state, channel_id, now, checkpoint, verify
                  recovery='Reschedule of the existing Buffer post in flight; reconcile by ID before any action')
     checkpoint(state)  # Durable intent before the external write.
     try:
-        result = client.call(RESCHEDULE_QUERY, reschedule_input(entry['buffer_post_id'], target)).get('updatePost')
+        result = client.call(RESCHEDULE_QUERY, reschedule_input(entry['buffer_post_id'], target)).get(RESCHEDULE_MUTATION)
     except RuntimeError as exc:
         if any(code in str(exc) for code in SAFE_REJECTIONS):
             entry.update(status='BLOCKED_BUFFER_RESCHEDULE_REJECTED', blocked_reason=str(exc))

@@ -99,9 +99,12 @@ class Continuity14(unittest.TestCase):
         times=sorted(dt.datetime.fromisoformat(p['scheduled_at']) for p in queue['posts'])
         self.assertGreater(len(times),12)
         self.assertEqual(len({p['id'] for p in queue['posts']}),len(queue['posts']))
-        for i,t in enumerate(times):
-            self.assertLessEqual(sum(t-dt.timedelta(days=7)<x<=t for x in times),3)
-            if i:self.assertGreaterEqual(t-times[i-1],dt.timedelta(hours=48))
+        # Nothing here is publicly verified, so the 48 h / 3-per-7 rule (which counts only
+        # effective publications, owner 2026-12-09) never binds; the slot guards still do.
+        self.assertEqual(len(set(times)),len(times))
+        self.assertTrue(all(t.astimezone(producer.BRT).hour in (10,18) for t in times))
+        for t in times:
+            self.assertLessEqual(sum(x.astimezone(producer.BRT).date()==t.astimezone(producer.BRT).date() for x in times),2)
         self.assertFalse(any(r.get('publicly_verified') for r in state['posts'].values()))
 
 

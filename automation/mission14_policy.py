@@ -79,19 +79,25 @@ def require_output(quality):
         raise ValueError('MISSION14_30S_VOICE_FRAMING_CAPTIONS_REVIEW_REQUIRED')
 
 
-def require_schedule(post, queue, state):
+def effective_publications(queue, state, exclude=None):
+    """Owner rule (2026-12-09): the 48 h spacing and the 3-per-7-days ceiling count only
+    effective publications, i.e. entries with publicly_verified=true. Attempts, schedules
+    (queued or already in Buffer), Buffer errors, cancellations and superseded entries never
+    hold cadence. The publication instant is sent_at when recorded, else the scheduled time."""
     from daily_coverage import stamp
     merged={p.get('id'):p for p in queue.get('posts',[])}
     merged.update({key:dict(value,id=key) for key,value in state.get('posts',{}).items()})
-    reservations=[]
+    out=[]
     for key,p in merged.items():
-        if key==post.get('id') or not p.get('scheduled_at'):continue
-        if p.get('status')=='CANCELLED_EDITORIAL' and p.get('buffer_status')=='deleted':continue
-        # A superseded entry no provider ever received holds no slot (same rule as the
-        # runner, daily coverage and choose_slot); its replacement must not clash with it.
-        from flow_supersede import is_superseded
-        if is_superseded(p,state):continue
-        reservations.append(stamp(p['scheduled_at']))
+        if key==exclude or p.get('publicly_verified') is not True:continue
+        instant=p.get('sent_at') or p.get('scheduled_at')
+        if instant:out.append(stamp(instant))
+    return out
+
+
+def require_schedule(post, queue, state):
+    from daily_coverage import stamp
+    reservations=effective_publications(queue,state,exclude=post.get('id'))
     when=stamp(post['scheduled_at'])
     if not allowed_slot(when,reservations):
         raise ValueError('MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')
