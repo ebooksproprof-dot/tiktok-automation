@@ -51,13 +51,13 @@
       "status": "FETCHED"
     }
   },
-  "status": "VERIFIED",
-  "missing": [],
-  "commercial_basis": "owner_confirmation",
   "ownership_pages": [
     "flow_help_get_started",
     "google_terms"
   ],
   "commercial_pages": [],
-  "evidence_sha256": "8955024a851208d5377732a7d9e42457196b110d1ffd373c203fcf77ee97e051"
+  "status": "VERIFIED",
+  "missing": [],
+  "commercial_basis": "owner_confirmation",
+  "evidence_sha256": "9ce8d0129cb1c4ad03090e1e7e75f8d1690e6731c44245d2e7ca2c00a9141185"
 }
