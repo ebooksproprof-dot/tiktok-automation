@@ -260,6 +260,20 @@ class NeverDuplicates(unittest.TestCase):
 class ReconcilesBufferSideReschedule(unittest.TestCase):
     """Point 4: the owner moved the errored post to 18:00 in Buffer."""
 
+    def test_daily_coverage_follows_the_reconciled_slot_not_the_stale_queue_time(self):
+        import daily_coverage
+        day = dt.datetime(2026, 12, 9, 15, 30, tzinfo=dt.timezone.utc)  # After 10:00, before 18:00 BRT.
+        queue, state = fixture(due=dt.datetime(2026, 12, 9, 13, 0, tzinfo=dt.timezone.utc))
+        state['posts'][POST_ID].update(status='SCHEDULED', scheduled_at='2026-12-09T18:00:00-03:00')
+        result = daily_coverage.inspect(queue, state, day)  # Run #1168 failed here on the stale 10:00 queue time.
+        self.assertEqual([(r['scheduled_at'][11:16], r['status'], r['blocking']) for r in result['slots']],
+                         [('10:00', 'NO_VIDEO', True), ('18:00', 'SCHEDULED', False)])
+        rows = [r for r in result['slots'] if r['status'] != 'NO_VIDEO']  # As daily_coverage.main filters.
+        self.assertFalse(any(r['blocking'] for r in rows))
+        state['posts'].pop(POST_ID)  # A genuinely unsubmitted entry is still reported.
+        self.assertEqual(daily_coverage.inspect(queue, state, day)['slots'][0]['status'],
+                         'NOT_SUBMITTED_REVIEW_ROUTE_OR_CONSENT_REQUIRED')
+
     def test_owner_reschedule_to_a_valid_slot_is_adopted_with_the_error_history(self):
         old_due = slot(0, 10) if dt.datetime.now(BRT).hour >= 11 else slot(-1, 18)
         new_due = slot(1, 18)

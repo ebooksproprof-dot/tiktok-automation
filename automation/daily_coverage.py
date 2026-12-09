@@ -54,7 +54,10 @@ def inspect(queue, state, now):
         due = dt.datetime.combine(day, dt.time(hour), TZ)
         submitted, drafts = [], []
         for source, entries in ((submitted, state.get('posts', {}).values()),
-                                (drafts, [p for p in queue.get('posts', []) if not is_superseded(p, state)])):
+                                # A queue entry the provider already holds is covered by its state.json
+                                # slot (it may have been rescheduled after a Buffer error), not a draft.
+                                (drafts, [p for p in queue.get('posts', []) if not is_superseded(p, state)
+                                          and p.get('id') not in state.get('posts', {})])):
             for entry in entries:
                 try:
                     if stamp(entry.get('scheduled_at')) == due:
