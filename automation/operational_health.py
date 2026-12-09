@@ -89,7 +89,9 @@ def inspect(queue, state, producer, wan, now, voice=None, reviews=None, wan16=No
     if any('LICENSE' in str(k) or 'RIGHTS' in str(k) for k in failures): add('SOURCE_LICENSE_HOLD', {'review_required':True})
     private = sorted(k for k,e in state.get('posts', {}).items() if private_test(e))
     bad = [k for k,e in state.get('posts', {}).items() if k not in private and (e.get('status') in
-           ('FAILED','PUBLICATION_OVERDUE','SUBMISSION_UNKNOWN','AWAITING_PUBLIC_EVIDENCE','BLOCKED_SCHEDULE_MISMATCH')
+           ('FAILED','PUBLICATION_OVERDUE','SUBMISSION_UNKNOWN','AWAITING_PUBLIC_EVIDENCE','BLOCKED_SCHEDULE_MISMATCH',
+            'BUFFER_ERROR','RETRY_UNKNOWN','BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED','BLOCKED_BUFFER_RESCHEDULE_REJECTED',
+            'BLOCKED_BUFFER_RETRY_GUARD')
            or (e.get('status')=='PUBLISH_COMPLETE' and e.get('publicly_verified') is not True))]
     if bad: add('PUBLICATION_RECONCILIATION_REQUIRED', {'ids':bad})
     missing=missing_reservations(queue,state,now)
