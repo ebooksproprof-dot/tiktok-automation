@@ -236,14 +236,17 @@ def choose_slot(queue, state, now, soon=False):
                          and state['posts'][p['id']].get('buffer_status') == 'deleted'))}
     reservations = {key: stamp(p['scheduled_at']).astimezone(BRT)
                     for key, p in entries.items() if p.get('scheduled_at') and key not in rejected}
+    from mission14_policy import allowed_slot, effective_publications
+    # 48 h / 3-per-7 count only verified publications (owner, 2026-12-09); the pending
+    # reservations above still keep one post per slot and at most two per day.
+    published = effective_publications(queue, state)
     local = now.astimezone(BRT)
     for day in range(31):
         for hour in (10, 18):
             when = (local+dt.timedelta(days=day)).replace(hour=hour, minute=0, second=0, microsecond=0)
             if soon and day == 0:
                 when = (local+dt.timedelta(minutes=20)).replace(microsecond=0)
-            from mission14_policy import allowed_slot
-            if not allowed_slot(when, list(reservations.values())):
+            if not allowed_slot(when, published):
                 continue
             completed_tests = confirmed_live_tests(queue, state, when.date())
             if (when < local+dt.timedelta(minutes=15) or when in reservations.values()

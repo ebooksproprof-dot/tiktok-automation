@@ -1,5 +1,6 @@
 """Independent recovery regressions. All provider traffic is mocked."""
 import datetime as dt
+import contextlib
 import io
 import json
 import sys
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import buffer_runner as b
 
 NOW = dt.datetime(2026, 10, 21, 12, tzinfo=dt.timezone.utc)
+FIXTURE_ID = 'casasem-2099-01-01-9'  # Synthetic: never a real queue/state entry.
 
 
 class BufferRecoveryTests(unittest.TestCase):
@@ -43,7 +45,7 @@ class BufferRecoveryTests(unittest.TestCase):
         self.clock.start()
         self.addCleanup(self.clock.stop)
         self.state = {'posts': {}}
-        self.post = dict(id='casasem-2026-10-21-1', publication_provider='buffer',
+        self.post = dict(id=FIXTURE_ID, publication_provider='buffer',
                          approved=True, consented_at='2026-10-20T12:00:00Z',
                          title='Uma dica segura.', scheduled_at=(NOW + dt.timedelta(hours=1)).isoformat(),
                          video_url='https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-10/proof.mp4',
@@ -79,8 +81,20 @@ class BufferRecoveryTests(unittest.TestCase):
                 patch.object(b.common, 'load_json', side_effect=[self.state, {'posts': [self.post]}]), \
                 patch.object(b.common, 'save_json'), patch.object(b.common, 'summary'), \
                 patch.object(b.urllib.request, 'urlopen') as network:
-            self.assertEqual(b.main(), 2)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(b.main(), 2)
         network.assert_not_called()
+        # The alert is asserted here, not printed: a bare ::warning:: from the suite became a
+        # GitHub annotation on every runner run and was read as a production failure.
+        self.assertIn(f'::warning::{FIXTURE_ID}: Schedule must be 5 minutes to 52 hours in the future',
+                      out.getvalue())
+
+    def test_fixture_never_names_a_real_post(self):
+        real = json.loads((Path(__file__).resolve().parents[1] / 'state.json').read_text())['posts']
+        queue = json.loads((Path(__file__).resolve().parents[1] / 'queue.json').read_text())['posts']
+        self.assertNotIn(FIXTURE_ID, real)
+        self.assertNotIn(FIXTURE_ID, {p.get('id') for p in queue})
 
     def test_unknown_without_remote_id_is_blocked_without_network(self):
         self.state['posts']['unknown'] = self.entry(status='SUBMISSION_UNKNOWN', buffer_post_id=None)

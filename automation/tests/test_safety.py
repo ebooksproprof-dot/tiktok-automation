@@ -1,4 +1,6 @@
+import contextlib
 import copy
+import io
 import importlib.util
 import os
 from pathlib import Path
@@ -60,9 +62,13 @@ class SafetyTests(unittest.TestCase):
 
     def test_blocked_queue_is_not_success(self):
         self.post['approved']=False
-        with patch.object(r,'load_json',side_effect=[{'posts':[self.post]},{'posts':{}}]), patch.object(r,'fetch_token_from_broker') as token:
+        out=io.StringIO()
+        with patch.object(r,'load_json',side_effect=[{'posts':[self.post]},{'posts':{}}]), patch.object(r,'fetch_token_from_broker') as token, contextlib.redirect_stdout(out):
             self.assertEqual(r.main(),2)
             token.assert_not_called()
+        # Asserted, not printed: a bare ::warning:: from the suite became a GitHub annotation
+        # on every runner run and read as a production alert (2026-12-09).
+        self.assertIn('::warning::1 due videos lack approval',out.getvalue())
 
     def test_checkpoint_failure_prevents_api_submission(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(r,'STATE_PATH',Path(folder)/'state.json'), patch.object(r,'load_json',side_effect=[{'posts':[self.post]},{'posts':{}}]), patch.object(r,'fetch_token_from_broker',return_value='not-a-token'), patch.object(r,'get_creator_info',return_value=self.creator), patch.object(r,'checkpoint',side_effect=RuntimeError('persistence failed')), patch('mission14_policy.require_output'), patch('mission14_policy.require_schedule'), patch.object(r,'submit_post') as submit:

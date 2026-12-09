@@ -48,29 +48,74 @@ class CadenceIgnoresSupersededEntries(unittest.TestCase):
         require_schedule(new, queue, state)  # Run #1158 raised here.
 
     def test_the_cadence_rule_itself_still_blocks_real_conflicts(self):
-        queue, state, new = december_queue(supersede=False)
-        with self.assertRaisesRegex(ValueError, 'MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED'):
-            require_schedule(new, queue, state)  # An active entry in the same slot still blocks.
         queue, state, new = december_queue()
-        state['posts']['casasem-2026-12-07-1'] = {'provider': 'buffer', 'status': 'SCHEDULED',
+        state['posts']['casasem-2026-12-07-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                  'publicly_verified': True,
                                                   'scheduled_at': '2026-12-07T10:00:00-03:00'}
         with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
-            require_schedule(new, queue, state)  # 32 h after a real post.
+            require_schedule(new, queue, state)  # 32 h after a verified publication.
         queue, state, new = december_queue()
         state['posts']['casasem-2026-12-05-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                  'publicly_verified': True,
                                                   'scheduled_at': '2026-12-05T10:00:00-03:00'}
         new['scheduled_at'] = '2026-12-07T10:00:00-03:00'  # Would be the 4th in 7 days.
         state['posts']['casasem-2026-12-01-0'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                  'publicly_verified': True,
                                                   'scheduled_at': '2026-11-30T18:00:00-03:00'}
         with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
             require_schedule(new, queue, state)
 
-    def test_a_superseded_id_the_provider_has_still_counts(self):
+    def test_a_superseded_id_the_provider_has_keeps_its_slot_but_not_cadence(self):
         queue, state, new = december_queue()
         state['posts']['casasem-2026-12-08-1'] = {'provider': 'buffer', 'status': 'SUBMISSION_UNKNOWN',
                                                   'scheduled_at': '2026-12-08T18:00:00-03:00'}
+        require_schedule(new, queue, state)  # An attempt is not an effective publication.
+        from autonomous_production import choose_slot
+        _, when = choose_slot(queue, state, dt.datetime(2026, 12, 8, 12, tzinfo=dt.timezone.utc))
+        self.assertNotEqual(when.isoformat(), '2026-12-08T18:00:00-03:00')  # Slot still occupied.
+
+
+class CadenceCountsOnlyEffectivePublications(unittest.TestCase):
+    """Owner rule (2026-12-09): 48 h and 3-per-7 count only publicly_verified=true."""
+    NEW = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T10:00:00-03:00'}
+
+    def state_with(self, **entry):
+        base = {'provider': 'buffer', 'scheduled_at': '2026-12-10T10:00:00-03:00', 'buffer_post_id': 'x'}
+        return {'posts': {'casasem-2026-12-10-1': dict(base, **entry)}}
+
+    def test_attempts_schedules_and_errors_never_count(self):
+        for entry in ({'status': 'SCHEDULED', 'publicly_verified': False},
+                      {'status': 'SUBMISSION_UNKNOWN'},
+                      {'status': 'BUFFER_ERROR', 'publicly_verified': False, 'buffer_status': 'error'},
+                      {'status': 'RETRY_UNKNOWN'},
+                      {'status': 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED'},
+                      {'status': 'FAILED'},
+                      {'status': 'PUBLISH_COMPLETE', 'publicly_verified': False},  # Sent, not verified.
+                      {'status': 'PUBLISH_COMPLETE', 'publicly_verified': 'true'}):  # Only the boolean.
+            with self.subTest(entry=entry):
+                require_schedule(dict(self.NEW), {'posts': []}, self.state_with(**entry))
+
+    def test_a_verified_publication_counts(self):
         with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
-            require_schedule(new, queue, state)
+            require_schedule(dict(self.NEW), {'posts': []},
+                             self.state_with(status='PUBLISH_COMPLETE', publicly_verified=True))
+
+    def test_queue_entries_without_verification_never_count(self):
+        queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-10T10:00:00-03:00',
+                            'approved': True}]}
+        require_schedule(dict(self.NEW), queue, {'posts': {}})
+
+    def test_choose_slot_spaces_from_verified_publications_only(self):
+        from autonomous_production import choose_slot
+        now = dt.datetime(2026, 12, 9, 15, tzinfo=dt.timezone.utc)  # 12:00 BRT
+        errored = self.state_with(status='BUFFER_ERROR', publicly_verified=False)
+        _, when = choose_slot({'posts': []}, errored, now)
+        self.assertEqual(when.isoformat(), '2026-12-09T18:00:00-03:00')  # The error holds no cadence.
+        verified = {'posts': {'casasem-2026-12-08-2': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                       'publicly_verified': True,
+                                                       'scheduled_at': '2026-12-09T10:00:00-03:00'}}}
+        _, when = choose_slot({'posts': []}, verified, now)
+        self.assertEqual(when.isoformat(), '2026-12-11T10:00:00-03:00')  # 48 h after the real one.
 
     def test_missed_replacement_is_reslotted_to_the_next_preferred_slot(self):
         queue, state, new = december_queue()

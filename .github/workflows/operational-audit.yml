@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Serialize shared state without cancelling other workflows
@@ -27,7 +27,7 @@ jobs:
         run: |
           python automation/cloud_lease.py
           git pull --ff-only origin main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify channel, pending queue and recent provider posts without submission

@@ -71,14 +71,14 @@ class FakeBuffer:
         self.calls.append(query)
         if 'createPost' in query:
             raise AssertionError('createPost must never be called for an episode already at Buffer')
-        if 'updatePost' in query:
+        if 'editPost' in query:
             self.updates.append(variables)
             if self.edit_error:
                 raise RuntimeError(self.edit_error)
             if self.ignore_update:
-                return {'updatePost': {'__typename': 'NotFoundError'}}
+                return {'editPost': {'__typename': 'NotFoundError'}}
             self.status, self.due = 'scheduled', variables['input']['dueAt']
-            return {'updatePost': {'__typename': 'PostActionSuccess'}}
+            return {'editPost': {'__typename': 'PostActionSuccess'}}
         if 'error { message }' in query:
             return {'post': {'id': REMOTE_ID, 'status': self.status, 'error': {'message': MSG}}}
         if 'p0:' in query:
@@ -179,14 +179,22 @@ class ReschedulesInPlace(unittest.TestCase):
         require_schedule({'id': POST_ID, 'scheduled_at': entry['scheduled_at']}, queue, state)
         self.assertEqual(entry['schedule_history'][-1]['source'], 'automatic_retry_after_buffer_error')
         self.assertEqual(entry['schedule_history'][-1]['error'], MSG)
-        self.assertEqual(sum('updatePost' in c for c in fake.calls), 1)
+        self.assertEqual(sum('editPost' in c for c in fake.calls), 1)
 
-    def test_reschedule_uses_update_post_with_the_owner_verified_arguments(self):
+    def test_reschedule_mutation_is_edit_post_with_edit_post_input(self):
+        import buffer_retry
+        doc = ' '.join(buffer_retry.RESCHEDULE_QUERY.split())
+        self.assertIn('mutation($input: EditPostInput!)', doc)
+        self.assertIn('editPost(input: $input)', doc)
+        for wrong in ('updatePost', 'updatePostSchedule', 'UpdatePostInput', 'PostUpdateInput'):
+            self.assertNotIn(wrong, doc)
+
+    def test_reschedule_uses_edit_post_with_the_schedule_arguments(self):
         queue, state = fixture()
         fake = FakeBuffer(status='error', due=state['posts'][POST_ID]['scheduled_at'])
         run_main(queue, state, fake)
-        [document] = [c for c in fake.calls if 'updatePost' in c]
-        self.assertIn('updatePost(input: $input) { __typename }', ' '.join(document.split()))
+        [document] = [c for c in fake.calls if 'editPost' in c]
+        self.assertIn('editPost(input: $input) { __typename }', ' '.join(document.split()))
         [variables] = fake.updates
         self.assertEqual(set(variables['input']), {'id', 'mode', 'dueAt'})  # Nothing else changes.
         self.assertEqual((variables['input']['id'], variables['input']['mode']), (REMOTE_ID, 'customScheduled'))
@@ -222,12 +230,22 @@ class ReschedulesInPlace(unittest.TestCase):
     def test_retry_slot_respects_48h_and_weekly_limit(self):
         now = dt.datetime.now(dt.timezone.utc)
         queue, state = fixture()
-        tomorrow, after = slot(1, 10), slot(2, 18)
-        state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED', 'scheduled_at': tomorrow.isoformat()}
+        published = slot(-1, 18)  # An effective publication yesterday evening.
+        state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                          'publicly_verified': True, 'scheduled_at': published.isoformat()}
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
-        self.assertGreaterEqual(abs(when - tomorrow), dt.timedelta(hours=48))
+        self.assertGreaterEqual(when - published, dt.timedelta(hours=48))
         self.assertTrue(buffer_retry.preferred(when))
-        self.assertNotEqual(when, after) if abs(after - tomorrow) < dt.timedelta(hours=48) else None
+
+    def test_retry_slot_ignores_unverified_schedules_but_not_their_slot(self):
+        now = dt.datetime.now(dt.timezone.utc)
+        queue, state = fixture()
+        first = buffer_retry.next_slot(queue, state, POST_ID, now)
+        state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED',
+                                          'publicly_verified': False, 'scheduled_at': first.isoformat()}
+        when = buffer_retry.next_slot(queue, state, POST_ID, now)
+        self.assertNotEqual(when, first)  # The slot itself stays occupied...
+        self.assertLess(when - first, dt.timedelta(hours=48))  # ...but a schedule holds no cadence.
 
     def test_retry_limit_blocks_with_reason_and_never_resends(self):
         queue, state = fixture(buffer_retry_count=buffer_retry.MAX_RETRIES)
@@ -236,7 +254,7 @@ class ReschedulesInPlace(unittest.TestCase):
         entry = state['posts'][POST_ID]
         self.assertEqual(entry['status'], 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED')
         self.assertIn(MSG, entry['blocked_reason'])
-        self.assertFalse(any('updatePost' in c or 'createPost' in c for c in fake.calls))
+        self.assertFalse(any('editPost' in c or 'createPost' in c for c in fake.calls))
         self.assertEqual(publish_watch.due_work(queue, state, dt.datetime.now(dt.timezone.utc)), [])
 
     def test_rejected_reschedule_document_blocks_without_creating(self):
@@ -327,7 +345,7 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
         self.assertEqual(entry['original_scheduled_at'], utc(old_due).isoformat())
         self.assertEqual(entry['schedule_source'], 'buffer_remote_reconciled')
         self.assertEqual((entry['buffer_error'], entry['buffer_error_count'], entry['buffer_retry_count']), (MSG, 1, 1))
-        self.assertFalse(any('updatePost' in c for c in fake.calls))  # Reconciled, not rescheduled again.
+        self.assertFalse(any('editPost' in c for c in fake.calls))  # Reconciled, not rescheduled again.
         before = copy.deepcopy(entry)
         buffer_retry.note_external_retry(entry, MSG, dt.datetime.now(dt.timezone.utc))
         self.assertEqual(entry, before)  # Counted once.
@@ -338,8 +356,9 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
             with self.subTest(reason=reason):
                 queue, state = fixture()
                 if 'MISSION14' in reason:
-                    state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED',
-                                                      'scheduled_at': slot(2, 10).isoformat()}
+                    state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                      'publicly_verified': True,
+                                                      'scheduled_at': slot(0, 10).isoformat()}
                 entry = state['posts'][POST_ID]
                 adopted = buffer_retry.adopt_remote_schedule(entry, POST_ID, remote_due, queue, state,
                                                              dt.datetime.now(dt.timezone.utc))

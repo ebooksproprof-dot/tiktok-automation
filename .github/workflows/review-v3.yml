@@ -13,8 +13,8 @@ jobs:
       ORT_DISABLE_TELEMETRY: '1'
       GITHUB_STEP_SUMMARY: ''
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install CPU renderer and speech
@@ -27,7 +27,7 @@ jobs:
       - name: New reviewed book-organizing video without repeated footage
         run: python automation/preview_batch.py --concept livros-por-assunto
       - name: Retain review videos and measured evidence for seven days
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: casasemesforco-content-pack-review
           path: tmp/review-v3/

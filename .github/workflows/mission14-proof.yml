@@ -19,8 +19,8 @@ jobs:
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install standard CPU tools only
@@ -40,7 +40,7 @@ jobs:
         run: python automation/chatterbox_benchmark.py
       - name: Retain actual proof independently of inference outcome
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: mission14-cpu-proof
           path: |
