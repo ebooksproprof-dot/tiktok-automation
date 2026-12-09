@@ -211,7 +211,7 @@
     "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt": {
       "folder": "casasem-2026-12-07-microondas-limao",
       "status": "AWAITING_COMPLETE",
-      "checked_at": "2026-12-08T19:05:45.436089+00:00",
+      "checked_at": "2026-12-09T06:10:25.152048+00:00",
       "missing": [
         "episodio.txt: status ainda nao e completo"
       ]
@@ -664,7 +664,7 @@
     }
   },
   "last_run": {
-    "at": "2026-12-08T19:05:45.436089+00:00",
+    "at": "2026-12-09T06:10:25.152048+00:00",
     "status": "OK",
     "queued": [],
     "held": [],
@@ -674,6 +674,6 @@
     ],
     "rights_status": "VERIFIED",
     "rights_missing": [],
-    "rights_evidence_sha256": "8955024a851208d5377732a7d9e42457196b110d1ffd373c203fcf77ee97e051"
+    "rights_evidence_sha256": "9ce8d0129cb1c4ad03090e1e7e75f8d1690e6731c44245d2e7ca2c00a9141185"
   }
 }
