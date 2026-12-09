@@ -68,7 +68,7 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 - `buffer_retry.py` + `buffer_runner.py`:
   1. `error` lido do Buffer vira `BUFFER_ERROR`, com `buffer_error` (mensagem), contagem e histórico.
      Antes virava `FAILED`, sem mensagem.
-  2. Reagendamento **no mesmo post do Buffer** (`editPost`, nunca `createPost`) para o próximo slot de `choose_slot`
+  2. Reagendamento **no mesmo post do Buffer** (`updatePost`, nunca `createPost`) para o próximo slot de `choose_slot`
      (10h/18h, ≤3/7 dias, ≥48 h), com no máximo `MAX_RETRIES=2` remarcações. Depois disso, o status vira
      `BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED` com o motivo. A intenção `RETRY_UNKNOWN` é gravada antes da escrita
      e reconciliada pelo ID.
@@ -77,10 +77,14 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   4. Remarcação feita no próprio Buffer é adotada só se for um slot preferido futuro que passe na cadência.
      Ela é registrada em `schedule_history` e conta como uma tentativa. Fora disso, continua
      `BLOCKED_SCHEDULE_MISMATCH` com `schedule_mismatch_reason`.
-- **Não verificado**: o formato exato da mutação `editPost` e do campo `error { message }`. A documentação da API não é
-  acessível da sessão de desenvolvimento, e a introspecção está desligada. Se o Buffer recusar o documento na
-  validação (nada é executado), o post fica `BLOCKED_BUFFER_RESCHEDULE_REJECTED`, sem reenvio. Se o campo de erro não
-  existir, a mensagem fica `BUFFER_ERROR_MESSAGE_UNAVAILABLE` e o runner deixa de consultá-lo.
+- **Mutação de remarcação (confirmada pelo dono na API real em 09/12, não na documentação, que só cobre `createPost`)**:
+  `allowedActions` do post lista `updatePost`/`updatePostSchedule`; `updatePost` com `{id, mode: "customScheduled",
+  dueAt}` (ISO 8601 com offset) remarcou o post. O runner envia exatamente esses argumentos pelo cliente autenticado
+  existente (`buffer_runner.Client`), seleciona só `__typename` e decide pelo **re-read** do post: precisa voltar
+  `scheduled` no `dueAt` novo. Documento recusado na validação → `BLOCKED_BUFFER_RESCHEDULE_REJECTED`. Ainda presumido:
+  o nome do tipo do input (`UpdatePostInput`, no padrão de `CreatePostInput`/`DeletePostInput`).
+  O campo `error { message }` foi confirmado na execução #1168 (`buffer_api_capabilities.post_error_message=true`).
+  O campo `error` continua com a mensagem antiga depois de remarcado; o que vale é `status`.
 - Acompanhamento: `publish_watch.py` espera dentro do próprio job até o próximo momento relevante (slot + 10 min,
   releitura a cada 30 min, no máximo 5 h por espera) e redispara a si mesmo. O runner dispara o vigia ao terminar,
   e o cron fica só como partida de reserva.

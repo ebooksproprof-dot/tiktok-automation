@@ -14,9 +14,14 @@ the post by hand. Rules implemented here:
 3. A schedule changed in Buffer outside the automation (e.g. the owner's manual retry) is
    adopted only if it is a preferred slot that passes the same cadence check; otherwise
    the post stays BLOCKED_SCHEDULE_MISMATCH for the owner.
-The edit mutation's exact schema could not be confirmed from the development session
-(API reference host unreachable, introspection disabled). If Buffer rejects the document
-at validation, nothing executed: the post becomes BLOCKED_BUFFER_RESCHEDULE_REJECTED.
+Reschedule mutation (owner, 2026-12-09, confirmed against the real API, not the public docs,
+which only cover createPost): the post's allowedActions list updatePost/updatePostSchedule,
+and updatePost with {id, mode: "customScheduled", dueAt: ISO 8601 with offset} rescheduled
+this post today. It goes through the existing authenticated buffer_runner.Client (same
+https://api.buffer.com GraphQL endpoint as createPost). Only `__typename` is selected from
+the result, and success is decided by reading the post back (status scheduled at the new
+dueAt), never by the mutation response alone. If Buffer rejects the document at validation,
+nothing executed: the post becomes BLOCKED_BUFFER_RESCHEDULE_REJECTED; nothing is resent.
 """
 import datetime as dt
 from zoneinfo import ZoneInfo
@@ -26,11 +31,16 @@ PREFERRED_HOURS = (10, 18)
 MAX_RETRIES = 2            # Reschedules after the first failure: three attempts in total.
 RETRY_LEAD = dt.timedelta(hours=2)
 ERROR_QUERY = 'query($input: PostInput!) { post(input: $input) { id status error { message } } }'
-EDIT_QUERY = """mutation($input: EditPostInput!) {
-  editPost(input: $input) { __typename
-    ... on PostActionSuccess { post { id channelId status schedulingType dueAt sentAt externalLink } }
-  }
+RESCHEDULE_QUERY = """mutation($input: UpdatePostInput!) {
+  updatePost(input: $input) { __typename }
 }"""
+READ_QUERY = ('query($input: PostInput!) { post(input: $input) { '
+              'id channelId status schedulingType dueAt sentAt externalLink } }')
+
+
+def reschedule_input(buffer_post_id, target):
+    """Exactly the arguments the owner verified on 2026-12-09; nothing else is changed."""
+    return {'input': {'id': buffer_post_id, 'mode': 'customScheduled', 'dueAt': target}}
 SAFE_REJECTIONS = ('GRAPHQL_VALIDATION_FAILED', 'BAD_USER_INPUT')
 
 
@@ -164,20 +174,17 @@ def retry(client, entry, post, queue, state, channel_id, now, checkpoint, verify
                  recovery='Reschedule of the existing Buffer post in flight; reconcile by ID before any action')
     checkpoint(state)  # Durable intent before the external write.
     try:
-        result = client.call(EDIT_QUERY, {'input': {'id': entry['buffer_post_id'], 'mode': 'customScheduled',
-                                                    'dueAt': target, 'schedulingType': 'automatic'}})['editPost']
+        result = client.call(RESCHEDULE_QUERY, reschedule_input(entry['buffer_post_id'], target)).get('updatePost')
     except RuntimeError as exc:
         if any(code in str(exc) for code in SAFE_REJECTIONS):
             entry.update(status='BLOCKED_BUFFER_RESCHEDULE_REJECTED', blocked_reason=str(exc))
             entry.pop('retry_target', None)
             return entry['status']
         raise  # Uncertain: RETRY_UNKNOWN stays for read-only reconciliation.
-    remote = (result or {}).get('post') or {}
-    if result.get('__typename') != 'PostActionSuccess' or remote.get('id') != entry['buffer_post_id']:
-        raise RuntimeError('Buffer reschedule not confirmed; reconcile by ID; do not create a new post')
-    fetched = client.call('query($input: PostInput!) { post(input: $input) { '
-                          'id channelId status schedulingType dueAt sentAt externalLink } }',
-                          {'input': {'id': entry['buffer_post_id']}})['post']
+    entry['schedule_history'][-1]['buffer_response_type'] = str((result or {}).get('__typename'))[:80]
+    # The read-back decides: scheduled at the target dueAt completes the retry; anything else
+    # is recorded as read (e.g. still "error": BUFFER_ERROR again, bounded by MAX_RETRIES).
+    fetched = client.call(READ_QUERY, {'input': {'id': entry['buffer_post_id']}})['post']
     finish(entry, fetched, channel_id, record_remote)
     checkpoint(state)
     return entry['status']

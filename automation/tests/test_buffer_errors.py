@@ -56,8 +56,9 @@ def fixture(due=None, **entry):
 class FakeBuffer:
     """Answers by document shape; records every call. createPost fails the test."""
 
-    def __init__(self, status='error', due=None, edit_error=None):
+    def __init__(self, status='error', due=None, edit_error=None, ignore_update=False):
         self.status, self.due, self.edit_error, self.calls = status, due, edit_error, []
+        self.ignore_update, self.updates = ignore_update, []
 
     def remote(self):
         return {'id': REMOTE_ID, 'channelId': 'channel', 'status': self.status, 'schedulingType': 'automatic',
@@ -70,11 +71,14 @@ class FakeBuffer:
         self.calls.append(query)
         if 'createPost' in query:
             raise AssertionError('createPost must never be called for an episode already at Buffer')
-        if 'editPost' in query:
+        if 'updatePost' in query:
+            self.updates.append(variables)
             if self.edit_error:
                 raise RuntimeError(self.edit_error)
+            if self.ignore_update:
+                return {'updatePost': {'__typename': 'NotFoundError'}}
             self.status, self.due = 'scheduled', variables['input']['dueAt']
-            return {'editPost': {'__typename': 'PostActionSuccess', 'post': self.remote()}}
+            return {'updatePost': {'__typename': 'PostActionSuccess'}}
         if 'error { message }' in query:
             return {'post': {'id': REMOTE_ID, 'status': self.status, 'error': {'message': MSG}}}
         if 'p0:' in query:
@@ -175,7 +179,45 @@ class ReschedulesInPlace(unittest.TestCase):
         require_schedule({'id': POST_ID, 'scheduled_at': entry['scheduled_at']}, queue, state)
         self.assertEqual(entry['schedule_history'][-1]['source'], 'automatic_retry_after_buffer_error')
         self.assertEqual(entry['schedule_history'][-1]['error'], MSG)
-        self.assertEqual(sum('editPost' in c for c in fake.calls), 1)
+        self.assertEqual(sum('updatePost' in c for c in fake.calls), 1)
+
+    def test_reschedule_uses_update_post_with_the_owner_verified_arguments(self):
+        queue, state = fixture()
+        fake = FakeBuffer(status='error', due=state['posts'][POST_ID]['scheduled_at'])
+        run_main(queue, state, fake)
+        [document] = [c for c in fake.calls if 'updatePost' in c]
+        self.assertIn('updatePost(input: $input) { __typename }', ' '.join(document.split()))
+        [variables] = fake.updates
+        self.assertEqual(set(variables['input']), {'id', 'mode', 'dueAt'})  # Nothing else changes.
+        self.assertEqual((variables['input']['id'], variables['input']['mode']), (REMOTE_ID, 'customScheduled'))
+        due = dt.datetime.fromisoformat(variables['input']['dueAt'])
+        self.assertIsNotNone(due.utcoffset())  # ISO 8601 with offset, e.g. 2026-12-09T18:00:00-03:00.
+        self.assertEqual(due.utcoffset(), dt.timedelta(hours=-3))
+        self.assertTrue(buffer_retry.preferred(due))
+
+    def test_reschedule_goes_through_the_existing_authenticated_client(self):
+        import inspect
+        import ast
+        tree = ast.parse(inspect.getsource(buffer_retry))
+        imported = {alias.name for node in ast.walk(tree) if isinstance(node, (ast.Import, ast.ImportFrom))
+                    for alias in node.names} | {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
+        self.assertFalse({'urllib', 'urllib.request', 'requests', 'http.client'} & imported)
+        strings = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+        self.assertFalse([v for v in strings[1:] if 'https://' in v])  # Only buffer_runner.Client.call is used.
+
+    def test_success_is_decided_by_the_read_back_not_the_mutation_reply(self):
+        queue, state = fixture()
+        old = state['posts'][POST_ID]['scheduled_at']
+        fake = FakeBuffer(status='error', due=old, ignore_update=True)  # Reply arrives, post unchanged.
+        run_main(queue, state, fake)
+        entry = state['posts'][POST_ID]
+        self.assertEqual((entry['status'], entry['scheduled_at'], entry['buffer_retry_count']), ('BUFFER_ERROR', old, 1))
+        self.assertEqual(entry['buffer_error_count'], 1)  # Same error, not a new occurrence.
+        self.assertEqual(entry['schedule_history'][-1]['buffer_response_type'], 'NotFoundError')
+        run_main(queue, state, fake)  # Next run: one more bounded attempt, then blocked.
+        run_main(queue, state, fake)
+        self.assertEqual(state['posts'][POST_ID]['status'], 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED')
+        self.assertEqual(len(fake.updates), buffer_retry.MAX_RETRIES)
 
     def test_retry_slot_respects_48h_and_weekly_limit(self):
         now = dt.datetime.now(dt.timezone.utc)
@@ -194,7 +236,7 @@ class ReschedulesInPlace(unittest.TestCase):
         entry = state['posts'][POST_ID]
         self.assertEqual(entry['status'], 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED')
         self.assertIn(MSG, entry['blocked_reason'])
-        self.assertFalse(any('editPost' in c or 'createPost' in c for c in fake.calls))
+        self.assertFalse(any('updatePost' in c or 'createPost' in c for c in fake.calls))
         self.assertEqual(publish_watch.due_work(queue, state, dt.datetime.now(dt.timezone.utc)), [])
 
     def test_rejected_reschedule_document_blocks_without_creating(self):
@@ -285,7 +327,7 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
         self.assertEqual(entry['original_scheduled_at'], utc(old_due).isoformat())
         self.assertEqual(entry['schedule_source'], 'buffer_remote_reconciled')
         self.assertEqual((entry['buffer_error'], entry['buffer_error_count'], entry['buffer_retry_count']), (MSG, 1, 1))
-        self.assertFalse(any('editPost' in c for c in fake.calls))  # Reconciled, not rescheduled again.
+        self.assertFalse(any('updatePost' in c for c in fake.calls))  # Reconciled, not rescheduled again.
         before = copy.deepcopy(entry)
         buffer_retry.note_external_retry(entry, MSG, dt.datetime.now(dt.timezone.utc))
         self.assertEqual(entry, before)  # Counted once.
