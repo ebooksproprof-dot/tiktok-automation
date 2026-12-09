@@ -4086,37 +4086,117 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796768400,
-    "acquired": 2,
+    "at": 1796775293,
+    "acquired": 0,
     "rejected": 0,
-    "download_attempts": 2,
-    "skipped_known": 3,
+    "download_attempts": 0,
+    "skipped_known": 0,
     "skipped_cooldown": 0,
     "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "livros2",
+        "category": "ferro",
         "status": "search_ok",
-        "eligible_candidates": 5,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 4,
+          "page": 5,
           "raw_hits": 15,
-          "total_hits": 317,
-          "context_rejected": 10,
+          "total_hits": 83,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "ferro",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "janelas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "janelas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "panos3",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 0,
+          "total_hits": 0,
+          "context_rejected": 0,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "panos3",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "roupas3",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 213,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "roupas3",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "library books",
       "ironing",
       "cleaning window",
-      "microfiber"
+      "microfiber",
+      "clothes folding"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
