@@ -3191,22 +3191,39 @@
           "fingerprint_method": "grayscale-gradient-multicrop-v2"
         }
       ],
-      "scheduled_at": "2026-12-09T10:00:00-03:00",
+      "scheduled_at": "2026-12-09T18:00:00-03:00",
       "publicly_verified": false,
       "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
       "buffer_post_id": "6b1879b9d03b47c28315427d",
-      "last_checked_at": "2026-12-08T21:42:19Z",
+      "last_checked_at": "2026-12-09T15:27:54Z",
       "buffer_status": "scheduled",
       "buffer_external_link": null,
-      "buffer_sent_at_present": false
+      "buffer_sent_at_present": false,
+      "last_reconcile_attempt_at": "2026-12-09T15:27:54Z",
+      "original_scheduled_at": "2026-12-09T10:00:00-03:00",
+      "schedule_history": [
+        {
+          "from": "2026-12-09T10:00:00-03:00",
+          "to": "2026-12-09T18:00:00-03:00",
+          "source": "buffer_remote_reconciled",
+          "observed_at": "2026-12-09T15:27:54.574326+00:00"
+        }
+      ],
+      "schedule_source": "buffer_remote_reconciled",
+      "buffer_error_count": 1,
+      "buffer_retry_count": 1,
+      "buffer_error": "The media for this post hit some delays while processing. Please retry the post or reach out to support at hello@buffer.com so we can help.",
+      "buffer_error_history": [
+        {
+          "observed_at": "2026-12-09T15:27:54.665730+00:00",
+          "message": "The media for this post hit some delays while processing. Please retry the post or reach out to support at hello@buffer.com so we can help.",
+          "observed_status": "scheduled",
+          "note": "Error retried in Buffer outside the automation; same Buffer post kept"
+        }
+      ]
     }
   },
   "buffer_api_usage": [
-    "2026-11-08T22:20:47.087299Z",
-    "2026-11-09T02:52:59.231252Z",
-    "2026-11-09T02:52:59.546235Z",
-    "2026-11-09T02:53:03.338456Z",
-    "2026-11-09T02:53:05.414349Z",
     "2026-11-09T16:11:50.777121Z",
     "2026-11-09T22:15:27.046562Z",
     "2026-11-10T15:15:25.842744Z",
@@ -3350,7 +3367,9 @@
     "2026-12-08T21:42:11.492458Z",
     "2026-12-08T21:42:11.733495Z",
     "2026-12-08T21:42:17.013607Z",
-    "2026-12-08T21:42:19.122321Z"
+    "2026-12-08T21:42:19.122321Z",
+    "2026-12-09T15:27:54.442790Z",
+    "2026-12-09T15:27:54.575081Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3358,28 +3377,31 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 145,
-        "reset_at": "2026-12-08T21:43:47.321461Z",
-        "observed_at": "2026-12-08T21:42:19.321461Z"
+        "remaining": 148,
+        "reset_at": "2026-12-09T15:42:54.661195Z",
+        "observed_at": "2026-12-09T15:27:54.661195Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 583,
-        "reset_at": "2026-12-09T15:07:55.321461Z",
-        "observed_at": "2026-12-08T21:42:19.321461Z"
+        "remaining": 598,
+        "reset_at": "2026-12-10T15:27:54.661195Z",
+        "observed_at": "2026-12-09T15:27:54.661195Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 881,
-        "reset_at": "2026-12-17T01:30:14.321461Z",
-        "observed_at": "2026-12-08T21:42:19.321461Z"
+        "remaining": 874,
+        "reset_at": "2026-12-17T01:30:14.661195Z",
+        "observed_at": "2026-12-09T15:27:54.661195Z"
       }
     },
     "consecutive_errors": 0,
     "next_allowed_at": "2026-11-05T21:39:16.060035Z"
+  },
+  "buffer_api_capabilities": {
+    "post_error_message": true
   }
 }
