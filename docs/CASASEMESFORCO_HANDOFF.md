@@ -84,6 +84,8 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 - Acompanhamento: `publish_watch.py` espera dentro do próprio job até o próximo momento relevante (slot + 10 min,
   releitura a cada 30 min, no máximo 5 h por espera) e redispara a si mesmo. O runner dispara o vigia ao terminar,
   e o cron fica só como partida de reserva.
+- `daily_coverage` passa a usar o horário de `state.json` para posts já entregues ao provedor (o runner #1168 acusou
+  10:00 "não enviado" pelo horário antigo da fila).
 - Testes: `tests/test_buffer_errors.py`.
 
 ## 0.5 Publicação perdida de 08/12 18:00 — causas e correções (08/12/2026)
