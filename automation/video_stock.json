@@ -10,15 +10,19 @@
   },
   "last_run": {
     "additional_paid_services_enabled": false,
-    "at": "2026-12-09T20:51:32.593749Z",
+    "at": "2026-12-09T21:52:43.783533Z",
     "channel_verified": null,
     "cloud_probe": null,
     "generation_enabled": true,
     "legacy_inventory_preserved": 0,
     "mode": "AUTOMATIC_LICENSED_STOCK",
     "refill": {
-      "publication_ids": [],
-      "status": "MAINTENANCE_ALREADY_RESERVED_THIS_WINDOW"
+      "publication_ids": [
+        "casasem-2026-12-08-2"
+      ],
+      "status": "DISPATCHED",
+      "target_workflow": "acquire-media.yml",
+      "trigger": "CONFIRMED_CONSUMPTION"
     },
     "stock": {
       "held_ids": [],
