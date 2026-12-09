@@ -4086,86 +4086,14 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796845728,
+    "at": 1796853414,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
-    "skipped_known": 0,
+    "skipped_known": 1,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 21,
+    "skipped_semantic_nomination": 15,
     "diagnostics": [
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 480,
-          "context_rejected": 13,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 4,
-        "response_source": "live_api",
-        "filters": {
-          "page": 3,
-          "raw_hits": 14,
-          "total_hits": 44,
-          "context_rejected": 10,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
       {
         "provider": "pixabay",
         "category": "limpeza",
@@ -4173,9 +4101,9 @@
         "eligible_candidates": 15,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
+          "page": 6,
           "raw_hits": 15,
-          "total_hits": 50,
+          "total_hits": 159,
           "context_rejected": 0,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4187,16 +4115,88 @@
         "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "cozinha",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 175,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "cozinha",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "utensilios",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 2,
+          "raw_hits": 15,
+          "total_hits": 72,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "utensilios",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 1,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 301,
+          "context_rejected": 13,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 1
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "cleaning mirror",
-      "cleaning sponge",
-      "wiping sponge",
-      "countertop"
+      "wiping mirror",
+      "dishes",
+      "spoons",
+      "books"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
