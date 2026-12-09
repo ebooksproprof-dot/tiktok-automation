@@ -2993,7 +2993,7 @@
     },
     "casasem-2026-12-08-2": {
       "provider": "buffer",
-      "status": "SCHEDULED",
+      "status": "PUBLISH_COMPLETE",
       "submitted_at": "2026-12-08T21:42:15Z",
       "sha256": "9b5b808843817e61190356f8cd9ea1448f7b784bfdf16e0093d5954b00eb7a1a",
       "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-08-2-9b5b808843817e61.mp4",
@@ -3192,14 +3192,14 @@
         }
       ],
       "scheduled_at": "2026-12-09T18:00:00-03:00",
-      "publicly_verified": false,
+      "publicly_verified": true,
       "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying",
       "buffer_post_id": "6b1879b9d03b47c28315427d",
-      "last_checked_at": "2026-12-09T15:27:54Z",
-      "buffer_status": "scheduled",
-      "buffer_external_link": null,
-      "buffer_sent_at_present": false,
-      "last_reconcile_attempt_at": "2026-12-09T15:27:54Z",
+      "last_checked_at": "2026-12-09T21:14:03Z",
+      "buffer_status": "sent",
+      "buffer_external_link": "https://tiktok.com/@.casasemesforo/video/7717412541386984724",
+      "buffer_sent_at_present": true,
+      "last_reconcile_attempt_at": "2026-12-09T21:14:03Z",
       "original_scheduled_at": "2026-12-09T10:00:00-03:00",
       "schedule_history": [
         {
@@ -3220,7 +3220,31 @@
           "observed_status": "scheduled",
           "note": "Error retried in Buffer outside the automation; same Buffer post kept"
         }
-      ]
+      ],
+      "buffer_sent_at": "2026-12-09T21:03:55.499000+00:00",
+      "public_urls": [
+        "https://www.tiktok.com/@.casasemesforo/video/7717412541386984724"
+      ],
+      "publicly_available_post_id": [
+        "7717412541386984724"
+      ],
+      "verification_source": "Buffer API sent + automatic + exact-account externalLink + unauthenticated public TikTok playback",
+      "public_visibility_evidence": {
+        "checked_at": "2026-12-09T21:14:22.211617+00:00",
+        "url": "https://www.tiktok.com/@.casasemesforo/video/7717412541386984724",
+        "video_id": "7717412541386984724",
+        "public_playback_verified": true,
+        "caption_hook_matches": true,
+        "caption_hook_matched": [
+          "Panela queimada não precisa ir pro lixo"
+        ],
+        "playback_progressed": true,
+        "media_duration": 30.278457,
+        "width": 576,
+        "height": 1024,
+        "authenticated": false,
+        "method": "public browser video + matching caption + playback progression"
+      }
     }
   },
   "buffer_api_usage": [
@@ -3369,7 +3393,8 @@
     "2026-12-08T21:42:19.122321Z",
     "2026-12-09T15:27:54.442790Z",
     "2026-12-09T15:27:54.575081Z",
-    "2026-12-09T19:40:31.115391Z"
+    "2026-12-09T19:40:31.115391Z",
+    "2026-12-09T21:14:03.684053Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3378,24 +3403,24 @@
         "window_seconds": 900,
         "quota": 150,
         "remaining": 149,
-        "reset_at": "2026-12-09T19:55:33.104136Z",
-        "observed_at": "2026-12-09T19:40:33.104136Z"
+        "reset_at": "2026-12-09T21:29:03.831594Z",
+        "observed_at": "2026-12-09T21:14:03.831594Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 595,
-        "reset_at": "2026-12-10T15:27:55.104136Z",
-        "observed_at": "2026-12-09T19:40:33.104136Z"
+        "remaining": 594,
+        "reset_at": "2026-12-10T15:27:54.831594Z",
+        "observed_at": "2026-12-09T21:14:03.831594Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 871,
-        "reset_at": "2026-12-17T01:30:15.104136Z",
-        "observed_at": "2026-12-09T19:40:33.104136Z"
+        "remaining": 870,
+        "reset_at": "2026-12-17T01:30:14.831594Z",
+        "observed_at": "2026-12-09T21:14:03.831594Z"
       }
     },
     "consecutive_errors": 0,
