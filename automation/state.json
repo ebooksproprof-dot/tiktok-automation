@@ -3377,25 +3377,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 148,
-        "reset_at": "2026-12-09T15:42:54.661195Z",
-        "observed_at": "2026-12-09T15:27:54.661195Z"
+        "remaining": 149,
+        "reset_at": "2026-12-09T19:55:33.104136Z",
+        "observed_at": "2026-12-09T19:40:33.104136Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 597,
-        "reset_at": "2026-12-10T15:27:54.661195Z",
-        "observed_at": "2026-12-09T15:27:54.661195Z"
+        "remaining": 595,
+        "reset_at": "2026-12-10T15:27:55.104136Z",
+        "observed_at": "2026-12-09T19:40:33.104136Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 873,
-        "reset_at": "2026-12-17T01:30:14.661195Z",
-        "observed_at": "2026-12-09T15:27:54.661195Z"
+        "remaining": 871,
+        "reset_at": "2026-12-17T01:30:15.104136Z",
+        "observed_at": "2026-12-09T19:40:33.104136Z"
       }
     },
     "consecutive_errors": 0,
