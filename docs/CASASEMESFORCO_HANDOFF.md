@@ -60,6 +60,28 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.9 Novo padrão de legenda queimada (10/12/2026, pedido do dono)
+
+- Motivo: no `casasem-2026-12-08-2` a legenda ficava no meio da tela e sobre a ação. Cada linha tinha uma caixa preta
+  de largura diferente, e uma quebra cortava a ideia ("Deixe ferver cinco / minutos, espere").
+- `caption_layout.py` (`REVISION = 'lower-band-v2'`), usado pelo Flow (`flow_assemble`) e pela reserva
+  (`experimental81/render.py`, `render_daily`, `caption_alignment`):
+  - centralizado, com linhas no topo em y=1204/1281 (2 linhas) ou y=1243 (1 linha); com contorno e sombra fica em
+    y 1204–1351, dentro da faixa 1150–1400;
+  - Poppins Bold 4.004 em `automation/fonts/` (OFL 1.1, sha256 conferido na carga); alternativas Montserrat Bold e
+    Inter ExtraBold;
+  - branca, 60 px (56/52 só se a linha passar de 900 px de largura); `borderw=5` preto@0.85, `shadowy=4` preto@0.45,
+    `box=0`;
+  - 2 linhas, ~30 caracteres (limite duro 32 só se couber na largura), 77 px entre linhas.
+- Quebra por sentido. Cada bloco é uma frase inteira; se ela não couber em 2 linhas, vira cláusulas inteiras, cortadas
+  na pontuação, antes de conjunção ou, em último caso, antes de locução preposicional/relativa ou do predicado.
+  Linha e bloco nunca terminam em numeral, artigo, preposição, conjunção ou negação. Texto sem divisão possível falha
+  fechado. Todas as frases de roteiro do repositório passam (teste).
+- Exibição só durante a fala (tempos da narração); trechos sem narração ficam limpos.
+- Nenhum vídeo publicado foi remontado nem republicado (decisão do dono). Vale do próximo episódio em diante.
+- Testes: `tests/test_caption_style.py`, que confere pixels de um quadro renderizado pelo ffmpeg: faixa, centralização,
+  ausência de caixa, 2 linhas, nenhuma frase truncada e tela limpa fora da fala.
+
 ## 0.8 Pendências da varredura (10/12/2026, pedido do dono)
 
 - Estado conferido: `casasem-2026-12-08-2` saiu em 09/12 18:00 e está `PUBLISH_COMPLETE`, `publicly_verified: true`.

@@ -9,7 +9,7 @@ try:
 except ImportError:
     ImageFont = None
 
-@unittest.skipUnless(ImageFont is not None and Path(FONT).exists(), 'Optional measured captions require Pillow and DejaVu; required by v51 render workflow')
+@unittest.skipUnless(ImageFont is not None and Path(FONT).exists(), 'Measured captions require Pillow and the caption font')
 class CaptionLayoutTests(unittest.TestCase):
     def test_measured_wide_letters_stay_inside_safe_width(self):
         text='WWW WWW WWW WWW WWW WWW WWW WWW'
@@ -28,7 +28,7 @@ class CaptionLayoutTests(unittest.TestCase):
             self.assertIn('expansion=none',result[0])
             self.assertIn('lt(t,1.000000)',result[0])
             self.assertIn('gte(t,1.000000)',result[1])
-            self.assertEqual((Path(d)/'caption-v51-0.txt').read_text(),'100% ilustrativo')
+            self.assertEqual((Path(d)/'caption-lower-band-v2-0.txt').read_text(),'100% ilustrativo')
 
     def test_invalid_timings_rejected(self):
         for timings in [[(0,0,'a')],[(float('nan'),1,'a')],[(0,2,'a'),(1,3,'b')]]:
