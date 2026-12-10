@@ -75,57 +75,93 @@ class CadenceIgnoresSupersededEntries(unittest.TestCase):
         self.assertNotEqual(when.isoformat(), '2026-12-08T18:00:00-03:00')  # Slot still occupied.
 
 
-class CadenceCountsOnlyEffectivePublications(unittest.TestCase):
-    """Owner rule (2026-12-09): 48 h and 3-per-7 count only publicly_verified=true."""
+class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
+    """Owner rule (2026-12-10): 48 h and 3-per-7 count confirmed publications AND posts already
+    scheduled in Buffer; never attempts, Buffer errors or uncertain submissions/retries."""
     NEW = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T10:00:00-03:00'}
 
     def state_with(self, **entry):
         base = {'provider': 'buffer', 'scheduled_at': '2026-12-10T10:00:00-03:00', 'buffer_post_id': 'x'}
         return {'posts': {'casasem-2026-12-10-1': dict(base, **entry)}}
 
-    def test_attempts_schedules_and_errors_never_count(self):
-        for entry in ({'status': 'SCHEDULED', 'publicly_verified': False},
-                      {'status': 'SUBMISSION_UNKNOWN'},
+    def test_attempts_errors_and_uncertain_never_count(self):
+        for entry in ({'status': 'SUBMISSION_UNKNOWN'},
+                      {'status': 'SUBMISSION_UNKNOWN', 'buffer_post_id': None},
                       {'status': 'BUFFER_ERROR', 'publicly_verified': False, 'buffer_status': 'error'},
-                      {'status': 'RETRY_UNKNOWN'},
-                      {'status': 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED'},
+                      {'status': 'RETRY_UNKNOWN', 'buffer_status': 'scheduled'},
+                      {'status': 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED', 'buffer_status': 'error'},
+                      {'status': 'BLOCKED_BUFFER_RESCHEDULE_REJECTED'},
                       {'status': 'FAILED'},
-                      {'status': 'PUBLISH_COMPLETE', 'publicly_verified': False},  # Sent, not verified.
-                      {'status': 'PUBLISH_COMPLETE', 'publicly_verified': 'true'}):  # Only the boolean.
+                      {'status': 'CANCELLED_EDITORIAL', 'buffer_status': 'deleted'},
+                      {'status': 'SCHEDULED', 'buffer_status': 'error'},
+                      {'status': 'SCHEDULED', 'buffer_post_id': None}):  # Never reached Buffer.
             with self.subTest(entry=entry):
                 require_schedule(dict(self.NEW), {'posts': []}, self.state_with(**entry))
 
-    def test_a_verified_publication_counts(self):
-        with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
-            require_schedule(dict(self.NEW), {'posts': []},
-                             self.state_with(status='PUBLISH_COMPLETE', publicly_verified=True))
+    def test_buffer_schedules_and_publications_count(self):
+        for entry in ({'status': 'SCHEDULED', 'buffer_status': 'scheduled', 'publicly_verified': False},
+                      {'status': 'SENDING', 'buffer_status': 'sending'},
+                      {'status': 'PUBLISH_COMPLETE', 'buffer_status': 'sent', 'publicly_verified': False},
+                      {'status': 'PUBLISH_COMPLETE', 'publicly_verified': True, 'buffer_post_id': None}):
+            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
+                require_schedule(dict(self.NEW), {'posts': []}, self.state_with(**entry))
 
-    def test_queue_entries_without_verification_never_count(self):
+    def test_queue_only_entries_do_not_count_at_submission(self):
         queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-10T10:00:00-03:00',
                             'approved': True}]}
-        require_schedule(dict(self.NEW), queue, {'posts': {}})
+        require_schedule(dict(self.NEW), queue, {'posts': {}})  # Not in Buffer yet.
 
-    def test_choose_slot_spaces_from_verified_publications_only(self):
+    def test_choose_slot_skips_errors_but_spaces_from_buffer_schedules(self):
         from autonomous_production import choose_slot
         now = dt.datetime(2026, 12, 9, 15, tzinfo=dt.timezone.utc)  # 12:00 BRT
-        errored = self.state_with(status='BUFFER_ERROR', publicly_verified=False)
+        errored = self.state_with(status='BUFFER_ERROR', publicly_verified=False, buffer_status='error')
         _, when = choose_slot({'posts': []}, errored, now)
         self.assertEqual(when.isoformat(), '2026-12-09T18:00:00-03:00')  # The error holds no cadence.
-        verified = {'posts': {'casasem-2026-12-08-2': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
-                                                       'publicly_verified': True,
-                                                       'scheduled_at': '2026-12-09T10:00:00-03:00'}}}
-        _, when = choose_slot({'posts': []}, verified, now)
-        self.assertEqual(when.isoformat(), '2026-12-11T10:00:00-03:00')  # 48 h after the real one.
+        scheduled = self.state_with(status='SCHEDULED', buffer_status='scheduled', publicly_verified=False)
+        _, when = choose_slot({'posts': []}, scheduled, now)
+        self.assertEqual(when.isoformat(), '2026-12-12T10:00:00-03:00')  # 48 h after the Buffer slot.
 
-    def test_missed_replacement_is_reslotted_to_the_next_preferred_slot(self):
-        queue, state, new = december_queue()
-        with patch('mission14_policy.require_output'):
-            moved, _ = slot_recovery.recover(queue, state, dt.datetime(2026, 12, 8, 21, 40, tzinfo=dt.timezone.utc))
-        self.assertEqual(moved, [{'post_id': 'casasem-2026-12-08-2', 'from': '2026-12-08T18:00:00-03:00',
-                                  'to': '2026-12-09T10:00:00-03:00'}])
-        require_schedule(new, queue, state)
-        local = dt.datetime.fromisoformat(new['scheduled_at']).astimezone(BRT)
-        self.assertEqual((local.hour, local.minute), (10, 0))
+    def test_three_episodes_ready_at_once_never_break_cadence_after_airing(self):
+        """Three Flow episodes arrive together; each is queued through choose_slot (as
+        flow_ingest.queue_episode does), submitted to Buffer, then all of them air."""
+        from autonomous_production import choose_slot
+        now = dt.datetime(2026, 12, 10, 12, tzinfo=dt.timezone.utc)
+        state = {'posts': copy.deepcopy(PUBLISHED)}  # Real: 12-01 and 12-03 10:00 published.
+        state['posts']['casasem-2026-12-08-2'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                  'publicly_verified': True, 'buffer_post_id': 'r8',
+                                                  'scheduled_at': '2026-12-09T18:00:00-03:00'}
+        queue = {'posts': []}
+        for n in range(3):
+            post_id, when = choose_slot(queue, state, now)
+            queue['posts'].append(flow_post(post_id, when=when.isoformat(), sha=str(n) * 64))
+        for post in queue['posts']:  # The runner submits each one; Buffer holds them all.
+            require_schedule(post, queue, state)
+            state['posts'][post['id']] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': post['id'],
+                                          'buffer_status': 'scheduled', 'publicly_verified': False,
+                                          'scheduled_at': post['scheduled_at']}
+        for entry in state['posts'].values():  # Every one of them airs.
+            entry.update(status='PUBLISH_COMPLETE', publicly_verified=True)
+        aired = sorted(dt.datetime.fromisoformat(e['scheduled_at']) for e in state['posts'].values())
+        for i, t in enumerate(aired):
+            self.assertLessEqual(sum(t - dt.timedelta(days=7) < x <= t for x in aired), 3)
+            if i:
+                self.assertGreaterEqual(t - aired[i - 1], dt.timedelta(hours=48))
+        self.assertTrue(all(dt.datetime.fromisoformat(p['scheduled_at']).astimezone(BRT).hour in (10, 18)
+                            for p in queue['posts']))
+
+    def test_three_ready_at_once_are_blocked_at_submission_if_planned_too_close(self):
+        """Even if a slot were planned too close (old queue data), the Buffer-scheduled first
+        episode blocks the second at submission instead of letting both air."""
+        state = {'posts': {}}
+        a = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T10:00:00-03:00'}
+        b = {'id': 'casasem-2026-12-11-2', 'scheduled_at': '2026-12-11T18:00:00-03:00'}
+        queue = {'posts': [a, b]}
+        require_schedule(a, queue, state)
+        state['posts'][a['id']] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'ra',
+                                   'buffer_status': 'scheduled', 'scheduled_at': a['scheduled_at']}
+        with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
+            require_schedule(b, queue, state)
+
 
 
 class PublicationWatch(unittest.TestCase):

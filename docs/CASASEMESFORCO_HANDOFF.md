@@ -60,6 +60,28 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 0.8 Pendências da varredura (10/12/2026, pedido do dono)
+
+- Estado conferido: `casasem-2026-12-08-2` saiu em 09/12 18:00 e está `PUBLISH_COMPLETE`, `publicly_verified: true`.
+1. **Rótulos do relatório (`readiness.py`)**: cada pendente aparece em `pending_states` com o estado real.
+   - `ARCHIVED`: vai para a lista `archived`, com o motivo.
+   - `EDITORIALLY_REJECTED_*`: vai para a lista `rejected` e não é bloqueio.
+   - `AWAITING_...`: só esse é bloqueio (`EDITORIAL_REVIEW_REQUIRED`/`POST_ROUTE_NOT_ASSIGNED`).
+   - Testes: `tests/test_archive_and_readiness.py`.
+2. **Cadência sem brecha**: `mission14_policy.cadence_reservations` conta as publicações verificadas e os posts que o
+   Buffer tem como `scheduled`/`sending`/`sent` (com `buffer_post_id`). Não contam `SUBMISSION_UNKNOWN`,
+   `RETRY_UNKNOWN`, `BUFFER_ERROR`, `FAILED`, `CANCELLED_EDITORIAL`, `BLOCKED_BUFFER_*`, `buffer_status=error|deleted`.
+   `choose_slot` soma os slots já dados a episódios aprovados da fila ainda não enviados. Assim, três episódios prontos
+   de uma vez ficam a ≥48 h e ≤3/7 dias mesmo depois de todos irem ao ar.
+   Testes: `test_publication_timing.CadenceCountsPublicationsAndBufferSchedules` (inclui os três prontos de uma vez).
+   Limite conhecido: um `BLOCKED_SCHEDULE_MISMATCH` conta no horário local registrado, não no horário remoto do Buffer.
+3. **Seis episódios de outubro arquivados** em `automation/archived_episodes.json`: motivo por ID, preso ao sha256 do MP4.
+   O `queue.json` fica intacto. Eles saem do relatório e do estoque, não recebem slot e `buffer_runner.prepare` os
+   recusa. O tema de `casasem-2026-10-17-1` (`sem-misturas`) foi liberado: não conta mais como usado nem como
+   histórico editorial. Um episódio novo no Flow precisa de roteiro próprio, porque o portão editorial continua igual.
+   Copiar o roteiro antigo repete "guarde na embalagem original", já coberto pelo publicado `casasem-2026-11-08-1`.
+   Um roteiro centrado em "não misture produtos" passa.
+
 ## 0.7 Varredura de falhas (09/12/2026, pedido do dono)
 
 Corrigido (cada item tem teste de regressão):

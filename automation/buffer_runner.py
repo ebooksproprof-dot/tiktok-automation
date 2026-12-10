@@ -101,6 +101,9 @@ def check_channel(channel, channel_id):
 
 def prepare(post, state, channel_id):
     quality = post.get("quality") or {}
+    import archive
+    if archive.is_archived(post):  # Owner decision 2026-12-10: archived is final, never sent.
+        raise ValueError("ARCHIVED_EPISODE_NEVER_PUBLISHED")
     wan_trial = False
     if quality.get('wan104_licensed_profile') is True:
         from experimental81.wan104_policy import require_quality, is_trial, require_trial_available

@@ -102,9 +102,12 @@ def inspect(queue, state, producer, wan, now, voice=None, reviews=None, wan16=No
         lifecycle['scenes_approved' if review.get('accepted') else 'scenes_generated']+=1
     lifecycle['scenes_preserved_unused']=len([c for c in wan.get('scene_bank', []) if not c.get('consumed_by')])
     lifecycle['scenes_rejected']=len(wan.get('rejected_clips', []))
+    import archive
+    registry=archive.load()
     for p in queue.get('posts', []):
         entry=state.get('posts', {}).get(p['id'], {})
         if p['id'] in private: lifecycle['private_integration_tests']+=1
+        elif p['id'] not in state.get('posts', {}) and archive.is_archived(p, registry): lifecycle['videos_archived']+=1
         elif entry.get('status')=='PUBLISH_COMPLETE':
             lifecycle['published_verified' if entry.get('publicly_verified') else 'sent_unverified']+=1
         elif entry.get('status') in ('SCHEDULED','SENDING'): lifecycle['scheduled' if entry['status']=='SCHEDULED' else 'sending']+=1

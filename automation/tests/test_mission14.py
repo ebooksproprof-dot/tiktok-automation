@@ -87,24 +87,26 @@ class Continuity14(unittest.TestCase):
             # Simulated scarcity; no provider calls, generated visuals or fake public receipts.
             quota=day%4!=0
             temporary_failure=day%9==0
+            # The runner reconciles before production plans (same order as the workflows).
+            for post in queue['posts']:
+                if dt.datetime.fromisoformat(post['scheduled_at']) <= now and post['id'] not in state['posts']:
+                    # Consumed the way the runner does it: the post sits in Buffer (no public receipt).
+                    state['posts'][post['id']]={'status':'SCHEDULED','provider':'buffer','buffer_post_id':'sim-'+post['id'],
+                        'buffer_status':'scheduled','scheduled_at':post['scheduled_at'],'simulation':True}
             if quota and not temporary_failure and producer.stock_status(queue,state,now)['ready']<2:
                 key,when=producer.choose_slot(queue,state,now)
                 queue['posts'].append({'id':key,'scheduled_at':when.isoformat(),'approved':True,
                     'consented_at':now.isoformat(),'quality':{'technical_pass':True},'simulation':True})
                 events.append({'kind':'simulated_supply','at':when.isoformat(),'id':key})
-            for post in queue['posts']:
-                if dt.datetime.fromisoformat(post['scheduled_at']) <= now and post['id'] not in state['posts']:
-                    state['posts'][post['id']]={'status':'SIMULATED_CONSUMED','scheduled_at':post['scheduled_at'],'simulation':True}
             queue,state=json.loads(json.dumps([queue,state]))  # Process restart.
         times=sorted(dt.datetime.fromisoformat(p['scheduled_at']) for p in queue['posts'])
         self.assertGreater(len(times),12)
         self.assertEqual(len({p['id'] for p in queue['posts']}),len(queue['posts']))
-        # Nothing here is publicly verified, so the 48 h / 3-per-7 rule (which counts only
-        # effective publications, owner 2026-12-09) never binds; the slot guards still do.
-        self.assertEqual(len(set(times)),len(times))
-        self.assertTrue(all(t.astimezone(producer.BRT).hour in (10,18) for t in times))
-        for t in times:
-            self.assertLessEqual(sum(x.astimezone(producer.BRT).date()==t.astimezone(producer.BRT).date() for x in times),2)
+        # The planner keeps the slots it already handed out apart (owner, 2026-12-10), so the
+        # schedule would respect 48 h / 3-per-7 once every simulated episode aired.
+        for i,t in enumerate(times):
+            self.assertLessEqual(sum(t-dt.timedelta(days=7)<x<=t for x in times),3)
+            if i:self.assertGreaterEqual(t-times[i-1],dt.timedelta(hours=48))
         self.assertFalse(any(r.get('publicly_verified') for r in state['posts'].values()))
 
 

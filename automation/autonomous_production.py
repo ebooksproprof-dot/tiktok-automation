@@ -236,10 +236,21 @@ def choose_slot(queue, state, now, soon=False):
                          and state['posts'][p['id']].get('buffer_status') == 'deleted'))}
     reservations = {key: stamp(p['scheduled_at']).astimezone(BRT)
                     for key, p in entries.items() if p.get('scheduled_at') and key not in rejected}
-    from mission14_policy import allowed_slot, effective_publications
-    # 48 h / 3-per-7 count only verified publications (owner, 2026-12-09); the pending
-    # reservations above still keep one post per slot and at most two per day.
-    published = effective_publications(queue, state)
+    from mission14_policy import allowed_slot, cadence_reservations
+    from flow_supersede import is_superseded
+    import archive
+    # 48 h / 3-per-7 count confirmed publications and posts already scheduled in Buffer
+    # (owner, 2026-12-10), never errors or uncertain attempts. The planner also respects the
+    # slots it already handed to approved, never-sent queue episodes: otherwise several
+    # episodes ready at once would get slots that break the cadence once they air.
+    registry = archive.load()
+    published = cadence_reservations(queue, state) + [
+        stamp(p['scheduled_at']) for p in queue['posts']
+        if p.get('approved') is True and p.get('consented_at') and p.get('scheduled_at')
+        and p['id'] not in state['posts'] and p['id'] not in rejected
+        and not str(p.get('publishing_status', '')).startswith('EDITORIALLY_REJECTED')
+        and not is_superseded(p, state) and not archive.is_archived(p, registry)
+        and stamp(p['scheduled_at']) > now]
     local = now.astimezone(BRT)
     for day in range(31):
         for hour in (10, 18):
