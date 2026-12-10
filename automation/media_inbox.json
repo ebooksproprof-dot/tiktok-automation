@@ -4082,42 +4082,144 @@
       "duration": 22.826667,
       "bytes": 72445069,
       "acquired_at": 1796768423
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "8283",
+      "url": "https://cdn.pixabay.com/video/2017/03/10/8283-208046169_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-8283/",
+      "author": "Lademenorca",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Lademenorca / Pixabay — https://pixabay.com/videos/id-8283/",
+      "category": "manutencao",
+      "query": "faucet",
+      "selection_reason": "Provider tags: handwashing, hand, faucet, sink, hygiene, water, bathroom, cleanliness, tap, turning, plumbing, metal, old, close-up, indoor, restroom, washing, sanitation, sink faucet, hand movement",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2017/03/10/8283-208046169_large.mp4",
+      "sha256": "2633b30fc55dde368b75e9c276f156f39188dbd752c4f7a3fc46eabdb33e8f7f",
+      "dhash": [
+        "2b29b9b1e41c361c",
+        "8929b8b1741c3618",
+        "6b3a3b99848c9658",
+        "2b29194bc4c46660",
+        "0ba99989844ce618"
+      ],
+      "crop_dhash": {
+        "full": [
+          "2b29b9b1e41c361c",
+          "8929b8b1741c3618",
+          "6b3a3b99848c9658",
+          "2b29194bc4c46660",
+          "0ba99989844ce618"
+        ],
+        "inner90": [
+          "6929b9b8e41e361e",
+          "a828b8b0f41e363e",
+          "6a3a399d849e96d2",
+          "69699949c6c6c662",
+          "29291989848ea63a"
+        ],
+        "inner80": [
+          "69683938e61e3e36",
+          "6c683838f21e3e36",
+          "6b79393c061a8e92",
+          "69699959828ec6c2",
+          "29291998828aa6a2"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 18.643625,
+      "bytes": 10481659,
+      "acquired_at": 1796865740
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "109881",
+      "url": "https://cdn.pixabay.com/video/2022/03/06/109881-685705844_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-109881/",
+      "author": "Martin_Grabo",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Martin_Grabo / Pixabay — https://pixabay.com/videos/id-109881/",
+      "category": "manutencao",
+      "query": "faucet",
+      "selection_reason": "Provider tags: faucet, tap, water, stream, flow, running-water, brass, gold, plumbing, sink, drinking-water, hydration, fresh, clean, potable, close-up, macro, fixture, kitchen, household",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/03/06/109881-685705844_large.mp4",
+      "sha256": "513868fa8c1399cdbdd09f90638e4b444fcf5c7330f7ea6d061df1ef8fc6b0b9",
+      "dhash": [
+        "070f1f0e4e4e4ede",
+        "070f1a0e4e46465e",
+        "079f1a0e4e46465e",
+        "079e1a0e4e46465e",
+        "079e1a0e4e46465e"
+      ],
+      "crop_dhash": {
+        "full": [
+          "070f1f0e4e4e4ede",
+          "070f1a0e4e46465e",
+          "079f1a0e4e46465e",
+          "079e1a0e4e46465e",
+          "079e1a0e4e46465e"
+        ],
+        "inner90": [
+          "979f1b4b4fcf8f9f",
+          "879f3b4f4fc7c79f",
+          "879f330f4fc7879f",
+          "879f3b0f4fc7879f",
+          "879f3b0f4fc7879f"
+        ],
+        "inner80": [
+          "879f334f8f8f8f8f",
+          "871f3b0f8f87879f",
+          "8f1b6b0f8f87879f",
+          "8f1b6b0f8f87879f",
+          "8f1f6b0f8f87879f"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 5.48,
+      "bytes": 1387026,
+      "acquired_at": 1796865744
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796864669,
-    "acquired": 0,
+    "at": 1796865736,
+    "acquired": 2,
     "rejected": 0,
-    "download_attempts": 0,
-    "skipped_known": 0,
+    "download_attempts": 2,
+    "skipped_known": 2,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 1,
+    "skipped_semantic_nomination": 4,
     "diagnostics": [
-      {
-        "provider": "pixabay",
-        "category": "cozinha",
-        "status": "search_ok",
-        "eligible_candidates": 1,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "cozinha",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
       {
         "provider": "pixabay",
         "category": "utensilios",
@@ -4127,7 +4229,7 @@
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 229,
+          "total_hits": 385,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4151,7 +4253,7 @@
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 500,
+          "total_hits": 362,
           "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4175,7 +4277,7 @@
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 199,
+          "total_hits": 351,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4187,20 +4289,36 @@
         "category": "cozinha",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "live_api",
+        "response_source": "cache",
         "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 13,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 119,
+          "context_rejected": 2,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "cleaning dishes",
-      "washing spoons",
-      "organizing books",
-      "plates"
+      "organizing spoons",
+      "arranging books",
+      "washing plates",
+      "faucet"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 95,
+    "unreviewed_media_count": 97,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
