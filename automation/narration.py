@@ -3,7 +3,6 @@ import hashlib
 import os
 from pathlib import Path
 import subprocess
-import textwrap
 import wave
 
 VOICE = 'pt_BR-faber-medium'
@@ -75,9 +74,10 @@ def synthesize(engine, lines, folder, target_seconds=None):
             rate = shape[2]
             pcm = inp.readframes(inp.getnframes())
             duration = inp.getnframes()/rate
-        caption_lines = textwrap.wrap(sentence, width=29, break_long_words=False)
-        # At most two caption lines at once; chunk duration proportional to spoken text.
-        chunks = ['\n'.join(caption_lines[i:i+2]) for i in range(0, len(caption_lines), 2)]
+        # Caption blocks follow caption_layout (at most two lines, breaks by meaning);
+        # chunk duration stays proportional to spoken text.
+        from caption_layout import chunks as caption_chunks
+        chunks = caption_chunks(sentence)
         total = sum(len(x) for x in chunks)
         cursor = position
         for chunk in chunks:

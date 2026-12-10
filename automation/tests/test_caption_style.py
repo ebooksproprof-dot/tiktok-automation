@@ -115,9 +115,44 @@ class MeaningfulBreaks(unittest.TestCase):
         self.assertFalse(any(b.endswith('excesso') for b in blocks))
         self.assertFalse(any(b.split()[-1] in ('Escolher', 'enxágue') for b in blocks))
 
+    def test_caller_line_breaks_are_whitespace_but_control_characters_fail(self):
+        # validation_v51 and older callers pass text with newlines (run #8 of that workflow).
+        self.assertEqual(c.layout('Deixe ferver cinco minutos,\nespere esfriar e enxágue bem.'),
+                         c.layout('Deixe ferver cinco minutos, espere esfriar e enxágue bem.'))
+        self.assertEqual(c.chunks('Torça bem\tdepois do uso,\r\nsem pressa.'), ['Torça bem depois do uso, sem pressa.'])
+        for bad in ('texto\x00nulo', 'sino\x07', ''):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                c.layout(bad)
+
     def test_unsplittable_text_fails_closed(self):
         with self.assertRaises(ValueError):
             c.chunks('W' * 80)
+
+    def test_reserve_narration_timings_feed_the_new_layout(self):
+        # validation-v51 #8 and render_daily pass narration.synthesize timings straight
+        # to caption_layout.filters; those blocks must already follow the new standard.
+        import json, wave
+        import narration
+        item = next(x for x in json.loads((Path(__file__).resolve().parents[1] /
+            'catalog_extension.json').read_text())['items'] if x['id'] == 'mesa-caneca-afastada')
+        lines = [item['hook'], item['steps'], item['cta']]
+
+        class Silent:
+            def speak(self, text, path):
+                with wave.open(str(path), 'wb') as out:
+                    out.setnchannels(1); out.setsampwidth(2); out.setframerate(16000)
+                    out.writeframes(bytes(2 * 16000 * max(1, len(text) // 12)))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, timings = narration.synthesize(Silent(), lines, tmp)
+            expected = [b for sentence in narration.sentences(lines) for b in c.chunks(sentence)]
+            self.assertEqual([t[2] for t in timings], expected)
+            self.assertTrue(all('\n' not in t[2] for t in timings))
+            for a, b in zip(timings, timings[1:]):
+                self.assertLessEqual(a[1], b[0] + 1e-9)
+            if c.FONT:
+                self.assertEqual(len(c.filters(Path(tmp), timings)),
+                                 sum(c.layout(t[2])[0].count('\n') + 1 for t in timings))
 
 
 class FilterContract(unittest.TestCase):

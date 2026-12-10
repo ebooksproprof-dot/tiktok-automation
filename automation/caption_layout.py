@@ -115,8 +115,12 @@ def _fits(line, font):
 
 def split_lines(text, size=SIZE):
     """Best meaning-preserving split of one block into at most two lines, or None."""
+    # Line breaks/tabs from callers are plain whitespace here; other control characters are not.
+    if any(ord(c) < 32 and c not in '\n\t\r' for c in text):
+        raise ValueError('Empty or unsupported caption')
+    text = ' '.join(text.split())
     words = text.split()
-    if not words or any(ord(c) < 32 for c in text):
+    if not words:
         raise ValueError('Empty or unsupported caption')
     font = _font(size)
     if len(text) <= TARGET_CHARS and _fits(text, font):
@@ -136,6 +140,9 @@ def split_lines(text, size=SIZE):
 
 def layout(text):
     """(two-line text, font size) for one block; ValueError if it cannot be shown whole."""
+    if any(ord(c) < 32 and c not in '\n\t\r' for c in text):
+        raise ValueError('Empty or unsupported caption')
+    text = ' '.join(text.split())
     for size in SIZES:
         lines = split_lines(text, size)
         if lines:
@@ -207,6 +214,8 @@ def _split_clauses(sentence):
 def chunks(text):
     """Caption blocks for one narrated line: whole sentences, or whole clauses when a
     sentence cannot be shown in two lines. Never cut a phrase mid-idea."""
+    if any(ord(c) < 32 and c not in '\n\t\r' for c in text):
+        raise ValueError('Empty or unsupported caption')
     result = []
     for sentence in sentences(text):
         result.extend(_split_clauses(sentence))
