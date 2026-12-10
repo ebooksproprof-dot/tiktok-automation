@@ -4208,66 +4208,81 @@
       "duration": 5.48,
       "bytes": 1387026,
       "acquired_at": 1796865744
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "107696",
+      "url": "https://cdn.pixabay.com/video/2022/02/14/107696-679592577_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-107696/",
+      "author": "madhu1005",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: madhu1005 / Pixabay — https://pixabay.com/videos/id-107696/",
+      "category": "manutencao",
+      "query": "wiping faucet",
+      "selection_reason": "Provider tags: faucet, water, sink, hand, turn-on, running-water, water-stream, stainless-steel, metal, tile, wall, grime, dirty, kitchen, indoor, household, plumbing, close-up, washing, utility-sink, tap",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/02/14/107696-679592577_large.mp4",
+      "sha256": "be83322a14b2d3b6e90b636a33ca53afc534714d870b6bd1372094e7ce926628",
+      "dhash": [
+        "736b7b73f3213132",
+        "776b7b7af2213132",
+        "776b7b7af2213132",
+        "776b7b7af2213332",
+        "73737b7af2613332"
+      ],
+      "crop_dhash": {
+        "full": [
+          "736b7b73f3213132",
+          "776b7b7af2213132",
+          "776b7b7af2213132",
+          "776b7b7af2213332",
+          "73737b7af2613332"
+        ],
+        "inner90": [
+          "e3ebfa7bf2617132",
+          "ebebfa7bf2617132",
+          "ebebfb7af2617132",
+          "ebebfa7bf2617132",
+          "f3fbfafbfa616132"
+        ],
+        "inner80": [
+          "e9ebfbfbe3606432",
+          "e9ebfbfbeb626432",
+          "e9ebfbfbe3626432",
+          "e9ebfbfbeb626432",
+          "f1fbfbfbfb606433"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 29.5,
+      "bytes": 87944989,
+      "acquired_at": 1796898842
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796865736,
-    "acquired": 2,
+    "at": 1796898821,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 2,
+    "download_attempts": 1,
     "skipped_known": 2,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 4,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
-      {
-        "provider": "pixabay",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 385,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "utensilios",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 362,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
       {
         "provider": "pixabay",
         "category": "cozinha",
@@ -4277,7 +4292,7 @@
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 351,
+          "total_hits": 500,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4296,29 +4311,85 @@
         "provider": "pixabay",
         "category": "manutencao",
         "status": "search_ok",
-        "eligible_candidates": 13,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 119,
-          "context_rejected": 2,
+          "total_hits": 500,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 5,
+          "total_hits": 5,
+          "context_rejected": 5,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "armario",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 3,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 137,
+          "context_rejected": 12,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "manutencao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing spoons",
-      "arranging books",
-      "washing plates",
-      "faucet"
+      "cleaning plates",
+      "cleaning faucet",
+      "hangers",
+      "wiping faucet"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 97,
+    "unreviewed_media_count": 98,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
