@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "policy": "Archived queue entries stay in queue.json untouched (nothing deleted). They leave pending lists, are never published, approved, rescheduled or counted as stock, and keep their history. release_concept=true frees only the theme/concept for a new episode with a new ID.",
+  "decided_by": "owner, written decision in the session chat on 2026-12-10",
+  "archived_at": "2026-12-10T01:16:50+00:00",
+  "episodes": {
+    "casasem-2026-10-17-1": {
+      "concept": "sem-misturas",
+      "sha256": "68e3482c6fa3994f762b498dbbf2fe97e6cadbf0f191a9cd7c04b66caa18bec2",
+      "prior_publishing_status": "AWAITING_EDITORIAL_REVIEW_AND_VALID_PUBLISHING_ROUTE",
+      "editorial_rejection": null,
+      "reason": "Never editorially reviewed and never routed to a provider; its 2026-10-17 slot passed unsent. Fails the current output contract (mission14_policy.require_output): voice pt_BR-faber-medium is not an approved voice (Lara or Flow/Veo only), duration 17.9 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": true,
+      "release_note": "Safety tip never rejected for content: the theme may be redone in Google Flow as a new episode with a new ID. This MP4 stays archived."
+    },
+    "casasem-2026-10-18-1": {
+      "concept": "piso-rota-saida",
+      "sha256": "75791c5e86536e7c1097484ac05ceb30fff523164b72ffe824aa8250409d8a4a",
+      "prior_publishing_status": "EDITORIALLY_REJECTED_REPETITIVE_FOOTAGE",
+      "editorial_rejection": "Repeated the same floor footage used in earlier posts; held to preserve visual originality.",
+      "reason": "Editorially rejected: Repeated the same floor footage used in earlier posts; held to preserve visual originality. Fails the current output contract (mission14_policy.require_output): voice pt_BR-faber-medium is not an approved voice (Lara or Flow/Veo only), duration 18.5 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": false
+    },
+    "casasem-2026-10-18-2": {
+      "concept": "torneira-final-seco",
+      "sha256": "81414cfcb916ae2c659c2f61a5efc4d0ffb89dd59428d2e7bad7199d813b2266",
+      "prior_publishing_status": "EDITORIALLY_REJECTED_REPETITIVE_FOOTAGE",
+      "editorial_rejection": "Repeated the same sink footage used in earlier posts; held to preserve visual originality.",
+      "reason": "Editorially rejected: Repeated the same sink footage used in earlier posts; held to preserve visual originality. Fails the current output contract (mission14_policy.require_output): voice pt_BR-faber-medium is not an approved voice (Lara or Flow/Veo only), duration 20.2 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": false
+    },
+    "casasem-2026-10-23-2": {
+      "concept": "secador-visivel",
+      "sha256": "d38426bebc1ffff25a201456b73a58190ef7c49b5466f5b86150f31af8ae8e85",
+      "prior_publishing_status": "EDITORIALLY_REJECTED_WEAK_FRAMING_AND_REPETITIVE_FOOTAGE",
+      "editorial_rejection": "Real footage and safe script, but the source remains a narrow horizontal strip centered inside a vertical frame with large blurred/dead areas and repeats essentially the same hair-dryer scene; held because it does not meet the useful-cut visual standard.",
+      "reason": "Editorially rejected: Real footage and safe script, but the source remains a narrow horizontal strip centered inside a vertical frame with large blurred/dead areas and repeats essentially the same hair-dryer scene; held because it does not meet the useful-cut visual standard. Fails the current output contract (mission14_policy.require_output): voice kokoro-onnx-0.6.1-v1.0-int8-pf_dora-pt-br is not an approved voice (Lara or Flow/Veo only), duration 17.1 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": false
+    },
+    "casasem-2026-10-25-2": {
+      "concept": "pia-secar-respingos",
+      "sha256": "17f85ab28f9b75d2c8a0b7037851a8b3458ca00f96677a6c974e3fde482986b4",
+      "prior_publishing_status": "EDITORIALLY_REJECTED_VISUAL_SCRIPT_MISMATCH",
+      "editorial_rejection": "Eight-frame final MP4 review shows handwashing throughout, not wiping splashes, drying the basin, positioning soap, or checking material compatibility as narrated; the central visual action does not match the script.",
+      "reason": "Editorially rejected: Eight-frame final MP4 review shows handwashing throughout, not wiping splashes, drying the basin, positioning soap, or checking material compatibility as narrated; the central visual action does not match the script. Fails the current output contract (mission14_policy.require_output): voice kokoro-onnx-0.6.1-v1.0-int8-pf_dora-pt-br is not an approved voice (Lara or Flow/Veo only), duration 20.7 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": false
+    },
+    "casasem-2026-10-26-1": {
+      "concept": "mesa-caneca-afastada",
+      "sha256": "7a56785a6c370d0c2e301b8c3f864a9bc54b99e378a6cb262da3f2e3d899a85b",
+      "prior_publishing_status": "EDITORIALLY_REJECTED_REPETITIVE_SINGLE_COMPOSITION",
+      "editorial_rejection": "Eight-frame final MP4 review confirms essentially one unchanged composition of a mug beside a phone throughout 19.4s. It does not show moving the mug away, taking it to the kitchen, or clearing the work area, so the visual sequence is too repetitive and incomplete for publication.",
+      "reason": "Editorially rejected: Eight-frame final MP4 review confirms essentially one unchanged composition of a mug beside a phone throughout 19.4s. It does not show moving the mug away, taking it to the kitchen, or clearing the work area, so the visual sequence is too repetitive and incomplete for publication. Fails the current output contract (mission14_policy.require_output): voice kokoro-onnx-0.6.1-v1.0-int8-pf_dora-pt-br is not an approved voice (Lara or Flow/Veo only), duration 19.4 s instead of 30 s, and no photoreal receipt.",
+      "recoverable_under_current_rules": false,
+      "release_concept": false
+    }
+  }
+}

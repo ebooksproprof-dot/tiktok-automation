@@ -92,8 +92,10 @@ def date(post):
 
 def history(queue, state, exclude_id=None):
     from flow_supersede import is_superseded  # A replaced, never-sent entry never aired.
+    from archive import released_ids  # A released archived theme never aired either.
+    freed = released_ids()
     merged = {p.get('id', 'queue-'+str(n)): dict(p) for n,p in enumerate(queue.get('posts', []))
-              if not is_superseded(p, state)}
+              if not is_superseded(p, state) and not (p.get('id') in freed and p.get('id') not in state.get('posts', {}))}
     for key, receipt in state.get('posts', {}).items():
         merged[key] = {**merged.get(key, {}), **receipt, 'id':key}
     return [p for key,p in merged.items() if key != exclude_id and p.get('script_lines')]

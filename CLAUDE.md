@@ -49,9 +49,14 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 - Envio incerto (`SUBMISSION_UNKNOWN`) nunca é reenviado às cegas: reconciliar primeiro.
 - Cadência: no máximo 3 publicações a cada 7 dias móveis, mínimo 48 h entre elas,
   preferência 10h/18h America/Sao_Paulo (`automation/mission14_policy.py`). É teto, não meta.
-  Desde 09/12/2026 (decisão do dono) os 48 h e o teto contam **só publicações efetivas**
-  (`publicly_verified: true`); tentativas, agendamentos e posts com erro não contam. Continuam
-  valendo um post por slot e no máximo 2 por dia (`choose_slot`, `buffer_runner.prepare`).
+  Desde 10/12/2026 (decisão do dono) os 48 h e o teto contam publicações confirmadas
+  (`publicly_verified: true`) **e posts já agendados no Buffer** (`mission14_policy.cadence_reservations`);
+  tentativas, erros do Buffer e envios/remarcações incertos não contam. O planejador (`choose_slot`)
+  também respeita os slots que já deu a episódios aprovados ainda não enviados. Continuam valendo
+  um post por slot e no máximo 2 por dia.
+- Arquivados (`automation/archived_episodes.json`, decisão do dono em 10/12/2026): ficam no `queue.json`
+  sem alteração, saem das pendências, nunca são publicados (`ARCHIVED_EPISODE_NEVER_PUBLISHED`).
+  `release_concept` libera só o tema para um episódio novo com ID novo.
 - Sem segredos em logs, commits, relatórios ou respostas. Sem force push.
 
 ## Arquitetura (pasta `automation/`)

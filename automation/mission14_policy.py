@@ -79,25 +79,50 @@ def require_output(quality):
         raise ValueError('MISSION14_30S_VOICE_FRAMING_CAPTIONS_REVIEW_REQUIRED')
 
 
-def effective_publications(queue, state, exclude=None):
-    """Owner rule (2026-12-09): the 48 h spacing and the 3-per-7-days ceiling count only
-    effective publications, i.e. entries with publicly_verified=true. Attempts, schedules
-    (queued or already in Buffer), Buffer errors, cancellations and superseded entries never
-    hold cadence. The publication instant is sent_at when recorded, else the scheduled time."""
+# Uncertain or failed attempts never hold cadence (owner, 2026-12-09 and 2026-12-10).
+NOT_COUNTED = ('SUBMISSION_UNKNOWN', 'RETRY_UNKNOWN', 'BUFFER_ERROR', 'FAILED', 'CANCELLED_EDITORIAL')
+LIVE_BUFFER_STATUSES = ('scheduled', 'sending', 'sent')
+
+
+def _instant(p):
     from daily_coverage import stamp
+    value = p.get('buffer_sent_at') or p.get('sent_at') or p.get('scheduled_at')
+    return stamp(value) if value else None
+
+
+def live_in_buffer(p):
+    """A post Buffer holds as scheduled/sending/sent under its ID: it will air (or did)."""
+    status = str(p.get('status') or '')
+    if not p.get('buffer_post_id') or status in NOT_COUNTED or status.startswith('BLOCKED_BUFFER'):
+        return False
+    if p.get('buffer_status') in ('error', 'deleted'):
+        return False
+    return p.get('buffer_status') in LIVE_BUFFER_STATUSES or status in ('SCHEDULED', 'SENDING')
+
+
+def effective_publications(queue, state, exclude=None):
+    """Publications confirmed public (publicly_verified=true)."""
     merged={p.get('id'):p for p in queue.get('posts',[])}
     merged.update({key:dict(value,id=key) for key,value in state.get('posts',{}).items()})
-    out=[]
-    for key,p in merged.items():
-        if key==exclude or p.get('publicly_verified') is not True:continue
-        instant=p.get('sent_at') or p.get('scheduled_at')
-        if instant:out.append(stamp(instant))
+    return [t for key,p in merged.items()
+            if key!=exclude and p.get('publicly_verified') is True and (t:=_instant(p))]
+
+
+def cadence_reservations(queue, state, exclude=None):
+    """What the 48 h spacing and the 3-per-7-days ceiling count (owner, 2026-12-10):
+    confirmed publications plus posts already scheduled in Buffer. Attempts, Buffer errors
+    and uncertain submissions/retries (NOT_COUNTED) never count."""
+    out=effective_publications(queue,state,exclude)
+    for key,p in state.get('posts',{}).items():
+        if key==exclude or p.get('publicly_verified') is True or not live_in_buffer(p):continue
+        t=_instant(p)
+        if t:out.append(t)
     return out
 
 
 def require_schedule(post, queue, state):
     from daily_coverage import stamp
-    reservations=effective_publications(queue,state,exclude=post.get('id'))
+    reservations=cadence_reservations(queue,state,exclude=post.get('id'))
     when=stamp(post['scheduled_at'])
     if not allowed_slot(when,reservations):
         raise ValueError('MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')

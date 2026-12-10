@@ -91,10 +91,12 @@ def validate_ids(ideas):
 
 
 def rotate(ideas, queue, state):
-    used = {p.get('concept') for p in queue.get('posts', [])}
-    used.update(p.get('concept') for p in state.get('posts', {}).values())
-    seen_scripts = {p.get('script_sha256') for p in queue.get('posts', [])}
-    seen_scripts.update(p.get('script_sha256') for p in state.get('posts', {}).values())
+    from archive import released_ids  # An archive entry may free its theme (owner, 2026-12-10).
+    freed = released_ids()
+    used = {p.get('concept') for p in queue.get('posts', []) if p.get('id') not in freed}
+    used.update(p.get('concept') for key, p in state.get('posts', {}).items() if key not in freed)
+    seen_scripts = {p.get('script_sha256') for p in queue.get('posts', []) if p.get('id') not in freed}
+    seen_scripts.update(p.get('script_sha256') for key, p in state.get('posts', {}).items() if key not in freed)
     remaining = [i for i in ideas if i[0] not in used and fingerprint(i[2]) not in seen_scripts]
     remaining = novel_scripts(remaining, queue, state)
     last = category(next((p.get('concept') for p in reversed(queue.get('posts', [])) if p.get('concept')), ''))

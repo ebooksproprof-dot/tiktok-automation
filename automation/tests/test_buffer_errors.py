@@ -237,15 +237,19 @@ class ReschedulesInPlace(unittest.TestCase):
         self.assertGreaterEqual(when - published, dt.timedelta(hours=48))
         self.assertTrue(buffer_retry.preferred(when))
 
-    def test_retry_slot_ignores_unverified_schedules_but_not_their_slot(self):
+    def test_retry_slot_counts_buffer_schedules_but_not_errors(self):
         now = dt.datetime.now(dt.timezone.utc)
         queue, state = fixture()
         first = buffer_retry.next_slot(queue, state, POST_ID, now)
-        state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED',
-                                          'publicly_verified': False, 'scheduled_at': first.isoformat()}
+        state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'rn',
+                                          'buffer_status': 'scheduled', 'publicly_verified': False,
+                                          'scheduled_at': first.isoformat()}
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
-        self.assertNotEqual(when, first)  # The slot itself stays occupied...
-        self.assertLess(when - first, dt.timedelta(hours=48))  # ...but a schedule holds no cadence.
+        self.assertGreaterEqual(when - first, dt.timedelta(hours=48))  # Scheduled in Buffer: counts.
+        state['posts']['casasem-near'].update(status='BUFFER_ERROR', buffer_status='error')
+        when = buffer_retry.next_slot(queue, state, POST_ID, now)
+        self.assertLess(when - first, dt.timedelta(hours=48))  # An error holds no cadence...
+        self.assertNotEqual(when, first)  # ...though its own slot stays taken (one post per slot).
 
     def test_retry_limit_blocks_with_reason_and_never_resends(self):
         queue, state = fixture(buffer_retry_count=buffer_retry.MAX_RETRIES)
