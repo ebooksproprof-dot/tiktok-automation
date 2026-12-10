@@ -4397,18 +4397,129 @@
       "duration": 32.618333,
       "bytes": 42207698,
       "acquired_at": 1796915288
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "51171",
+      "url": "https://cdn.pixabay.com/video/2020/09/29/51171-463233976_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-51171/",
+      "author": "caelan",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: caelan / Pixabay — https://pixabay.com/videos/id-51171/",
+      "category": "lavanderia",
+      "query": "washing clothesline",
+      "selection_reason": "Provider tags: Genoa, Italy, alley, old-town, building, facade, window, shutter, balcony, laundry, clothesline, hanging-fabric, sunlight, upward-view, historic, architecture, urban, residential, plant, blue-sky, European, travel",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2020/09/29/51171-463233976_large.mp4",
+      "sha256": "68b09bd051e868eb2718c70c63e86383e2568d93ea47b6757e7f5907dc0a964f",
+      "dhash": [
+        "051d99999191d8d8",
+        "13151d1d1991b193",
+        "91b395151d193131",
+        "1131b5153d1d3931",
+        "313334343c1c3830"
+      ],
+      "crop_dhash": {
+        "full": [
+          "051d99999191d8d8",
+          "13151d1d1991b193",
+          "91b395151d193131",
+          "1131b5153d1d3931",
+          "313334343c1c3830"
+        ],
+        "inner90": [
+          "169c999991909990",
+          "11161c1c39303031",
+          "b13196161c383832",
+          "313137163c1c3830",
+          "313236363e1c1830"
+        ],
+        "inner80": [
+          "1e9c181830b099b0",
+          "12961e1c38383032",
+          "313316363e3c3832",
+          "313136163e3e1838",
+          "313236567e3c1838"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 21.688333,
+      "bytes": 15182281,
+      "acquired_at": 1796941474
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796915275,
-    "acquired": 2,
+    "at": 1796941467,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 2,
-    "skipped_known": 2,
+    "download_attempts": 1,
+    "skipped_known": 0,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 1,
+    "skipped_semantic_nomination": 5,
     "diagnostics": [
+      {
+        "provider": "pixabay",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 15,
+          "total_hits": 25,
+          "context_rejected": 14,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 1
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "organizacao",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 5,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 10,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
       {
         "provider": "pixabay",
         "category": "armario",
@@ -4416,13 +4527,13 @@
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 6,
+          "page": 2,
           "raw_hits": 15,
-          "total_hits": 313,
-          "context_rejected": 12,
+          "total_hits": 74,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 3
+          "incompatible_style_rejected": 0
         }
       },
       {
@@ -4437,29 +4548,37 @@
         "provider": "pixabay",
         "category": "lavanderia",
         "status": "search_ok",
-        "eligible_candidates": 12,
+        "eligible_candidates": 1,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
+          "page": 6,
           "raw_hits": 15,
-          "total_hits": 19,
-          "context_rejected": 0,
+          "total_hits": 190,
+          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 3
+          "incompatible_style_rejected": 0
         }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing hangers",
-      "clothesline",
       "towels",
-      "cleaning countertop"
+      "cleaning countertop",
+      "storage hangers",
+      "washing clothesline"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 100,
+    "unreviewed_media_count": 101,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
