@@ -102,11 +102,11 @@ class ArchiveRegistry(unittest.TestCase):
     def test_archived_episodes_never_get_a_slot_or_count_as_planned(self):
         from autonomous_production import choose_slot
         queue = {'posts': [dict(post('casasem-2026-10-17-1'), approved=True, consented_at='2026-12-10T00:00:00Z',
-                                scheduled_at='2026-12-11T10:00:00-03:00')]}
+                                scheduled_at='2026-12-11T19:00:00-03:00')]}
         registry = {'episodes': {'casasem-2026-10-17-1': {'sha256': '1' * 64, 'reason': 'r'}}}
         with patch('archive.load', return_value=registry):
             _, when = choose_slot(queue, {'posts': {}}, dt.datetime(2026, 12, 10, 15, tzinfo=dt.timezone.utc))
-        self.assertEqual(when.isoformat(), '2026-12-10T18:00:00-03:00')  # Not spaced from the archived one.
+        self.assertEqual(when.isoformat(), '2026-12-10T19:00:00-03:00')  # Not spaced from the archived one.
 
 
 class ReleasedTheme(unittest.TestCase):
@@ -134,7 +134,7 @@ class ReleasedTheme(unittest.TestCase):
         archived = copy.deepcopy(next(p for p in queue['posts'] if p['id'] == 'casasem-2026-10-17-1'))
         archived['script_lines'] = list(lines)  # Even if the archived entry carried its script.
         candidate = {'concept': 'flow-nao-misture-produtos', 'script_lines': list(lines),
-                     'scheduled_at': '2026-12-12T10:00:00-03:00'}
+                     'scheduled_at': '2026-12-12T19:00:00-03:00'}
         only = {'posts': [archived]}
         self.assertIsNone(reason(candidate, only, {'posts': {}}))
         with patch('archive.released_ids', return_value=set()):  # Without the release it would block.

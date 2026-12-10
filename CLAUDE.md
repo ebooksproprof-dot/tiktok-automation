@@ -47,8 +47,12 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 - Workflow verde ≠ geração ≠ aprovação ≠ agendamento ≠ publicação. Publicação só conta
   com `publicly_verified: true` em `automation/state.json`.
 - Envio incerto (`SUBMISSION_UNKNOWN`) nunca é reenviado às cegas: reconciliar primeiro.
-- Cadência: no máximo 3 publicações a cada 7 dias móveis, mínimo 48 h entre elas,
-  preferência 10h/18h America/Sao_Paulo (`automation/mission14_policy.py`). É teto, não meta.
+- Cadência: no máximo 3 publicações a cada 7 dias móveis, mínimo 48 h entre elas. É teto, não meta.
+- Horários (decisão do dono, 10/12/2026): **só 19h e 21h America/Sao_Paulo, nunca de manhã**
+  (`mission14_policy.PUBLICATION_HOURS`/`is_publication_slot`; 10h/18h deixaram de valer). Valem para escolha
+  de horário, remarcação após erro do Buffer, `slot_recovery` (que também move entradas nunca enviadas presas
+  em horário antigo) e para todas as validações (`buffer_runner.prepare`, `require_schedule`, etc.).
+  Não há mais teste "fora do horário" (`--soon` usa a próxima janela válida).
   Desde 10/12/2026 (decisão do dono) os 48 h e o teto contam publicações confirmadas
   (`publicly_verified: true`) **e posts já agendados no Buffer** (`mission14_policy.cadence_reservations`);
   tentativas, erros do Buffer e envios/remarcações incertos não contam. O planejador (`choose_slot`)

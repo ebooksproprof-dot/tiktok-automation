@@ -165,6 +165,9 @@ def prepare(post, state, channel_id):
     now = common.utc_now()
     if not when or not now + timedelta(minutes=5) <= when <= now + timedelta(hours=LOOKAHEAD_HOURS):
         raise ValueError(f"Schedule must be 5 minutes to {LOOKAHEAD_HOURS} hours in the future")
+    from mission14_policy import is_publication_slot
+    if not is_publication_slot(when):  # Owner, 2026-12-10: only 19h/21h, never in the morning.
+        raise ValueError("PUBLICATION_SLOT_MUST_BE_19H_OR_21H_SAO_PAULO")
     day = when.astimezone(ZoneInfo('America/Sao_Paulo')).date()
     reserved = set()
     for key, previous in state['posts'].items():

@@ -9,7 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import stage_requested_proofs as s
 
-NOW=dt.datetime(2026,10,20,18,tzinfo=dt.timezone.utc)
+NOW=dt.datetime(2026,10,20,23,tzinfo=dt.timezone.utc)  # 20:00 BRT: the next window is 21h (slot 2)
 
 def proof(index=1):
     body=('video'+str(index)).encode()

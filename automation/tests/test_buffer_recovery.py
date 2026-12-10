@@ -17,7 +17,7 @@ FIXTURE_ID = 'casasem-2099-01-01-9'  # Synthetic: never a real queue/state entry
 
 class BufferRecoveryTests(unittest.TestCase):
     def test_reserve_can_be_scheduled_two_days_ahead_with_bounded_horizon(self):
-        self.post['scheduled_at'] = (NOW+dt.timedelta(hours=48)).isoformat()
+        self.post['scheduled_at'] = (NOW+dt.timedelta(hours=36)).isoformat()  # Next day 21h BRT.
         self.assertEqual(b.prepare(self.post, self.state, 'channel')['channelId'], 'channel')
         self.post['scheduled_at'] = (NOW+dt.timedelta(hours=53)).isoformat()
         with self.assertRaisesRegex(ValueError, '52 hours'):
@@ -29,7 +29,7 @@ class BufferRecoveryTests(unittest.TestCase):
         entry = dict(status='PUBLISH_COMPLETE', publicly_verified=True, sha256='c'*64, buffer_post_id='known',
                      public_urls=['https://www.tiktok.com/@.casasemesforo/video/123'], scheduled_at=proof['scheduled_at'],
                      public_visibility_evidence={'public_playback_verified': True})
-        self.state['posts'] = {'proof': entry, 'evening': {'scheduled_at': '2026-10-21T18:00:00-03:00'}}
+        self.state['posts'] = {'proof': entry, 'evening': {'scheduled_at': '2026-10-21T21:00:00-03:00'}}
         self.post['approval_scope'] = scope
         with patch.object(b.common, 'load_json', return_value={'posts': [proof]}):
             self.assertEqual(b.prepare(self.post, self.state, 'channel')['channelId'], 'channel')
@@ -47,7 +47,7 @@ class BufferRecoveryTests(unittest.TestCase):
         self.state = {'posts': {}}
         self.post = dict(id=FIXTURE_ID, publication_provider='buffer',
                          approved=True, consented_at='2026-10-20T12:00:00Z',
-                         title='Uma dica segura.', scheduled_at=(NOW + dt.timedelta(hours=1)).isoformat(),
+                         title='Uma dica segura.', scheduled_at=(NOW + dt.timedelta(hours=10)).isoformat(),  # 19h BRT
                          video_url='https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-10/proof.mp4',
                          quality=dict(technical_pass=True, editorial_approved=True, sha256='a'*64,
                                       visual_policy_version=1, visual_distinct=True,
@@ -165,13 +165,13 @@ class BufferRecoveryTests(unittest.TestCase):
     def test_two_other_reservations_block_third_same_local_day(self):
         self.state['posts'] = {
             'confirmed': dict(status='PUBLISH_COMPLETE', scheduled_at='2026-10-21T08:00:00-03:00'),
-            'ambiguous': dict(status='SUBMISSION_UNKNOWN', scheduled_at='2026-10-21T18:00:00-03:00')}
+            'ambiguous': dict(status='SUBMISSION_UNKNOWN', scheduled_at='2026-10-21T21:00:00-03:00')}
         with self.assertRaisesRegex(ValueError, 'Daily maximum'):
             b.prepare(self.post, self.state, 'channel')
 
     def test_same_slot_blocks_even_foreign_provider(self):
         self.state['posts']['metricool'] = dict(provider='metricool',
-            scheduled_at={'dateTime': '2026-10-21T10:00:00', 'timezone': 'America/Fortaleza'})
+            scheduled_at={'dateTime': '2026-10-21T19:00:00', 'timezone': 'America/Fortaleza'})
         with self.assertRaisesRegex(ValueError, 'slot already reserved'):
             b.prepare(self.post, self.state, 'channel')
 

@@ -20,7 +20,7 @@ def load_config(path):
     config = json.loads(Path(path).read_text())
     expected = dict(provider='tiktok_symphony', avatar_id='7616458821397659655',
                     voice_name='Keren', locale='pt-BR', width=1080, height=1920,
-                    timezone='America/Sao_Paulo', publication_hours=[10, 18],
+                    timezone='America/Sao_Paulo', publication_hours=[19, 21],
                     additional_budget_brl=0, fallback_voice_allowed=False,
                     fallback_avatar_allowed=False)
     for key, value in expected.items():

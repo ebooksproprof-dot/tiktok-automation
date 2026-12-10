@@ -1,7 +1,7 @@
 """One reviewed free-stock recovery proof, using the existing renderer and queue.
 
 No generation service or publisher here. --stage is cloud-only and single-use.
-The first proof may be scheduled shortly ahead; recurring slots stay 10h/18h.
+Proofs use the same 19h/21h Sao Paulo windows as every publication (owner, 2026-12-10).
 """
 import argparse
 import datetime as dt
@@ -54,15 +54,11 @@ def schedule(queue, state, now, soon=False):
         if p.get('scheduled_at'):
             reservations.append(stamp(p['scheduled_at']).astimezone(brt))
     local = now.astimezone(brt)
-    if soon:
-        chosen = (local + dt.timedelta(minutes=15)).replace(microsecond=0)
-        # The validation proof consumes one of the same two daily reservations.
-        occupied = {x for x in reservations if x.date() == chosen.date()}
-        if len(occupied) >= 2 or chosen in occupied:
-            raise ValueError('DAILY_CAPACITY_RESERVED')
-        return chosen
+    # Owner, 2026-12-10: only 19h/21h Sao Paulo are valid, never off-slot or in the
+    # morning, so `soon` takes the nearest valid window like any other run.
+    from mission14_policy import PUBLICATION_HOURS
     for day in (0, 1):
-        for hour in (10, 18):
+        for hour in PUBLICATION_HOURS:
             chosen = (local + dt.timedelta(days=day)).replace(hour=hour, minute=0, second=0, microsecond=0)
             if (dt.timedelta(minutes=20) < chosen-local < dt.timedelta(hours=26)
                     and chosen not in reservations

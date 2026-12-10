@@ -6,6 +6,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import buffer_runner as b
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from window_helper import next_window
 
 
 class BufferSafetyTests(unittest.TestCase):
@@ -18,7 +20,7 @@ class BufferSafetyTests(unittest.TestCase):
         self.post = {"id": "casasem-test", "publication_provider": "buffer",
                      "approved": True, "consented_at": "2026-01-01T00:00:00Z",
                      "title": "Uma dica segura #CasaSemEsforco",
-                     "scheduled_at": (b.common.utc_now() + timedelta(hours=1)).isoformat(),
+                     "scheduled_at": next_window(b.common.utc_now() + timedelta(minutes=10)).isoformat(),
                      "video_url": "https://ebooksproprof-dot.github.io/tiktok-automation/public/rendered/daily/test.mp4",
                      "quality": {"technical_pass": True, "editorial_approved": True, "sha256": "a" * 64,
                                  "visual_policy_version": 1, "visual_distinct": True,

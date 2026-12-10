@@ -62,11 +62,11 @@ class ReviewedHandoffTiming(unittest.TestCase):
         return result, stores, publish, register
 
     def test_new_handoff_never_reserves_a_slot_the_runner_cannot_reach(self):
-        now = dt.datetime(2030, 1, 7, 9, 30, tzinfo=BRT).astimezone(dt.timezone.utc)
+        now = dt.datetime(2030, 1, 7, 18, 30, tzinfo=BRT).astimezone(dt.timezone.utc)
         result, stores, publish, _ = self.run_stage(now, {'posts': []}, {'posts': {}})
         when = dt.datetime.fromisoformat(result['scheduled_at'])
-        # 10:00 is only 30 minutes away; the next preferred hour is used instead.
-        self.assertEqual(when.astimezone(BRT).hour, 18)
+        # 19:00 is only 30 minutes away; the next window (21h) is used instead.
+        self.assertEqual(when.astimezone(BRT).hour, 21)
         self.assertGreaterEqual(when - now, reviewed_episode_stage.HANDOFF_LEAD)
         self.assertEqual(result['status'], 'QUEUED')
         self.assertFalse(result['publication_confirmed'])
@@ -79,8 +79,8 @@ class ReviewedHandoffTiming(unittest.TestCase):
                 'publishing_status': 'READY_FOR_EXISTING_BUFFER_RUNNER'}
 
     def test_unsubmitted_missed_slot_moves_only_its_schedule(self):
-        now = dt.datetime(2030, 1, 7, 10, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
-        missed = '2030-01-07T10:00:00-03:00'
+        now = dt.datetime(2030, 1, 7, 19, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
+        missed = '2030-01-07T19:00:00-03:00'
         result, stores, publish, register = self.run_stage(now, {'posts': [self.existing(missed)]}, {'posts': {}})
         self.assertEqual(result['status'], 'RESCHEDULED_BEFORE_SUBMISSION')
         self.assertEqual(result['post_id'], 'casasem-2030-01-07-1')
@@ -96,8 +96,8 @@ class ReviewedHandoffTiming(unittest.TestCase):
         register.assert_called_once()
 
     def test_any_provider_receipt_blocks_rescheduling(self):
-        now = dt.datetime(2030, 1, 7, 10, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
-        post = self.existing('2030-01-07T10:00:00-03:00')
+        now = dt.datetime(2030, 1, 7, 19, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
+        post = self.existing('2030-01-07T19:00:00-03:00')
         for status in ('SUBMISSION_UNKNOWN', 'SCHEDULED', 'PUBLISH_COMPLETE'):
             with self.subTest(status=status):
                 state = {'posts': {post['id']: {'provider': 'buffer', 'status': status}}}
@@ -108,14 +108,14 @@ class ReviewedHandoffTiming(unittest.TestCase):
 
     def test_future_reachable_slot_is_kept(self):
         now = dt.datetime(2030, 1, 7, 8, 0, tzinfo=BRT).astimezone(dt.timezone.utc)
-        post = self.existing('2030-01-07T10:00:00-03:00')
+        post = self.existing('2030-01-07T19:00:00-03:00')
         result, stores, _, _ = self.run_stage(now, {'posts': [post]}, {'posts': {}})
         self.assertEqual(result['status'], 'ALREADY_QUEUED_DO_NOT_REPEAT')
         self.assertEqual(stores.saves, [])
 
     def test_changed_media_is_still_refused(self):
-        now = dt.datetime(2030, 1, 7, 10, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
-        post = self.existing('2030-01-07T10:00:00-03:00')
+        now = dt.datetime(2030, 1, 7, 19, 20, tzinfo=BRT).astimezone(dt.timezone.utc)
+        post = self.existing('2030-01-07T19:00:00-03:00')
         post['quality']['sha256'] = 'c' * 64
         with self.assertRaisesRegex(ValueError, 'EXISTING_DRAFT_MEDIA_CHANGED'):
             self.run_stage(now, {'posts': [post]}, {'posts': {}})
@@ -126,22 +126,22 @@ class DurableLedgerReslot(unittest.TestCase):
         from mission15_stage import register_output
         store = Mock()
         store.load.return_value = ({'outputs': {'p': old}}, 'v1')
-        post = {'id': 'p', 'origin_draft_id': 'fixture', 'scheduled_at': '2030-01-08T21:00:00+00:00',
+        post = {'id': 'p', 'origin_draft_id': 'fixture', 'scheduled_at': '2030-01-09T00:00:00+00:00',
                 'schedule_recovery': 'MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE', 'quality': {'sha256': SHA}}
         with patch('video_stock.GitHubStore', return_value=store):
             register_output(post, 'fixture-token')
         return store
 
     def test_queued_entry_mirrors_reslot(self):
-        store = self.register({'status': 'QUEUED', 'sha256': SHA, 'scheduled_at': '2030-01-07T13:00:00+00:00',
+        store = self.register({'status': 'QUEUED', 'sha256': SHA, 'scheduled_at': '2030-01-07T22:00:00+00:00',
                                'publicly_verified': False})
         saved = store.save.call_args.args[0]['outputs']['p']
-        self.assertEqual(saved['scheduled_at'], '2030-01-08T21:00:00+00:00')
-        self.assertEqual(saved['original_scheduled_at'], '2030-01-07T13:00:00+00:00')
+        self.assertEqual(saved['scheduled_at'], '2030-01-09T00:00:00+00:00')
+        self.assertEqual(saved['original_scheduled_at'], '2030-01-07T22:00:00+00:00')
 
     def test_reconciled_receipt_is_never_rewritten(self):
         store = self.register({'status': 'PUBLISH_COMPLETE', 'sha256': SHA,
-                               'scheduled_at': '2030-01-07T13:00:00+00:00', 'publicly_verified': True})
+                               'scheduled_at': '2030-01-07T22:00:00+00:00', 'publicly_verified': True})
         store.save.assert_not_called()
 
 

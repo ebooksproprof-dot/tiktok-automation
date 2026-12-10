@@ -16,6 +16,7 @@ import visual_library as visual
 from content_catalog import category, fingerprint
 from media_quality import validate
 from release_media import publish
+from mission14_policy import PUBLICATION_HOURS, slot_number  # 19h/21h (owner, 2026-12-10)
 
 TZ = ZoneInfo('America/Fortaleza')
 ID_PATTERN = re.compile(r'casasem-(\d{4}-\d{2}-\d{2})-([12])')
@@ -26,7 +27,7 @@ def read(path, default):
 
 
 def next_slot(queue, state, now):
-    planned = now.astimezone(TZ).replace(hour=10, minute=0, second=0, microsecond=0)
+    planned = now.astimezone(TZ).replace(hour=PUBLICATION_HOURS[0], minute=0, second=0, microsecond=0)
     entries = {p['id']: p for p in queue['posts']}
     entries.update(state.get('posts', {}))
     occupied_days = {}
@@ -48,12 +49,12 @@ def next_slot(queue, state, now):
     for _ in range(62):
         candidate = r.future_slot(planned, queue, state, '__new_requested_proof__', now=now)
         day = candidate.date().isoformat()
-        identity = f'casasem-{day}-{1 if candidate.hour == 10 else 2}'
+        identity = f'casasem-{day}-{slot_number(candidate)}'
         if identity not in entries and len(occupied_days.get(day, ())) < 2:
             return identity, candidate
-        planned = ((candidate + dt.timedelta(days=1)).replace(hour=10)
-                   if candidate.hour == 18 or len(occupied_days.get(day, ())) >= 2
-                   else candidate.replace(hour=18))
+        planned = ((candidate + dt.timedelta(days=1)).replace(hour=PUBLICATION_HOURS[0])
+                   if candidate.hour == PUBLICATION_HOURS[-1] or len(occupied_days.get(day, ())) >= 2
+                   else candidate.replace(hour=PUBLICATION_HOURS[-1]))
     raise ValueError('NO_SAFE_FUTURE_SLOT')
 
 

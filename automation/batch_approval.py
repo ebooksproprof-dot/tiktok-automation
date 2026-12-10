@@ -94,8 +94,9 @@ def approve(queue, state, manifest, now=None, legacy=None):
         local = due.astimezone(TZ)
         if due < now + dt.timedelta(minutes=5) or due > now + dt.timedelta(days=7):
             raise ValueError('SLOT_EXPIRED_OR_OUTSIDE_SEVEN_DAY_BATCH_WINDOW')
-        if (local.hour not in (10, 18) or local.minute or local.second or local.microsecond):
-            raise ValueError('ONLY_10H_OR_18H_SLOTS_ALLOWED')
+        from mission14_policy import is_publication_slot
+        if not is_publication_slot(local):
+            raise ValueError('ONLY_19H_OR_21H_SLOTS_ALLOWED')
         sha = item['sha256']
         other_posts = [p for p in queue['posts'] if p['id'] != post['id']]
         other_posts += list(state.get('posts', {}).values())

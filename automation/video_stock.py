@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from mission14_policy import PUBLICATION_HOURS  # 19h/21h (owner, 2026-12-10)
 import re
 import tempfile
 import urllib.error
@@ -265,7 +266,7 @@ def add_video(state, metadata, now):
 
 
 def schedule(state, now, occupied_slots=()):
-    """Reserve future 10h/18h local slots; retain past reservations for audit."""
+    """Reserve future 19h/21h local slots; retain past reservations for audit."""
     now = instant(now)
     # Missed local reservations are safe to move only before any external attempt.
     # Preserve history instead of losing an otherwise usable video after cron delay.
@@ -286,7 +287,7 @@ def schedule(state, now, occupied_slots=()):
 
     for offset in range(366):
         date = day + timedelta(days=offset)
-        for hour in (10, 18):
+        for hour in PUBLICATION_HOURS:
             slot = datetime(date.year, date.month, date.day, hour, tzinfo=BRT)
             if slot <= now + timedelta(minutes=10) or stamp(slot) in occupied:
                 continue

@@ -60,6 +60,24 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 1.0 Horários de publicação: 19h e 21h de Brasília (10/12/2026, decisão do dono)
+
+- Motivo: 19h–21h é a janela de maior engajamento no Brasil; o dono quer sair da manhã. Nunca publicar de manhã.
+- Fonte única: `mission14_policy.PUBLICATION_HOURS = (19, 21)`, `is_publication_slot`, `slot_number`
+  (`casasem-AAAA-MM-DD-1` = 19h, `-2` = 21h). `LEGACY_PUBLICATION_HOURS = (10, 18)` só serve para ler o histórico.
+- Trocado em: `autonomous_production.choose_slot` (o `--soon` não cria mais horário avulso), `buffer_retry`
+  (remarcação após erro e adoção de remarcação feita no Buffer), `slot_recovery` (horário perdido e, agora,
+  entrada nunca enviada presa fora da janela → `OFF_WINDOW_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE`),
+  `buffer_runner.prepare` e `require_schedule` (recusam `PUBLICATION_SLOT_MUST_BE_19H_OR_21H_SAO_PAULO`),
+  `render_daily`, `video_stock`, `stock_publish`, `batch_approval`, `review_batch44`, `stage_requested_proofs`,
+  `mission91_proof`, `daily_coverage`, `confirm_near_due`, `symphony.json`.
+- Crons: runner prepara às 18:07/20:07 BRT e verifica às 19:17/20:17/21:17/22:17; `video-stock` confere às
+  19:37/21:37; produção de reserva às 03:20/08:20/16:20/22:20 BRT.
+- Cadência inalterada: ≤3 em 7 dias móveis, ≥48 h, um post por slot, ≤2 por dia.
+- Estado conferido na troca: nenhum post futuro agendado no Buffer nem na fila (estoque zero), então nada foi
+  remarcado. Registros antigos às 10h/18h continuam como histórico.
+- Teste: `tests/test_publication_windows.py` (nenhum horário de manhã é escolhido; 19h e 21h são as únicas janelas).
+
 ## 0.9 Novo padrão de legenda queimada (10/12/2026, pedido do dono)
 
 - Motivo: no `casasem-2026-12-08-2` a legenda ficava no meio da tela e sobre a ação. Cada linha tinha uma caixa preta

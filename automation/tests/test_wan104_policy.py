@@ -43,7 +43,7 @@ def post_fixture():
     return {'id': 'casasem-2026-11-07-wan104', 'owner_mission': '10.4', 'wan104_first_public_test': True,
         'approval_scope': policy.SCOPE, 'video_origin': 'ai_only30', 'quality': quality_fixture(),
         'publication_provider': 'buffer', 'approved': True, 'consented_at': '2026-11-07T00:00:00Z',
-        'scheduled_at': '2026-11-07T11:00:00-03:00', 'ai_disclosure_required': True,
+        'scheduled_at': '2026-11-07T21:00:00-03:00', 'ai_disclosure_required': True,
         'video_url': 'https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-11/trial.mp4',
         'title': 'Cenas geradas por IA. Organização ilustrativa, sem alegações sobre produtos.'}
 
@@ -75,14 +75,17 @@ class WanPublishingPolicyTests(unittest.TestCase):
 
     def test_extra_trial_preserves_regular_occupied_slots_and_ai_label(self):
         post = post_fixture()
-        state = {'posts': {'morning': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'scheduled_at': '2026-11-07T10:00:00-03:00'},
-                           'evening': {'provider': 'buffer', 'status': 'SCHEDULED', 'scheduled_at': '2026-11-07T18:00:00-03:00'}}}
+        # A legacy morning record (before 2026-12-10) and the 19h slot already hold the day.
+        state = {'posts': {'legacy-morning': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'scheduled_at': '2026-11-07T08:00:00-03:00'},
+                           'evening': {'provider': 'buffer', 'status': 'SCHEDULED', 'scheduled_at': '2026-11-07T19:00:00-03:00'}}}
         date = dt.datetime(2026, 11, 7, 13, 30, tzinfo=dt.timezone.utc)
         with patch.object(buffer.common, 'utc_now', return_value=date), patch.object(buffer.common, 'load_json', return_value={'posts': [post]}), patch.object(buffer, 'require_evidence'):
             result = buffer.prepare(post, state, 'channel')
             self.assertTrue(result['metadata']['tiktok']['isAiGenerated'])
             unauthorized = copy.deepcopy(post); unauthorized['wan104_first_public_test'] = False
             with self.assertRaisesRegex(ValueError, 'Daily maximum'): buffer.prepare(unauthorized, state, 'channel')
+            morning = copy.deepcopy(post); morning['scheduled_at'] = '2026-11-07T11:00:00-03:00'
+            with self.assertRaisesRegex(ValueError, '19H_OR_21H'): buffer.prepare(morning, {'posts': {}}, 'channel')
 
     def test_trial_slot_collision_is_still_blocked(self):
         post = post_fixture()
@@ -93,6 +96,7 @@ class WanPublishingPolicyTests(unittest.TestCase):
 
     def test_no_exemption_for_scheduled_or_unverified_trial(self):
         post = post_fixture()
+        post['scheduled_at'] = '2026-11-07T11:00:00-03:00'  # Historical off-slot trial record.
         entry = {'provider': 'buffer', 'status': 'SCHEDULED', 'sha256': post['quality']['sha256'],
                  'buffer_post_id': 'existing-id', 'publicly_verified': False}
         day = dt.date(2026, 11, 7)

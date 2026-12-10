@@ -165,7 +165,7 @@ class ContinuitySimulationTests(unittest.TestCase):
             def append(origin):
                 ident, when = production.choose_slot(queue, state, now)
                 self.assertEqual(when.minute, 0)
-                self.assertIn(when.hour, (10, 18))
+                self.assertIn(when.hour, (19, 21))
                 self.assertGreater(when, now)
                 self.assertNotIn(when.isoformat(), slots)
                 slots.add(when.isoformat())
@@ -312,15 +312,15 @@ class CancelledSlotRecoveryTests(unittest.TestCase):
     def test_rejected_slots_release_only_after_conclusive_cancellation_and_keep_unique_id(self):
         from autonomous_production import choose_slot
         now = dt.datetime(2026, 11, 18, 6, tzinfo=dt.timezone.utc)
-        bad = {'id': 'casasem-2026-11-18-1', 'scheduled_at': '2026-11-18T10:00:00-03:00',
+        bad = {'id': 'casasem-2026-11-18-1', 'scheduled_at': '2026-11-18T19:00:00-03:00',
                'approved': False, 'publishing_status': 'EDITORIALLY_REJECTED_CONTEXT'}
-        evening = {'id': 'casasem-2026-11-18-2', 'scheduled_at': '2026-11-18T18:00:00-03:00', 'approved': True}
+        evening = {'id': 'casasem-2026-11-18-2', 'scheduled_at': '2026-11-18T21:00:00-03:00', 'approved': True}
         queue = {'posts': [bad, evening]}
         state = {'posts': {bad['id']: {'status': 'SCHEDULED', 'scheduled_at': bad['scheduled_at']}}}
         self.assertNotEqual(choose_slot(queue, state, now)[1].date(), now.date())
         state['posts'][bad['id']].update(status='CANCELLED_EDITORIAL', buffer_status='deleted')
         ident, when = choose_slot(queue, state, now)
-        self.assertEqual(when.hour, 10); self.assertEqual(when.date(), now.date())
+        self.assertEqual(when.hour, 19); self.assertEqual(when.date(), now.date())
         self.assertEqual(ident, 'casasem-2026-11-18-1-r1')
         self.assertNotEqual(ident, bad['id'])
         state['posts'][bad['id']]['status'] = 'UNKNOWN'
@@ -329,11 +329,11 @@ class CancelledSlotRecoveryTests(unittest.TestCase):
     def test_buffer_accepts_new_media_after_verified_deletion_but_holds_uncertain_reservation(self):
         import buffer_runner as buffer
         from test_wan104_policy import post_fixture
-        post = post_fixture(); post.update(id='casasem-2026-11-18-1-r1', scheduled_at='2026-11-18T10:00:00-03:00')
+        post = post_fixture(); post.update(id='casasem-2026-11-18-1-r1', scheduled_at='2026-11-18T19:00:00-03:00')
         state = {'posts': {'old1': {'provider': 'buffer', 'status': 'CANCELLED_EDITORIAL',
             'buffer_status': 'deleted', 'scheduled_at': post['scheduled_at'], 'sha256': 'e'*64},
             'old2': {'provider': 'buffer', 'status': 'CANCELLED_EDITORIAL', 'buffer_status': 'deleted',
-                     'scheduled_at': '2026-11-18T18:00:00-03:00', 'sha256': 'f'*64}}}
+                     'scheduled_at': '2026-11-18T21:00:00-03:00', 'sha256': 'f'*64}}}
         now = dt.datetime(2026, 11, 18, 6, tzinfo=dt.timezone.utc)
         with patch.object(buffer.common, 'utc_now', return_value=now), patch.object(buffer, 'require_evidence'):
             self.assertEqual(buffer.prepare(post, state, 'channel')['channelId'], 'channel')

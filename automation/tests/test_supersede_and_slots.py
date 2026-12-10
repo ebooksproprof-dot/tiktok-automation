@@ -32,7 +32,7 @@ SHA = '0804ab67' + 'a' * 56
 NOW = dt.datetime(2026, 12, 8, 17, 17, tzinfo=dt.timezone.utc)
 
 
-def flow_post(post_id=OLD_ID, when='2026-12-08T18:00:00-03:00', sha=SHA, **extra):
+def flow_post(post_id=OLD_ID, when='2026-12-08T21:00:00-03:00', sha=SHA, **extra):
     post = {'id': post_id, 'origin_draft_id': FOLDER, 'video_origin': 'google_flow_veo',
             'publication_provider': 'buffer', 'scheduled_at': when, 'approved': True,
             'consented_at': '2026-12-08T09:00:00+00:00', 'title': 'Panela queimada #CasaSemEsforco',
@@ -46,7 +46,7 @@ def flow_post(post_id=OLD_ID, when='2026-12-08T18:00:00-03:00', sha=SHA, **extra
 def inventory_with_queued():
     return {'version': 1, 'episodes': {'ep': {
         'folder': FOLDER, 'drive_folder_id': 'ep', 'status': 'QUEUED', 'post_id': OLD_ID,
-        'scheduled_at': '2026-12-08T18:00:00-03:00', 'video_sha256': SHA, 'drive_moved': True}}}
+        'scheduled_at': '2026-12-08T21:00:00-03:00', 'video_sha256': SHA, 'drive_moved': True}}}
 
 
 class FlowEditorialReceipt(unittest.TestCase):
@@ -141,13 +141,13 @@ class Supersede(unittest.TestCase):
         flow_supersede.supersede(queue, state, inventory_with_queued(), OLD_ID, 'reprocess', now=NOW)
         post_id, when = self.queue_again(queue, state)
         self.assertNotEqual(post_id, OLD_ID)  # Never reuses an attempted ID.
-        self.assertEqual(when, '2026-12-08T18:00:00-03:00')  # The superseded slot is released.
+        self.assertEqual(when, '2026-12-08T19:00:00-03:00')  # The superseded slot is released.
         self.assertEqual(self.queue_again(queue, state), (post_id, when))
         self.assertEqual([p['id'] for p in queue['posts']], [OLD_ID, post_id])
 
     def test_without_supersede_the_queued_entry_is_returned_not_reopened(self):
         queue, state = {'posts': [flow_post()]}, {'posts': {}}
-        self.assertEqual(self.queue_again(queue, state), (OLD_ID, '2026-12-08T18:00:00-03:00'))
+        self.assertEqual(self.queue_again(queue, state), (OLD_ID, '2026-12-08T21:00:00-03:00'))
         self.assertEqual(len(queue['posts']), 1)
 
     def test_superseded_entry_does_not_count_as_aired_history(self):
@@ -175,7 +175,7 @@ class Reprocess(unittest.TestCase):
                      patch('flow_drive.session_from_env', return_value=(None, 'sa@example.invalid')), \
                      patch('flow_drive.Drive', return_value=drive), \
                      patch.object(flow_ingest, 'process', return_value=prepared) as process, \
-                     patch.object(flow_ingest, 'queue_episode', return_value=('casasem-2026-12-08-2', '2026-12-08T18:00:00-03:00')), \
+                     patch.object(flow_ingest, 'queue_episode', return_value=('casasem-2026-12-08-2', '2026-12-08T21:00:00-03:00')), \
                      patch.dict('os.environ', {'GH_TOKEN': 'fixture'}):
                     flow_ingest.run(now=NOW)
             finally:
@@ -207,35 +207,35 @@ class SlotRecovery(unittest.TestCase):
         contract.start(); self.addCleanup(contract.stop)
 
     def test_missed_never_sent_post_moves_to_the_next_valid_slot(self):
-        queue, state = {'posts': [flow_post('casasem-2026-12-06-1', when='2026-12-06T10:00:00-03:00')]}, {'posts': {}}
+        queue, state = {'posts': [flow_post('casasem-2026-12-06-1', when='2026-12-06T19:00:00-03:00')]}, {'posts': {}}
         moved, skipped = slot_recovery.recover(queue, state, NOW)
         post = queue['posts'][0]
-        self.assertEqual((moved[0]['from'], post['scheduled_at']), ('2026-12-06T10:00:00-03:00', '2026-12-08T18:00:00-03:00'))
+        self.assertEqual((moved[0]['from'], post['scheduled_at']), ('2026-12-06T19:00:00-03:00', '2026-12-08T19:00:00-03:00'))
         self.assertEqual((post['original_scheduled_at'], post['schedule_recovery']),
-                         ('2026-12-06T10:00:00-03:00', 'MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE'))
+                         ('2026-12-06T19:00:00-03:00', 'MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE'))
         self.assertIs(post['approved'], True)
         self.assertEqual((skipped, slot_recovery.recover(queue, state, NOW)), ([], ([], [])))  # Stable once moved.
 
     def test_new_slot_respects_48h_and_three_per_seven_days(self):
         from mission14_policy import allowed_slot
         published = {'casasem-2026-12-07-1': {'provider': 'buffer', 'status': 'SCHEDULED', 'publicly_verified': True,
-                                              'scheduled_at': '2026-12-07T10:00:00-03:00'}}
-        queue = {'posts': [flow_post('casasem-2026-12-05-1', when='2026-12-05T18:00:00-03:00'),
-                           flow_post('casasem-2026-12-12-1', when='2026-12-12T10:00:00-03:00', sha='b' * 64)]}
+                                              'scheduled_at': '2026-12-07T19:00:00-03:00'}}
+        queue = {'posts': [flow_post('casasem-2026-12-05-1', when='2026-12-05T21:00:00-03:00'),
+                           flow_post('casasem-2026-12-12-1', when='2026-12-12T19:00:00-03:00', sha='b' * 64)]}
         moved, _ = slot_recovery.recover(queue, {'posts': published}, NOW)
         new = dt.datetime.fromisoformat(queue['posts'][0]['scheduled_at'])
-        self.assertEqual(new.isoformat(), '2026-12-09T10:00:00-03:00')  # Exactly 48 h after 12-07, 3 days before 12-12.
-        self.assertIn(new.hour, (10, 18))
-        others = [dt.datetime.fromisoformat(x) for x in ('2026-12-07T10:00:00-03:00', '2026-12-12T10:00:00-03:00')]
+        self.assertEqual(new.isoformat(), '2026-12-09T19:00:00-03:00')  # Exactly 48 h after 12-07, 3 days before 12-12.
+        self.assertIn(new.hour, (19, 21))
+        others = [dt.datetime.fromisoformat(x) for x in ('2026-12-07T19:00:00-03:00', '2026-12-12T19:00:00-03:00')]
         self.assertTrue(allowed_slot(new, others))
         self.assertTrue(all(abs((new - o).total_seconds()) >= 48 * 3600 for o in others))
 
     def test_sent_superseded_or_unpublishable_posts_are_not_moved(self):
-        past = '2026-12-06T10:00:00-03:00'
+        past = '2026-12-06T19:00:00-03:00'
         provider = flow_post('casasem-2026-12-06-1', when=past)
-        superseded = flow_post('casasem-2026-12-04-1', when='2026-12-04T10:00:00-03:00')
+        superseded = flow_post('casasem-2026-12-04-1', when='2026-12-04T19:00:00-03:00')
         flow_supersede.supersede({'posts': [superseded]}, {'posts': {}}, {'episodes': {}}, superseded['id'], 'x', now=NOW)
-        blocked = flow_post('casasem-2026-12-02-1', when='2026-12-02T10:00:00-03:00',
+        blocked = flow_post('casasem-2026-12-02-1', when='2026-12-02T19:00:00-03:00',
                             quality={'sha256': 'c' * 64, 'technical_pass': True, 'editorial_approved': False})
         queue = {'posts': [provider, superseded, blocked]}
         state = {'posts': {provider['id']: {'provider': 'buffer', 'status': 'SUBMISSION_UNKNOWN', 'scheduled_at': past}}}
@@ -247,7 +247,7 @@ class SlotRecovery(unittest.TestCase):
         self.assertEqual(queue, before)
 
     def test_future_slot_is_left_alone_and_mirrors_only_existing_records(self):
-        queue = {'posts': [flow_post(when='2026-12-08T18:00:00-03:00')]}
+        queue = {'posts': [flow_post(when='2026-12-08T21:00:00-03:00')]}
         self.assertEqual(slot_recovery.recover(queue, {'posts': {}}, NOW), ([], []))
         moved = [{'post_id': OLD_ID, 'from': 'a', 'to': 'b'}]
         ledger = {'outputs': {OLD_ID: {'status': 'QUEUED', 'scheduled_at': 'a', 'publicly_verified': False},
@@ -259,7 +259,7 @@ class SlotRecovery(unittest.TestCase):
         self.assertNotIn('casasem-new', ledger['outputs'])
         inventory = slot_recovery.mirror_inventory(inventory_with_queued(), moved)
         self.assertEqual((inventory['episodes']['ep']['scheduled_at'], inventory['episodes']['ep']['original_scheduled_at']),
-                         ('b', '2026-12-08T18:00:00-03:00'))
+                         ('b', '2026-12-08T21:00:00-03:00'))
 
     def test_runner_workflow_reslots_after_the_lease_and_before_publication(self):
         text = (Path(__file__).resolve().parents[2]/'.github/workflows/tiktok-online-runner.yml').read_text()

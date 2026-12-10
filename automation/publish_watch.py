@@ -7,7 +7,7 @@ This watcher is cheap (stdlib only, no Buffer call, no secret but the workflow t
 runs every 20 minutes; it dispatches the full runner only when there is due work:
   - SUBMIT_BEFORE_SLOT: an approved, publishable, never-sent entry whose slot is within the
     runner's submission window (5 min .. LOOKAHEAD_HOURS ahead). Buffer receives
-    dueAt=scheduled_at, so publication happens exactly at the reserved 10h/18h slot.
+    dueAt=scheduled_at, so publication happens exactly at the reserved 19h/21h slot.
   - MISSED_SLOT_RESLOT: the slot passed before any provider write; the runner's
     slot_recovery step moves it to the next valid cadence slot (it is never sent late).
   - VERIFY_AFTER_SLOT: a Buffer post whose time passed still lacks public verification.

@@ -19,7 +19,7 @@ class ReserveTests(unittest.TestCase):
     def test_year_boundary_has_unique_two_slots_per_day(self):
         plans = r.planned_reserve_slots(dt.date(2026, 12, 31), 3)
         self.assertEqual(len(set(plans)), 6)
-        self.assertEqual(plans[-1], (dt.date(2027, 1, 2), 2, 18))
+        self.assertEqual(plans[-1], (dt.date(2027, 1, 2), 2, 21))
 
     def test_existing_today_is_preserved_future_reserve_stays_unapproved(self):
         today = dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
