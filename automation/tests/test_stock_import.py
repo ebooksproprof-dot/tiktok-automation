@@ -142,7 +142,7 @@ class StockImportTests(unittest.TestCase):
             item = v.add_video(state, candidate, now)
             v.schedule(state, now)
             self.assertEqual(stock_publish.check_item(item, {'posts': {}}, {'posts': []}, now),
-                             v.instant('2026-10-28T13:00:00Z'))
+                             v.instant('2026-10-28T22:00:00Z'))
             item['commercial_content'] = True
             with self.assertRaisesRegex(ValueError, 'Commercial'):
                 stock_publish.check_item(item, {'posts': {}}, {'posts': []}, now)

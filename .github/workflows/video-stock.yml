@@ -23,7 +23,7 @@ on:
   schedule:
     # Schedule remotely ahead of time; GitHub cron is not an exact-time SLA.
     - cron: '37 0,6,12,18 * * *'
-    - cron: '37 13,21 * * *'
+    - cron: '37 22,0 * * *' # BRT 19:37/21:37, after the 19h/21h slots
 
 permissions:
   contents: write

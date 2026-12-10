@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       first_test_soon:
-        description: 'First real proof in 15 minutes; recurring 10h/18h unchanged'
+        description: 'Proof at the nearest 19h/21h slot (off-slot proofs ended 2026-12-10)'
         type: boolean
         default: false
 permissions:

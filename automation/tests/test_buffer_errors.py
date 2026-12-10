@@ -42,7 +42,7 @@ def fixture(due=None, **entry):
     due = due or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3))
     state = {'posts': {
         'casasem-old-1': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'publicly_verified': True,
-                          'scheduled_at': slot(-8, 10).isoformat(), 'sha256': '01' * 32},
+                          'scheduled_at': slot(-8, 19).isoformat(), 'sha256': '01' * 32},
         POST_ID: dict({'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': REMOTE_ID, 'sha256': SHA,
                        'script_sha256': 'c' * 64, 'scheduled_at': due.isoformat(), 'buffer_status': 'scheduled',
                        'publicly_verified': False,
@@ -199,7 +199,7 @@ class ReschedulesInPlace(unittest.TestCase):
         self.assertEqual(set(variables['input']), {'id', 'mode', 'dueAt'})  # Nothing else changes.
         self.assertEqual((variables['input']['id'], variables['input']['mode']), (REMOTE_ID, 'customScheduled'))
         due = dt.datetime.fromisoformat(variables['input']['dueAt'])
-        self.assertIsNotNone(due.utcoffset())  # ISO 8601 with offset, e.g. 2026-12-09T18:00:00-03:00.
+        self.assertIsNotNone(due.utcoffset())  # ISO 8601 with offset, e.g. 2026-12-09T21:00:00-03:00.
         self.assertEqual(due.utcoffset(), dt.timedelta(hours=-3))
         self.assertTrue(buffer_retry.preferred(due))
 
@@ -230,7 +230,7 @@ class ReschedulesInPlace(unittest.TestCase):
     def test_retry_slot_respects_48h_and_weekly_limit(self):
         now = dt.datetime.now(dt.timezone.utc)
         queue, state = fixture()
-        published = slot(-1, 18)  # An effective publication yesterday evening.
+        published = slot(-1, 21)  # An effective publication yesterday evening.
         state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                           'publicly_verified': True, 'scheduled_at': published.isoformat()}
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
@@ -271,9 +271,9 @@ class ReschedulesInPlace(unittest.TestCase):
         self.assertNotIn('retry_target', entry)
 
     def test_uncertain_reschedule_is_reconciled_by_id_not_repeated(self):
-        target = slot(3, 18).isoformat()
+        target = slot(3, 21).isoformat()
         entry = {'status': 'RETRY_UNKNOWN', 'retry_target': target, 'buffer_status': 'error', 'buffer_retry_count': 1,
-                 'buffer_post_id': REMOTE_ID, 'scheduled_at': slot(-1, 10).isoformat()}
+                 'buffer_post_id': REMOTE_ID, 'scheduled_at': slot(-1, 19).isoformat()}
         for remote_status, remote_due, expected in (('scheduled', target, 'SCHEDULED'), ('error', None, 'BUFFER_ERROR')):
             with self.subTest(remote_status=remote_status):
                 current = copy.deepcopy(entry)
@@ -313,7 +313,7 @@ class NeverDuplicates(unittest.TestCase):
         try:
             state = {'posts': {POST_ID: {'provider': 'buffer', 'status': 'BUFFER_ERROR', 'buffer_post_id': REMOTE_ID,
                                          'sha256': '9c' * 32, 'script_sha256': 'c' * 64,
-                                         'scheduled_at': slot(-3, 10).isoformat()}}}
+                                         'scheduled_at': slot(-3, 19).isoformat()}}}
             post = dict(case.post, script_sha256='c' * 64)
             with self.assertRaisesRegex(ValueError, 'BUFFER_POST_ALREADY_EXISTS_FOR_EPISODE:' + POST_ID):
                 b.prepare(post, state, 'channel')
@@ -322,16 +322,16 @@ class NeverDuplicates(unittest.TestCase):
 
 
 class ReconcilesBufferSideReschedule(unittest.TestCase):
-    """Point 4: the owner moved the errored post to 18:00 in Buffer."""
+    """Point 4: the owner moved the errored post to another valid slot in Buffer."""
 
     def test_daily_coverage_follows_the_reconciled_slot_not_the_stale_queue_time(self):
         import daily_coverage
-        day = dt.datetime(2026, 12, 9, 15, 30, tzinfo=dt.timezone.utc)  # After 10:00, before 18:00 BRT.
-        queue, state = fixture(due=dt.datetime(2026, 12, 9, 13, 0, tzinfo=dt.timezone.utc))
-        state['posts'][POST_ID].update(status='SCHEDULED', scheduled_at='2026-12-09T18:00:00-03:00')
-        result = daily_coverage.inspect(queue, state, day)  # Run #1168 failed here on the stale 10:00 queue time.
+        day = dt.datetime(2026, 12, 9, 23, 0, tzinfo=dt.timezone.utc)  # After 19:00, before 21:00 BRT.
+        queue, state = fixture(due=dt.datetime(2026, 12, 9, 22, 0, tzinfo=dt.timezone.utc))
+        state['posts'][POST_ID].update(status='SCHEDULED', scheduled_at='2026-12-09T21:00:00-03:00')
+        result = daily_coverage.inspect(queue, state, day)  # Run #1168 failed here on the stale queue time.
         self.assertEqual([(r['scheduled_at'][11:16], r['status'], r['blocking']) for r in result['slots']],
-                         [('10:00', 'NO_VIDEO', True), ('18:00', 'SCHEDULED', False)])
+                         [('19:00', 'NO_VIDEO', True), ('21:00', 'SCHEDULED', False)])
         rows = [r for r in result['slots'] if r['status'] != 'NO_VIDEO']  # As daily_coverage.main filters.
         self.assertFalse(any(r['blocking'] for r in rows))
         state['posts'].pop(POST_ID)  # A genuinely unsubmitted entry is still reported.
@@ -339,8 +339,8 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
                          'NOT_SUBMITTED_REVIEW_ROUTE_OR_CONSENT_REQUIRED')
 
     def test_owner_reschedule_to_a_valid_slot_is_adopted_with_the_error_history(self):
-        old_due = slot(0, 10) if dt.datetime.now(BRT).hour >= 11 else slot(-1, 18)
-        new_due = slot(1, 18)
+        old_due = slot(0, 19) if dt.datetime.now(BRT).hour >= 20 else slot(-1, 21)
+        new_due = slot(1, 21)
         queue, state = fixture(due=utc(old_due))
         fake = FakeBuffer(status='scheduled', due=utc(new_due).isoformat().replace('+00:00', '.000Z'))
         run_main(queue, state, fake)
@@ -356,13 +356,13 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
 
     def test_remote_schedule_off_hours_or_breaking_cadence_stays_blocked(self):
         for remote_due, reason in ((slot(1, 15), 'REMOTE_SCHEDULE_NOT_A_FUTURE_PREFERRED_SLOT'),
-                                   (slot(1, 18), 'MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')):
+                                   (slot(1, 21), 'MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')):
             with self.subTest(reason=reason):
                 queue, state = fixture()
                 if 'MISSION14' in reason:
                     state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                       'publicly_verified': True,
-                                                      'scheduled_at': slot(0, 10).isoformat()}
+                                                      'scheduled_at': slot(0, 19).isoformat()}
                 entry = state['posts'][POST_ID]
                 adopted = buffer_retry.adopt_remote_schedule(entry, POST_ID, remote_due, queue, state,
                                                              dt.datetime.now(dt.timezone.utc))

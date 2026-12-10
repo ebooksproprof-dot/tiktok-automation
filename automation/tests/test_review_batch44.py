@@ -15,7 +15,7 @@ from content_catalog import fingerprint
 NOW = dt.datetime(2026, 10, 23, 19, 59, tzinfo=dt.timezone.utc)
 
 
-def post(n=1, due='2026-10-22T10:00:00-03:00'):
+def post(n=1, due='2026-10-22T19:00:00-03:00'):
     lines = ['Roteiro ' + str(n)]
     return dict(id='post-'+str(n), title='Título', script_lines=lines,
                 script_sha256=fingerprint(lines), scheduled_at=due, approved=False,
@@ -44,13 +44,13 @@ class ReviewBatchTests(unittest.TestCase):
         self.assertFalse(m['items'][1]['selectable']);self.assertFalse(m['items'][2]['selectable'])
 
     def test_all_proposals_future_brt_and_not_reserved(self):
-        posts=[post(1),post(2,'2026-10-23T18:00:00-03:00'),post(3)]
-        state=dict(posts={'past':{'scheduled_at':{'dateTime':'2026-10-24T10:00:00','timezone':'America/Sao_Paulo'}}})
+        posts=[post(1),post(2,'2026-10-23T21:00:00-03:00'),post(3)]
+        state=dict(posts={'past':{'scheduled_at':{'dateTime':'2026-10-24T19:00:00','timezone':'America/Sao_Paulo'}}})
         m=r.build_preview(dict(posts=posts),state,NOW)
         slots=[x['proposed_scheduled_at'] for x in m['items']]
-        self.assertEqual(slots[1],'2026-10-25T10:00:00-03:00')
+        self.assertEqual(slots[1],'2026-10-25T19:00:00-03:00')
         self.assertTrue(all(r.stamp(value).date() > NOW.astimezone(r.TZ).date() for value in slots))
-        self.assertNotIn('2026-10-24T10:00:00-03:00',slots)
+        self.assertNotIn('2026-10-24T19:00:00-03:00',slots)
         self.assertEqual(len(set(slots)),3)
         for value in slots:
             stamp=r.stamp(value);self.assertTrue(r.slot_valid(stamp,NOW));self.assertEqual(stamp.utcoffset(),dt.timedelta(hours=-3))
@@ -66,18 +66,18 @@ class ReviewBatchTests(unittest.TestCase):
         m=r.build_preview(queue,state,NOW)
         self.assertEqual((queue,state),before)
         self.assertEqual([p['id'] for p in m['items']],['post-'+str(n) for n in range(2,8)]+['post-1'])
-        expected=[f'2026-10-{day}T{hour}:00:00-03:00' for day in (24,25,26) for hour in (10,18)]
+        expected=[f'2026-10-{day}T{hour}:00:00-03:00' for day in (24,25,26) for hour in (19, 21)]
         self.assertEqual([p['proposed_scheduled_at'] for p in m['items'][:6]],expected)
-        self.assertEqual(m['items'][6]['proposed_scheduled_at'],'2026-10-27T10:00:00-03:00')
+        self.assertEqual(m['items'][6]['proposed_scheduled_at'],'2026-10-27T19:00:00-03:00')
         self.assertEqual(m['items'][6]['voice'],'pt_BR-faber-medium')
         self.assertFalse(m['approved']);self.assertIsNone(m['consented_at'])
         self.assertIn('Voz registrada: kokoro-',r.render_html(m))
 
     def test_excludes_today_by_brasilia_date_even_when_utc_is_tomorrow(self):
         now=dt.datetime(2026,10,24,1,tzinfo=dt.timezone.utc)  # Oct23 22h BRT
-        self.assertTrue(r.slot_valid(r.stamp('2026-10-24T10:00:00-03:00'),now))
+        self.assertTrue(r.slot_valid(r.stamp('2026-10-24T19:00:00-03:00'),now))
         morning=dt.datetime(2026,10,23,10,tzinfo=dt.timezone.utc)
-        self.assertFalse(r.slot_valid(r.stamp('2026-10-23T18:00:00-03:00'),morning))
+        self.assertFalse(r.slot_valid(r.stamp('2026-10-23T21:00:00-03:00'),morning))
 
     def test_script_and_entire_snapshots_bound(self):
         q=dict(posts=[post()]);s=dict(posts={});m=r.build_preview(q,s,NOW)

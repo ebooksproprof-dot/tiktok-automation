@@ -7,7 +7,7 @@ the post by hand. Rules implemented here:
 
 1. An "error" read from Buffer is recorded as BUFFER_ERROR with the provider message.
 2. A BUFFER_ERROR post is rescheduled in place (same Buffer post ID, never createPost) to
-   the next valid 10h/18h BRT slot from autonomous_production.choose_slot, so
+   the next valid 19h/21h BRT slot from autonomous_production.choose_slot, so
    mission14_policy.allowed_slot (<=3 per 7 rolling days, >=48 h) is unchanged. At most
    MAX_RETRIES reschedules; then BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED, never a blind resend.
    A durable RETRY_UNKNOWN intent is checkpointed before the edit, like SUBMISSION_UNKNOWN.
@@ -28,7 +28,7 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 
 BRT = ZoneInfo('America/Sao_Paulo')
-PREFERRED_HOURS = (10, 18)
+from mission14_policy import PUBLICATION_HOURS as PREFERRED_HOURS, is_publication_slot  # 19h/21h (owner, 2026-12-10)
 MAX_RETRIES = 2            # Reschedules after the first failure: three attempts in total.
 RETRY_LEAD = dt.timedelta(hours=2)
 ERROR_QUERY = 'query($input: PostInput!) { post(input: $input) { id status error { message } } }'
@@ -65,8 +65,7 @@ def existing_buffer_post(post, state):
 
 
 def preferred(when):
-    local = when.astimezone(BRT)
-    return local.hour in PREFERRED_HOURS and (local.minute, local.second, local.microsecond) == (0, 0, 0)
+    return is_publication_slot(when)
 
 
 def record_error(entry, message, now):

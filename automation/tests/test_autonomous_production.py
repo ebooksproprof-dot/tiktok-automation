@@ -67,8 +67,8 @@ class PolicyTests(unittest.TestCase):
         proof = {'id': 'casasem-2026-11-07-1', 'scheduled_at': '2026-11-07T02:03:51-03:00',
                  'approval_scope': 'mission102_owner_authorized_automated_quality_and_license_checks',
                  'quality': {'sha256': 'a'*64}}
-        morning = {'id': 'casasem-2026-11-07-2', 'scheduled_at': '2026-11-07T10:00:00-03:00'}
-        queue = {'posts': [proof, morning]}
+        regular = {'id': 'casasem-2026-11-07-2', 'scheduled_at': '2026-11-07T19:00:00-03:00'}
+        queue = {'posts': [proof, regular]}
         entry = {'status': 'PUBLISH_COMPLETE', 'publicly_verified': True, 'sha256': 'a'*64,
                  'buffer_post_id': 'known', 'public_urls': ['https://www.tiktok.com/@.casasemesforo/video/123'],
                  'scheduled_at': proof['scheduled_at'],
@@ -76,7 +76,7 @@ class PolicyTests(unittest.TestCase):
         state = {'posts': {proof['id']: entry}}
         post_id, when = production.choose_slot(queue, state, now)
         self.assertEqual(post_id, 'casasem-2026-11-09-1')
-        self.assertEqual((when.day, when.hour), (9, 10))
+        self.assertEqual((when.day, when.hour), (9, 19))
         entry['status'] = 'SUBMISSION_UNKNOWN'
         self.assertNotEqual(production.choose_slot(queue, state, now)[1].day, 7)
 
@@ -225,13 +225,13 @@ class PolicyTests(unittest.TestCase):
 
     def test_unknown_reservations_and_two_identical_timestamps_still_consume_daily_cap(self):
         now = dt.datetime(2026, 11, 7, 8, tzinfo=dt.timezone.utc)
-        state = {'posts': {str(i): {'scheduled_at': '2026-11-07T10:00:00-03:00',
+        state = {'posts': {str(i): {'scheduled_at': '2026-11-07T19:00:00-03:00',
                                     'status': 'SUBMISSION_UNKNOWN'} for i in (1, 2)}}
         _, chosen = production.choose_slot({'posts': []}, state, now)
         # The day is full (two reservations); unverified attempts hold no 48 h cadence
-        # (owner, 2026-12-09), so the next free slot is the following morning.
+        # (owner, 2026-12-09), so the next free slot is the following day's 19h window.
         self.assertEqual(chosen.date(), dt.date(2026, 11, 8))
-        self.assertEqual(chosen.hour, 10)
+        self.assertEqual(chosen.hour, 19)
 
     def test_a_scheduled_video_counts_as_stock_until_actual_publication(self):
         now = dt.datetime(2026, 11, 7, 8, tzinfo=dt.timezone.utc)

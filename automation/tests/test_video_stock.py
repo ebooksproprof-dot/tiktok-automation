@@ -52,7 +52,7 @@ class VideoStockTests(unittest.TestCase):
 
     def test_import_schedule_and_restart(self):
         state, item = self.stock()
-        self.assertEqual(item['scheduled_at'], '2026-10-28T13:00:00Z')
+        self.assertEqual(item['scheduled_at'], '2026-10-28T22:00:00Z')
         with tempfile.TemporaryDirectory() as folder:
             store = s.LocalStore(Path(folder)/'stock.json')
             rev = store.save(state, None)
@@ -86,10 +86,10 @@ class VideoStockTests(unittest.TestCase):
         state = s.empty()
         for n in range(4):
             s.add_video(state, metadata(n), NOW)
-        s.schedule(state, NOW, ['2026-10-28T10:00:00-03:00'])
+        s.schedule(state, NOW, ['2026-10-28T19:00:00-03:00'])
         self.assertEqual([i['scheduled_at'] for i in state['items']], [
-            '2026-10-28T21:00:00Z', '2026-10-29T13:00:00Z',
-            '2026-10-29T21:00:00Z', '2026-10-30T13:00:00Z'])
+            '2026-10-29T00:00:00Z', '2026-10-29T22:00:00Z',
+            '2026-10-30T00:00:00Z', '2026-10-30T22:00:00Z'])
 
     def test_two_cas_writers_one_wins(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -185,11 +185,11 @@ class VideoStockTests(unittest.TestCase):
 
     def test_missed_unattempted_slot_replanned_preserving_history(self):
         state, item = self.stock()
-        later = datetime(2026, 10, 29, 14, tzinfo=timezone.utc)
+        later = datetime(2026, 10, 29, 22, 30, tzinfo=timezone.utc)  # 19:30 BRT: the 19h slot passed
         s.schedule(state, later)
-        self.assertEqual(item['scheduled_at'], '2026-10-29T21:00:00Z')
+        self.assertEqual(item['scheduled_at'], '2026-10-30T00:00:00Z')
         missed = [e for e in item['history'] if e['action'] == 'MISSED_SLOT']
-        self.assertEqual(missed[0]['previous_slot'], '2026-10-28T13:00:00Z')
+        self.assertEqual(missed[0]['previous_slot'], '2026-10-28T22:00:00Z')
         self.assertEqual(item['attempts'], 0)
 
     def test_attempted_slots_never_replanned_even_remote_scheduled(self):
@@ -197,7 +197,7 @@ class VideoStockTests(unittest.TestCase):
             state, item = self.stock()
             s.claim(state, item['id'], NOW)
             s.resolve(state, item['id'], status, NOW, remote_id='remote-test')
-            later = datetime(2026, 10, 29, 14, tzinfo=timezone.utc)
+            later = datetime(2026, 10, 29, 22, 30, tzinfo=timezone.utc)  # 19:30 BRT: the 19h slot passed
             before = copy.deepcopy(item)
             s.schedule(state, later)
             self.assertEqual(item, before)
@@ -209,7 +209,7 @@ class VideoStockTests(unittest.TestCase):
         s.schedule(state, NOW)
         self.assertEqual(commercial['status'], 'READY')
         self.assertIsNone(commercial['scheduled_at'])
-        self.assertEqual(normal['scheduled_at'], '2026-10-28T13:00:00Z')
+        self.assertEqual(normal['scheduled_at'], '2026-10-28T22:00:00Z')
         report = s.stock_report(state, NOW)
         self.assertEqual(report['available'], 1)
         self.assertEqual(report['total_inventory'], 2)

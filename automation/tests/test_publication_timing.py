@@ -27,14 +27,14 @@ ROOT = Path(__file__).resolve().parents[2]
 BRT = dt.timezone(dt.timedelta(hours=-3))
 PUBLISHED = {  # Real shape of the last two Buffer publications before 2026-12-08.
     'casasem-2026-12-01-1': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'buffer_post_id': 'r1',
-                             'publicly_verified': True, 'scheduled_at': '2026-12-01T10:00:00-03:00'},
+                             'publicly_verified': True, 'scheduled_at': '2026-12-01T19:00:00-03:00'},
     'casasem-2026-12-03-1': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'buffer_post_id': 'r3',
-                             'publicly_verified': True, 'scheduled_at': '2026-12-03T10:00:00-03:00'}}
+                             'publicly_verified': True, 'scheduled_at': '2026-12-03T19:00:00-03:00'}}
 
 
 def december_queue(supersede=True):
-    old = flow_post('casasem-2026-12-08-1', when='2026-12-08T18:00:00-03:00', sha='0' * 64)
-    new = flow_post('casasem-2026-12-08-2', when='2026-12-08T18:00:00-03:00', sha='1' * 64)
+    old = flow_post('casasem-2026-12-08-1', when='2026-12-08T21:00:00-03:00', sha='0' * 64)
+    new = flow_post('casasem-2026-12-08-2', when='2026-12-08T21:00:00-03:00', sha='1' * 64)
     queue, state = {'posts': [old, new]}, {'posts': copy.deepcopy(PUBLISHED)}
     if supersede:
         flow_supersede.supersede(queue, state, {'episodes': {}}, old['id'], 'reprocess',
@@ -51,37 +51,37 @@ class CadenceIgnoresSupersededEntries(unittest.TestCase):
         queue, state, new = december_queue()
         state['posts']['casasem-2026-12-07-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                   'publicly_verified': True,
-                                                  'scheduled_at': '2026-12-07T10:00:00-03:00'}
+                                                  'scheduled_at': '2026-12-07T19:00:00-03:00'}
         with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
             require_schedule(new, queue, state)  # 32 h after a verified publication.
         queue, state, new = december_queue()
         state['posts']['casasem-2026-12-05-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                   'publicly_verified': True,
-                                                  'scheduled_at': '2026-12-05T10:00:00-03:00'}
-        new['scheduled_at'] = '2026-12-07T10:00:00-03:00'  # Would be the 4th in 7 days.
+                                                  'scheduled_at': '2026-12-05T19:00:00-03:00'}
+        new['scheduled_at'] = '2026-12-07T19:00:00-03:00'  # Would be the 4th in 7 days.
         state['posts']['casasem-2026-12-01-0'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                   'publicly_verified': True,
-                                                  'scheduled_at': '2026-11-30T18:00:00-03:00'}
+                                                  'scheduled_at': '2026-11-30T21:00:00-03:00'}
         with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
             require_schedule(new, queue, state)
 
     def test_a_superseded_id_the_provider_has_keeps_its_slot_but_not_cadence(self):
         queue, state, new = december_queue()
         state['posts']['casasem-2026-12-08-1'] = {'provider': 'buffer', 'status': 'SUBMISSION_UNKNOWN',
-                                                  'scheduled_at': '2026-12-08T18:00:00-03:00'}
+                                                  'scheduled_at': '2026-12-08T21:00:00-03:00'}
         require_schedule(new, queue, state)  # An attempt is not an effective publication.
         from autonomous_production import choose_slot
         _, when = choose_slot(queue, state, dt.datetime(2026, 12, 8, 12, tzinfo=dt.timezone.utc))
-        self.assertNotEqual(when.isoformat(), '2026-12-08T18:00:00-03:00')  # Slot still occupied.
+        self.assertNotEqual(when.isoformat(), '2026-12-08T21:00:00-03:00')  # Slot still occupied.
 
 
 class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
     """Owner rule (2026-12-10): 48 h and 3-per-7 count confirmed publications AND posts already
     scheduled in Buffer; never attempts, Buffer errors or uncertain submissions/retries."""
-    NEW = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T10:00:00-03:00'}
+    NEW = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T19:00:00-03:00'}
 
     def state_with(self, **entry):
-        base = {'provider': 'buffer', 'scheduled_at': '2026-12-10T10:00:00-03:00', 'buffer_post_id': 'x'}
+        base = {'provider': 'buffer', 'scheduled_at': '2026-12-10T19:00:00-03:00', 'buffer_post_id': 'x'}
         return {'posts': {'casasem-2026-12-10-1': dict(base, **entry)}}
 
     def test_attempts_errors_and_uncertain_never_count(self):
@@ -107,7 +107,7 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
                 require_schedule(dict(self.NEW), {'posts': []}, self.state_with(**entry))
 
     def test_queue_only_entries_do_not_count_at_submission(self):
-        queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-10T10:00:00-03:00',
+        queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-10T19:00:00-03:00',
                             'approved': True}]}
         require_schedule(dict(self.NEW), queue, {'posts': {}})  # Not in Buffer yet.
 
@@ -116,10 +116,10 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
         now = dt.datetime(2026, 12, 9, 15, tzinfo=dt.timezone.utc)  # 12:00 BRT
         errored = self.state_with(status='BUFFER_ERROR', publicly_verified=False, buffer_status='error')
         _, when = choose_slot({'posts': []}, errored, now)
-        self.assertEqual(when.isoformat(), '2026-12-09T18:00:00-03:00')  # The error holds no cadence.
+        self.assertEqual(when.isoformat(), '2026-12-09T19:00:00-03:00')  # The error holds no cadence.
         scheduled = self.state_with(status='SCHEDULED', buffer_status='scheduled', publicly_verified=False)
         _, when = choose_slot({'posts': []}, scheduled, now)
-        self.assertEqual(when.isoformat(), '2026-12-12T10:00:00-03:00')  # 48 h after the Buffer slot.
+        self.assertEqual(when.isoformat(), '2026-12-12T19:00:00-03:00')  # 48 h after the Buffer slot.
 
     def test_three_episodes_ready_at_once_never_break_cadence_after_airing(self):
         """Three Flow episodes arrive together; each is queued through choose_slot (as
@@ -129,7 +129,7 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
         state = {'posts': copy.deepcopy(PUBLISHED)}  # Real: 12-01 and 12-03 10:00 published.
         state['posts']['casasem-2026-12-08-2'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                   'publicly_verified': True, 'buffer_post_id': 'r8',
-                                                  'scheduled_at': '2026-12-09T18:00:00-03:00'}
+                                                  'scheduled_at': '2026-12-09T21:00:00-03:00'}
         queue = {'posts': []}
         for n in range(3):
             post_id, when = choose_slot(queue, state, now)
@@ -146,15 +146,15 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
             self.assertLessEqual(sum(t - dt.timedelta(days=7) < x <= t for x in aired), 3)
             if i:
                 self.assertGreaterEqual(t - aired[i - 1], dt.timedelta(hours=48))
-        self.assertTrue(all(dt.datetime.fromisoformat(p['scheduled_at']).astimezone(BRT).hour in (10, 18)
+        self.assertTrue(all(dt.datetime.fromisoformat(p['scheduled_at']).astimezone(BRT).hour in (19, 21)
                             for p in queue['posts']))
 
     def test_three_ready_at_once_are_blocked_at_submission_if_planned_too_close(self):
         """Even if a slot were planned too close (old queue data), the Buffer-scheduled first
         episode blocks the second at submission instead of letting both air."""
         state = {'posts': {}}
-        a = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T10:00:00-03:00'}
-        b = {'id': 'casasem-2026-12-11-2', 'scheduled_at': '2026-12-11T18:00:00-03:00'}
+        a = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T19:00:00-03:00'}
+        b = {'id': 'casasem-2026-12-11-2', 'scheduled_at': '2026-12-11T21:00:00-03:00'}
         queue = {'posts': [a, b]}
         require_schedule(a, queue, state)
         state['posts'][a['id']] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'ra',
@@ -180,9 +180,9 @@ class PublicationWatch(unittest.TestCase):
 
     def test_missed_slot_far_slot_and_ineligible_entries(self):
         queue, state, new = december_queue()
-        late = dt.datetime(2026, 12, 8, 21, 40, tzinfo=dt.timezone.utc)
+        late = dt.datetime(2026, 12, 9, 0, 40, tzinfo=dt.timezone.utc)  # 21:40 BRT, after the 21h slot
         self.assertEqual([w['reason'] for w in publish_watch.due_work(queue, state, late)], ['MISSED_SLOT_RESLOT'])
-        new['scheduled_at'] = '2026-12-12T10:00:00-03:00'  # Beyond the 52 h submission window.
+        new['scheduled_at'] = '2026-12-12T19:00:00-03:00'  # Beyond the 52 h submission window.
         self.assertEqual(publish_watch.due_work(queue, state, self.NOW), [])
         for change in ({'approved': False}, {'publication_provider': 'tiktok'},
                        {'quality': dict(new['quality'], editorial_approved=False)}):
@@ -194,7 +194,7 @@ class PublicationWatch(unittest.TestCase):
         state['posts'][new['id']] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'r8',
                                      'scheduled_at': new['scheduled_at'], 'last_checked_at': '2026-12-08T19:00:00+00:00'}
         self.assertEqual(publish_watch.due_work(queue, state, self.NOW), [])  # Already with Buffer, not due.
-        verify = publish_watch.due_work(queue, state, dt.datetime(2026, 12, 8, 21, 10, tzinfo=dt.timezone.utc))
+        verify = publish_watch.due_work(queue, state, dt.datetime(2026, 12, 9, 0, 10, tzinfo=dt.timezone.utc))  # 21:10 BRT
         self.assertEqual([w['reason'] for w in verify], ['VERIFY_AFTER_SLOT'])
 
     def test_dispatches_once_and_never_stacks_runs(self):
@@ -238,7 +238,7 @@ class PublicationWatch(unittest.TestCase):
 class FlowReceiptStillHolds(unittest.TestCase):
     def test_december_entry_left_the_editorial_review_list(self):
         queue, state, new = december_queue()
-        october = {'id': 'casasem-2026-10-17-1', 'scheduled_at': '2026-10-17T10:00:00-03:00',
+        october = {'id': 'casasem-2026-10-17-1', 'scheduled_at': '2026-10-17T19:00:00-03:00',
                    'quality': {'editorial_approved': False}}
         old_unreceipted = queue['posts'][0]
         old_unreceipted['quality'] = dict(old_unreceipted['quality'], editorial_approved=False)  # As queued pre-#28.

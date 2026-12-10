@@ -130,18 +130,21 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(result['unused_concepts'], 0)
 
     def test_late_render_moves_to_free_future_slot(self):
-        planned = render.dt.datetime(2026, 10, 17, 10, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
-        now = planned.replace(hour=19)
+        planned = render.dt.datetime(2026, 10, 17, 19, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
+        now = planned.replace(hour=22)
         occupied = planned + render.dt.timedelta(days=1)
         queue = {'posts': [{'id': 'other', 'scheduled_at': occupied.isoformat()}]}
         result = render.future_slot(planned, queue, {'posts': {}}, 'new', now)
-        self.assertEqual(result, occupied.replace(hour=18))
+        self.assertEqual(result, occupied.replace(hour=21))
 
     def test_future_slot_preserves_free_plan(self):
-        planned = render.dt.datetime(2026, 10, 17, 10, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
+        planned = render.dt.datetime(2026, 10, 17, 19, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
         self.assertEqual(render.future_slot(planned, {'posts': []}, {'posts': {}}, 'new', planned.replace(hour=8)), planned)
+        # An old 10h plan is never kept: the morning is not a publication window.
+        morning = planned.replace(hour=10)
+        self.assertEqual(render.future_slot(morning, {'posts': []}, {'posts': {}}, 'new', planned.replace(hour=8)), planned)
 
     def test_future_slot_understands_metricool_history_timezone(self):
-        planned = render.dt.datetime(2026, 10, 17, 10, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
-        state = {'posts': {'metricool': {'scheduled_at': {'dateTime': '2026-10-17T10:00:00', 'timezone': 'America/Sao_Paulo'}}}}
-        self.assertEqual(render.future_slot(planned, {'posts': []}, state, 'new', planned.replace(hour=8)), planned.replace(hour=18))
+        planned = render.dt.datetime(2026, 10, 17, 19, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
+        state = {'posts': {'metricool': {'scheduled_at': {'dateTime': '2026-10-17T19:00:00', 'timezone': 'America/Sao_Paulo'}}}}
+        self.assertEqual(render.future_slot(planned, {'posts': []}, state, 'new', planned.replace(hour=8)), planned.replace(hour=21))

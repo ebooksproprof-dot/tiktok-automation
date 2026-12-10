@@ -3,7 +3,7 @@
 Permanent rule (owner, 2026-12-08): an approved episode that missed its time before any
 provider received it is rescheduled, never dropped and never sent late. The new slot comes
 from autonomous_production.choose_slot, so mission14_policy.allowed_slot (<=3 per 7 rolling
-days, >=48 h apart) and the 10h/18h America/Sao_Paulo preference stay the only cadence rules.
+days, >=48 h apart) and the 19h/21h America/Sao_Paulo windows (owner, 2026-12-10) stay the only cadence rules.
 Only the reservation time moves: approval, receipts, media and hashes are untouched. A post
 the provider has (any state.json entry, incl. SUBMISSION_UNKNOWN) is never moved: reconcile.
 A post that would still be blocked by the output contract is left where it is, so a broken
@@ -13,6 +13,9 @@ import datetime as dt
 import json
 
 RECOVERY = 'MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE'
+# Owner, 2026-12-10: 19h/21h are the only windows. A never-sent entry still holding an old
+# 10h/18h (or any other) time moves to the next valid window the same way.
+OFF_WINDOW = 'OFF_WINDOW_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE'
 HANDOFF_LEAD = dt.timedelta(hours=2)
 
 
@@ -30,12 +33,25 @@ def _publishable(post):
     return True
 
 
+def off_window(post, state):
+    """A ready, never-sent entry whose reserved time is not a 19h/21h window."""
+    from mission14_policy import is_publication_slot
+    if post.get('id') in state.get('posts', {}) or post.get('publishing_status') != 'READY_FOR_EXISTING_BUFFER_RUNNER':
+        return False
+    try:
+        when = dt.datetime.fromisoformat(str(post['scheduled_at']).replace('Z', '+00:00'))
+        return not is_publication_slot(when)
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
 def missed(queue, state, now):
     from flow_supersede import is_superseded
     from reviewed_episode_stage import missed_before_submission
     return [p for p in queue.get('posts', [])
             if p.get('publication_provider') == 'buffer' and str(p.get('id', '')).startswith('casasem-')
-            and not is_superseded(p, state) and missed_before_submission(p, state, now)]
+            and not is_superseded(p, state)
+            and (missed_before_submission(p, state, now) or off_window(p, state))]
 
 
 def recover(queue, state, now=None):
@@ -50,11 +66,15 @@ def recover(queue, state, now=None):
             continue
         others = dict(queue, posts=[p for p in queue['posts'] if p is not post])
         _, when = choose_slot(others, state, now + HANDOFF_LEAD)
+        from mission14_policy import is_publication_slot
+        if not is_publication_slot(when):
+            raise ValueError('RECOVERY_SLOT_NOT_19H_OR_21H')
         previous = post['scheduled_at']
+        reason = OFF_WINDOW if off_window(post, state) else RECOVERY
         post.setdefault('original_scheduled_at', previous)
-        post.update(scheduled_at=when.isoformat(), schedule_recovery=RECOVERY,
+        post.update(scheduled_at=when.isoformat(), schedule_recovery=reason,
                     schedule_recovered_at=now.isoformat())
-        moved.append({'post_id': post['id'], 'from': previous, 'to': post['scheduled_at']})
+        moved.append({'post_id': post['id'], 'from': previous, 'to': post['scheduled_at'], 'reason': reason})
     return moved, skipped
 
 
@@ -64,7 +84,7 @@ def mirror_inventory(inventory, moved):
         for entry in inventory.get('episodes', {}).values():
             if entry.get('post_id') == item['post_id'] and entry.get('status') == 'QUEUED':
                 entry.setdefault('original_scheduled_at', entry.get('scheduled_at'))
-                entry.update(scheduled_at=item['to'], schedule_recovery=RECOVERY)
+                entry.update(scheduled_at=item['to'], schedule_recovery=item.get('reason', RECOVERY))
     return inventory
 
 
@@ -76,7 +96,7 @@ def mirror_ledger(ledger, moved):
         old = (ledger.get('outputs') or {}).get(item['post_id'])
         if old and old.get('status') == 'QUEUED' and old.get('publicly_verified') is not True:
             old.setdefault('original_scheduled_at', old.get('scheduled_at'))
-            old.update(scheduled_at=item['to'], schedule_recovery=RECOVERY)
+            old.update(scheduled_at=item['to'], schedule_recovery=item.get('reason', RECOVERY))
             changed = True
     return changed
 

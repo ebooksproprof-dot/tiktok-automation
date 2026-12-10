@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from batch_approval import digest, identity, stamp
 from visual_library import history, require_evidence
+from mission14_policy import PUBLICATION_HOURS, is_publication_slot  # 19h/21h (owner, 2026-12-10)
 
 TZ = ZoneInfo('America/Sao_Paulo')
 REMOTE_KEYS = ('public_url', 'metricool_post_id', 'buffer_post_id', 'publish_id')
@@ -46,7 +47,7 @@ def slot_valid(due, now):
     local = due.astimezone(TZ)
     return (local.date() > now.astimezone(TZ).date()
             and now + dt.timedelta(minutes=30) <= due <= now + dt.timedelta(days=7)
-            and local.hour in (10, 18) and not any((local.minute, local.second, local.microsecond)))
+            and is_publication_slot(local))
 
 
 def build_preview(queue, state, now=None, archived=None, audit=None):
@@ -112,7 +113,7 @@ def build_preview(queue, state, now=None, archived=None, audit=None):
             else:
                 for day in range(8):
                     date = now.astimezone(TZ).date() + dt.timedelta(days=day)
-                    for hour in (10, 18):
+                    for hour in PUBLICATION_HOURS:
                         candidate = dt.datetime.combine(date, dt.time(hour), TZ)
                         if slot_valid(candidate, now) and candidate not in occupied:
                             proposed = candidate
@@ -166,7 +167,7 @@ def render_html(manifest):
     return '''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CasaSemEsforço — revisão do lote</title><style>body{font:17px system-ui;max-width:1050px;margin:auto;padding:24px;background:#f5f6fa;color:#18212b}article{background:white;padding:20px;border-radius:16px;margin:20px 0}video{max-height:480px;max-width:100%;background:#111}code{overflow-wrap:anywhere}textarea{width:100%;min-height:230px}button{padding:12px;margin:10px 0}.blocked{color:#9b2525}label{display:block;padding:12px 0}</style>
 <h1>Revise os vídeos e escolha o lote</h1><p>Assista aos MP4s e confira roteiro, cenas, voz, créditos e horários. Nenhum item está pré-selecionado. Esta página não envia dados, aprova, agenda ou publica.</p>
-<p>Voz Kokoro aparece primeiro. Novas propostas começam a partir de amanhã, às 10h e 18h de Brasília, respeitando reservas existentes.</p>
+<p>Voz Kokoro aparece primeiro. Novas propostas começam a partir de amanhã, às 19h e 21h de Brasília, respeitando reservas existentes.</p>
 <p>Horários abaixo são propostas em Brasília, não agendamentos. A seleção só prepara uma mensagem para você enviar no chat. Se a fila, os arquivos ou os horários mudarem, será necessária uma revisão atualizada.</p>
 <p><a href="review44.json">Manifesto verificável do lote (JSON)</a></p><p id="expiry"></p>
 ''' + ''.join(cards) + '''<label><input id="reviewed" type="checkbox"> Assisti aos vídeos selecionados e revisei a correspondência das cenas com o roteiro, áudio, créditos e alegações.</label>

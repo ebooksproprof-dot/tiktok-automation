@@ -220,23 +220,28 @@ def future_slot(planned, queue, state, post_id, now=None):
         if stamp.tzinfo is None:
             raise ValueError('Persisted schedule must include a timezone')
         occupied.add(stamp)
+    from mission14_policy import PUBLICATION_HOURS, is_publication_slot
     candidate = planned
     for _ in range(62):
-        if candidate >= now + dt.timedelta(minutes=10) and candidate not in occupied:
+        if (is_publication_slot(candidate) and candidate >= now + dt.timedelta(minutes=10)
+                and candidate not in occupied):
             return candidate
-        if candidate.hour == 10:
-            candidate = candidate.replace(hour=18)
+        later = [hour for hour in PUBLICATION_HOURS if hour > candidate.hour]
+        if later:
+            candidate = candidate.replace(hour=later[0], minute=0, second=0, microsecond=0)
         else:
-            candidate = (candidate + dt.timedelta(days=1)).replace(hour=10)
+            candidate = (candidate + dt.timedelta(days=1)).replace(
+                hour=PUBLICATION_HOURS[0], minute=0, second=0, microsecond=0)
     raise RuntimeError('SCHEDULE_BACKLOG: no free slot within 31 days')
 
 
 def planned_reserve_slots(today, horizon):
     """Bound future production without changing existing posts or consent."""
+    from mission14_policy import PUBLICATION_HOURS
     if type(horizon) is not int or not 1 <= horizon <= 7:
         raise ValueError('EDITORIAL_RESERVE_DAYS must be between 1 and 7')
     return [(today + dt.timedelta(days=offset), slot, hour)
-            for offset in range(horizon) for slot, hour in enumerate((10, 18), 1)]
+            for offset in range(horizon) for slot, hour in enumerate(PUBLICATION_HOURS, 1)]
 
 
 

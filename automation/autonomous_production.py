@@ -236,7 +236,7 @@ def choose_slot(queue, state, now, soon=False):
                          and state['posts'][p['id']].get('buffer_status') == 'deleted'))}
     reservations = {key: stamp(p['scheduled_at']).astimezone(BRT)
                     for key, p in entries.items() if p.get('scheduled_at') and key not in rejected}
-    from mission14_policy import allowed_slot, cadence_reservations
+    from mission14_policy import allowed_slot, cadence_reservations, PUBLICATION_HOURS, slot_number
     from flow_supersede import is_superseded
     import archive
     # 48 h / 3-per-7 count confirmed publications and posts already scheduled in Buffer
@@ -253,10 +253,10 @@ def choose_slot(queue, state, now, soon=False):
         and stamp(p['scheduled_at']) > now]
     local = now.astimezone(BRT)
     for day in range(31):
-        for hour in (10, 18):
+        # Only 19h/21h Sao Paulo (owner, 2026-12-10); never in the morning. `soon` no longer
+        # creates an off-slot time: it takes the nearest valid window like any other run.
+        for hour in PUBLICATION_HOURS:
             when = (local+dt.timedelta(days=day)).replace(hour=hour, minute=0, second=0, microsecond=0)
-            if soon and day == 0:
-                when = (local+dt.timedelta(minutes=20)).replace(microsecond=0)
             if not allowed_slot(when, published):
                 continue
             completed_tests = confirmed_live_tests(queue, state, when.date())
@@ -270,7 +270,7 @@ def choose_slot(queue, state, now, soon=False):
             if post_id is None and rejected:
                 # Never reuse an attempted ID or media. Only a conclusively
                 # cancelled (or never submitted) rejection releases its slot.
-                base = f'casasem-{when.date()}-{1 if when.hour == 10 else 2}'
+                base = f'casasem-{when.date()}-{slot_number(when)}'
                 post_id = next((base+'-r'+str(n) for n in range(1, 10)
                                 if base+'-r'+str(n) not in occupied), None)
             if post_id:
@@ -616,7 +616,7 @@ def run(stage=False, soon=False, limit=2):
                 publication_provider='buffer', scheduled_at=when.isoformat(), quality=quality,
                 video_url='', script_lines=idea[2], script_sha256=script_sha(idea[2]),
                 media_storage='release', render_version=2, video_origin='licensed_stock_cpu_review',
-                first_test_outside_recurring_slots=bool(soon and not outputs),
+                first_test_outside_recurring_slots=False,  # Off-slot tests ended 2026-12-10.
                 publishing_status='READY_FOR_EXISTING_BUFFER_RUNNER')
             from editorial_policy import require as require_editorial
             post['editorial'] = require_editorial(post, queue, state)

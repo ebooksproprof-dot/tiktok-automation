@@ -52,7 +52,7 @@ class PublishTests(unittest.TestCase):
                 self.assertEqual(store.state['items'][0]['status'], 'PUBLISHING')
                 return {'createPost': {'__typename':'PostActionSuccess', 'post': {'id':'remote'}}}
             return {'post': {'id':'remote','channelId':'channel','status':'sent',
-                'schedulingType':'automatic','sentAt':'2026-10-28T13:00:00Z',
+                'schedulingType':'automatic','sentAt':'2026-10-28T22:00:00Z',
                 'externalLink':'https://www.tiktok.com/@.casasemesforo/video/123'}}
         client.call.side_effect = call
         return client
@@ -97,17 +97,17 @@ class PublishTests(unittest.TestCase):
     def test_legacy_duplicates_and_timezone_dict(self):
         state, _ = inventory(); item = state['items'][0]
         for legacy in ({'sha256':item['sha256']}, {'script_sha256':item['script_sha256']},
-                       {'scheduled_at':{'dateTime':'2026-10-28T10:00:00','timezone':'America/Sao_Paulo'}}):
+                       {'scheduled_at':{'dateTime':'2026-10-28T19:00:00','timezone':'America/Sao_Paulo'}}):
             with self.assertRaises(ValueError):
                 p.check_item(item, {'posts': {'old':legacy}}, {'posts': []}, NOW)
-        p.check_item(item, {'posts': {'old':{'scheduled_at':{'dateTime':'2026-10-20T10:00:00','timezone':'America/Sao_Paulo'}}}}, {'posts': []}, NOW)
+        p.check_item(item, {'posts': {'old':{'scheduled_at':{'dateTime':'2026-10-20T19:00:00','timezone':'America/Sao_Paulo'}}}}, {'posts': []}, NOW)
 
     def test_no_external_link_never_published(self):
         state, ident = inventory(); stock.claim(state, ident, NOW)
         stock.resolve(state, ident, 'UNKNOWN', NOW, remote_id='remote')
         store = MemoryStore(state); client = Mock(state={'posts':{}})
         client.call.return_value = {'post': {'id':'remote','channelId':'channel','status':'sent',
-            'schedulingType':'automatic','sentAt':'2026-10-28T13:00:00Z','externalLink':None}}
+            'schedulingType':'automatic','sentAt':'2026-10-28T22:00:00Z','externalLink':None}}
         p.reconcile_one(store, client, ident, 'channel', NOW)
         self.assertEqual(store.state['items'][0]['status'], 'UNKNOWN')
 
@@ -177,7 +177,7 @@ class PublishTests(unittest.TestCase):
         state, _ = inventory()
         result = p.payload(state['items'][0], 'channel')
         self.assertTrue(result['metadata']['tiktok']['isAiGenerated'])
-        self.assertEqual(result['dueAt'], '2026-10-28T13:00:00Z')
+        self.assertEqual(result['dueAt'], '2026-10-28T22:00:00Z')
 
 
 if __name__ == '__main__': unittest.main()

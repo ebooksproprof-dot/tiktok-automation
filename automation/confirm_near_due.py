@@ -1,6 +1,6 @@
 """Bounded read-only confirmation for the explicitly authorized near-term test.
 
-Regular 10h/18h reconciliation retains the existing crons. No createPost here.
+Regular 19h/21h reconciliation retains the existing crons. No createPost here.
 """
 import datetime as dt
 import json
@@ -26,7 +26,9 @@ def candidate(queue, state, now):
         if not due:
             continue
         local = due.astimezone(ZoneInfo('America/Sao_Paulo'))
-        regular = local.hour in (10, 18) and local.minute == local.second == local.microsecond == 0
+        from mission14_policy import PUBLICATION_HOURS, LEGACY_PUBLICATION_HOURS
+        regular = (local.hour in PUBLICATION_HOURS + LEGACY_PUBLICATION_HOURS
+                   and local.minute == local.second == local.microsecond == 0)
         if post.get('first_test_outside_recurring_slots') is not True and regular:
             continue
         if (entry.get('provider') == 'buffer' and entry.get('buffer_post_id')

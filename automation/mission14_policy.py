@@ -7,6 +7,34 @@ import json
 MAX_WEEKLY = 3
 MIN_SPACING = dt.timedelta(hours=48)
 
+# Publication windows (owner, 2026-12-10): 19h and 21h America/Sao_Paulo, the highest
+# engagement window in Brazil. Never in the morning. Replaces 10h/18h everywhere: slot
+# choice, Buffer-error reschedule, missed-slot recovery and every window validation.
+PUBLICATION_TZ = 'America/Sao_Paulo'
+PUBLICATION_HOURS = (19, 21)
+# Only to read history (posts reserved before 2026-12-10); never used to choose or accept a slot.
+LEGACY_PUBLICATION_HOURS = (10, 18)
+
+
+def _local(when):
+    from zoneinfo import ZoneInfo
+    if when.tzinfo is None:
+        raise ValueError('PUBLICATION_TIME_NEEDS_TIMEZONE')
+    return when.astimezone(ZoneInfo(PUBLICATION_TZ))
+
+
+def is_publication_slot(when):
+    """True only at exactly 19:00:00 or 21:00:00 Sao Paulo time."""
+    local = _local(when)
+    return local.hour in PUBLICATION_HOURS and (local.minute, local.second, local.microsecond) == (0, 0, 0)
+
+
+def slot_number(when):
+    """1 for the first daily window (19h), 2 for the second (21h)."""
+    if not is_publication_slot(when):
+        raise ValueError('NOT_A_PUBLICATION_SLOT')
+    return PUBLICATION_HOURS.index(_local(when).hour) + 1
+
 
 def allowed_slot(when, reservations):
     if not all(abs(when-other) >= MIN_SPACING for other in reservations):
@@ -124,5 +152,7 @@ def require_schedule(post, queue, state):
     from daily_coverage import stamp
     reservations=cadence_reservations(queue,state,exclude=post.get('id'))
     when=stamp(post['scheduled_at'])
+    if not is_publication_slot(when):
+        raise ValueError('PUBLICATION_SLOT_MUST_BE_19H_OR_21H_SAO_PAULO')
     if not allowed_slot(when,reservations):
         raise ValueError('MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')

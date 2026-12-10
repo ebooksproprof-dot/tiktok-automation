@@ -40,12 +40,12 @@ class Originality12(unittest.TestCase):
           {'posts':[{'concept':'tip12-'+old['id'],'script_lines':old['script_lines']}]},{}))
 
     def test_last30_and_14days_are_union_not_intersection(self):
-        old=dict(self.real[0],scheduled_at='2025-01-01T10:00:00-03:00')
+        old=dict(self.real[0],scheduled_at='2025-01-01T19:00:00-03:00')
         new=dict(old,script_lines=[old['script_lines'][0],'Uma informação totalmente diferente.'])
         self.assertEqual(policy.reason(new,{'posts':[old]},{}),'EDITORIAL_TOPIC_COOLDOWN')
-        distinct=[{'id':str(i),'concept':'unique'+str(i),'script_lines':['Hook '+str(i),'body '+str(i)],'scheduled_at':'2026-11-20T10:00:00-03:00'} for i in range(35)]
-        old['scheduled_at']='2026-11-19T10:00:00-03:00'
-        new['scheduled_at']='2026-11-21T10:00:00-03:00'
+        distinct=[{'id':str(i),'concept':'unique'+str(i),'script_lines':['Hook '+str(i),'body '+str(i)],'scheduled_at':'2026-11-20T19:00:00-03:00'} for i in range(35)]
+        old['scheduled_at']='2026-11-19T19:00:00-03:00'
+        new['scheduled_at']='2026-11-21T19:00:00-03:00'
         self.assertTrue(policy.reason(new,{'posts':[old]+distinct},{}))
 
     def test_receipt_only_history_survives_restart(self):
@@ -229,7 +229,7 @@ class Replan12(unittest.TestCase):
         self.assertEqual(len(inv['clips']),1)
 
     def test_14_days_with_resources_can_keep_four_ahead_in_simulation(self):
-        queue={'posts':[]};state={'posts':{}};start=dt.datetime(2026,11,21,tzinfo=dt.timezone.utc)
+        queue={'posts':[]};state={'posts':{}};start=dt.datetime(2026,11,21,3,tzinfo=dt.timezone.utc)  # BRT midnight: both 19h/21h slots fall inside each simulated day
         published=[]
         for day in range(14):
             now=start+dt.timedelta(days=day)

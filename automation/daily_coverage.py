@@ -19,7 +19,7 @@ def stamp(value):
 
 
 def confirmed_live_tests(queue, state, day):
-    """An owner-authorized, completed off-slot proof is extra to the 10h/18h routine.
+    """An owner-authorized, completed off-slot proof is extra to the regular routine.
 
     Unknown/scheduled outcomes still consume capacity. This never marks an
     ordinary missing slot as published or exempts it from the delivery gate.
@@ -40,7 +40,9 @@ def confirmed_live_tests(queue, state, day):
             when = stamp(post['scheduled_at']).astimezone(TZ)
         except (ValueError, TypeError, KeyError, AttributeError):
             continue
-        ordinary = when.hour in (10, 18) and when.minute == when.second == when.microsecond == 0
+        from mission14_policy import PUBLICATION_HOURS, LEGACY_PUBLICATION_HOURS
+        ordinary = (when.hour in PUBLICATION_HOURS + LEGACY_PUBLICATION_HOURS
+                    and when.minute == when.second == when.microsecond == 0)
         if when.date() == day and not ordinary:
             confirmed.add(post['id'])
     return confirmed
@@ -50,7 +52,8 @@ def inspect(queue, state, now):
     from flow_supersede import is_superseded
     day = now.astimezone(TZ).date()
     rows = []
-    for hour in (10, 18):
+    from mission14_policy import PUBLICATION_HOURS
+    for hour in PUBLICATION_HOURS:
         due = dt.datetime.combine(day, dt.time(hour), TZ)
         submitted, drafts = [], []
         for source, entries in ((submitted, state.get('posts', {}).values()),

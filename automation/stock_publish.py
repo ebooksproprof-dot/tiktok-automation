@@ -92,8 +92,9 @@ def check_item(item, legacy, legacy_queue, now):
     if not now + timedelta(minutes=5) < when <= now + timedelta(hours=26):
         raise ValueError('Outside scheduling window')
     local = when.astimezone(stock.BRT)
-    if local.hour not in (10, 18) or local.minute or local.second or local.microsecond:
-        raise ValueError('Publication must be 10h or 18h Sao Paulo')
+    from mission14_policy import is_publication_slot
+    if not is_publication_slot(local):
+        raise ValueError('Publication must be 19h or 21h Sao Paulo')
     for record in legacy_records(legacy, legacy_queue):
         sha = record.get('sha256') or (record.get('quality') or {}).get('sha256')
         if sha == item['sha256'] or record.get('script_sha256') == item['script_sha256']:
