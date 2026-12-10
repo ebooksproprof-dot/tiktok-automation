@@ -1,7 +1,7 @@
 {
   "schema": "casasem-review-preview-4.4",
-  "generated_at": "2026-12-10T01:15:30.202640+00:00",
-  "expires_at": "2026-12-10T01:15:30.202640+00:00",
+  "generated_at": "2026-12-10T01:27:06.055405+00:00",
+  "expires_at": "2026-12-10T01:27:06.055405+00:00",
   "queue_snapshot_sha256": "d83960d8feda4007789812a090487cb04e662e4db368642645d3ec2cf98417a2",
   "state_snapshot_sha256": "0fe5a75cd343e830601b102482c927d826f9df3076870ac863ef128e6ff80f91",
   "archived_history_sha256": "9404ed84ea61217ba3a1513c8c5ce427343f17512351d623f4db5a59c04b31da",
@@ -256,5 +256,5 @@
     }
   ],
   "notice": "Proposta somente. Selecionar/copiar não aprova nem agenda. Envie consentimento explícito no chat após assistir; hashes, revisão editorial e horários serão revalidados.",
-  "manifest_sha256": "e4de55252305bc33c6c7390a9316ca1542e6bcf27d3211e54609d7fe9f5c395a"
+  "manifest_sha256": "dc2f5c8dc9d60f1c32fb135bebddc40f7c91de87d8ce2e0b2804925153621743"
 }
