@@ -81,6 +81,13 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 - Nenhum vídeo publicado foi remontado nem republicado (decisão do dono). Vale do próximo episódio em diante.
 - Testes: `tests/test_caption_style.py`, que confere pixels de um quadro renderizado pelo ffmpeg: faixa, centralização,
   ausência de caixa, 2 linhas, nenhuma frase truncada e tela limpa fora da fala.
+- Acompanhamento (PR #38, merge 8b189ef): o `validation-v51.yml` #8 falhou porque `narration.synthesize` ainda dividia
+  a legenda com o `textwrap` antigo (2 linhas unidas por `\n`). Agora divide com `caption_layout.chunks`, o que também
+  vale para `render_daily` e `chatterbox_worker`. No #9 os vídeos A e B foram montados (`REAL_PROOF_READY`) e os 688
+  testes passaram. A etapa `save_validation_v51.py` parou na trava intencional da release de provas (no máximo 30
+  arquivos / 240 MB, `Validation release cumulative budget reached`). É um workflow somente de prova; a trava não foi
+  alterada. Para usá-lo de novo, o dono precisa decidir: apagar provas antigas da release ou aceitar que ele fique
+  parado.
 
 ## 0.8 Pendências da varredura (10/12/2026, pedido do dono)
 
