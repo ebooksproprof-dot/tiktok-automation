@@ -57,6 +57,11 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 - Arquivados (`automation/archived_episodes.json`, decisão do dono em 10/12/2026): ficam no `queue.json`
   sem alteração, saem das pendências, nunca são publicados (`ARCHIVED_EPISODE_NEVER_PUBLISHED`).
   `release_concept` libera só o tema para um episódio novo com ID novo.
+- Legendas queimadas (padrão do dono, 10/12/2026, `automation/caption_layout.py`): centralizadas, bloco na faixa
+  y≈1150–1400 (nunca no meio nem sobre a ação), Poppins Bold branca ~60 px (alternativas: Montserrat Bold,
+  Inter ExtraBold), contorno preto 5 px a 85 % + sombra só para baixo 4 px a 45 %, **sem caixa ou faixa sólida**,
+  no máximo 2 linhas de ~30 caracteres, ~77 px entre linhas, quebra por sentido. Só durante a fala.
+  Vale do próximo episódio em diante; nada publicado é remontado nem republicado.
 - Sem segredos em logs, commits, relatórios ou respostas. Sem force push.
 
 ## Arquitetura (pasta `automation/`)

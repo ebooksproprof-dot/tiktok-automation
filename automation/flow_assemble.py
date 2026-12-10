@@ -13,7 +13,6 @@ TARGET = 30.0
 TOLERANCE = 0.12
 HEAD_MARGIN = 0.20  # Keep before the first spoken word.
 TAIL_MARGIN = 0.25  # Keep after the last spoken word.
-MAX_CAPTION_WORDS = 6
 
 
 def plan(scenes, target=TARGET):
@@ -39,20 +38,10 @@ def plan(scenes, target=TARGET):
 
 
 def chunks(line):
-    """Sentence-aware, balanced caption chunks of at most MAX_CAPTION_WORDS."""
-    sentences, current = [], []
-    for word in line.split():
-        current.append(word)
-        if re.search(r'[.!?;:]$', word):
-            sentences.append(current); current = []
-    if current:
-        sentences.append(current)
-    parts = []
-    for sentence in sentences:
-        pieces = -(-len(sentence) // MAX_CAPTION_WORDS)
-        size = -(-len(sentence) // pieces)
-        parts += [sentence[i:i+size] for i in range(0, len(sentence), size)]
-    return [' '.join(p) for p in parts]
+    """Caption blocks by meaning (caption_layout.chunks): a whole sentence, or a whole clause
+    when the sentence cannot be shown in two lines. Never "cinco / minutos" or a cut phrase."""
+    from caption_layout import chunks as meaning_chunks
+    return meaning_chunks(line)
 
 
 def caption_timings(line, timed_words, window):

@@ -80,10 +80,14 @@ class Assembly(unittest.TestCase):
 
     def test_captions_follow_observed_words_without_overlap(self):
         timings = flow_assemble.caption_timings(LINES[0], words(LINES[0]), (0.2, 7.6))
-        self.assertEqual([t[2] for t in timings], ['Sua esponja fica molhada', 'o dia todo?'])
+        # One block = the whole sentence, shown on two lines (owner caption standard, 2026-12-10).
+        self.assertEqual([t[2] for t in timings], ['Sua esponja fica molhada o dia todo?'])
+        self.assertAlmostEqual(timings[0][0], 0.6, places=3)
+        line = 'Misturar produtos de limpeza não limpa melhor e ainda pode liberar gases perigosos.'
+        timings = flow_assemble.caption_timings(line, words(line), (0.2, 7.6))
+        self.assertEqual(len(timings), 2)  # Two whole clauses.
         self.assertTrue(all(a < b for a, b, _ in timings))
         self.assertLessEqual(timings[0][1], timings[1][0])
-        self.assertAlmostEqual(timings[0][0], 0.6, places=3)
 
 
 class Speech(unittest.TestCase):

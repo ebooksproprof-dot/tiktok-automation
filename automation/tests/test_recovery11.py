@@ -263,7 +263,8 @@ class CaptionCompatibilityTests(unittest.TestCase):
                 'Armário sem espaço? Separe os\nitens por categoria antes de', 46)):
             result = filters(Path(tmp), [[0, 5, 'Armário sem espaço? Separe os itens por categoria antes de']])
             self.assertIn('text_shaping=0', result[0])
-            texts = [p.read_text() for p in sorted(Path(tmp).glob('caption-v51-*.txt'))]
+            from caption_layout import REVISION
+            texts = [p.read_text() for p in sorted(Path(tmp).glob(f'caption-{REVISION}-*.txt'))]
             self.assertEqual(len(result), 2)
             self.assertTrue(all('\n' not in text for text in texts))
             self.assertIn('Armário', ' '.join(texts))
