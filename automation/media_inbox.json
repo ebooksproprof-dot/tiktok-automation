@@ -4271,125 +4271,195 @@
       "duration": 29.5,
       "bytes": 87944989,
       "acquired_at": 1796898842
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "137603",
+      "url": "https://cdn.pixabay.com/video/2022/11/03/137603-767056172_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-137603/",
+      "author": "Dx21",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Dx21 / Pixabay — https://pixabay.com/videos/id-137603/",
+      "category": "lavanderia",
+      "query": "clothesline",
+      "selection_reason": "Provider tags: laundry, clothesline, clothespin, garment, clothing, laundry-drying, drying, outdoors, sunlight, green, white, fabric, washing, household, housework, summer, garden, nature, greenery, close-up, soft-focus",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/11/03/137603-767056172_large.mp4",
+      "sha256": "a787fc539be8863d6856f01a467d4f60b82185296b4f6b5b18b96d4244abe8fa",
+      "dhash": [
+        "46163607c7d3d3d3",
+        "67521286a3e96969",
+        "46c216b6e7c343c9",
+        "67d31236c7c3c3c3",
+        "46861636a7e3e369"
+      ],
+      "crop_dhash": {
+        "full": [
+          "46163607c7d3d3d3",
+          "67521286a3e96969",
+          "46c216b6e7c343c9",
+          "67d31236c7c3c3c3",
+          "46861636a7e3e369"
+        ],
+        "inner90": [
+          "83123646c7d3d393",
+          "835312a6a3e9e969",
+          "c353323647c1c9c9",
+          "43d3323647d3c3c1",
+          "479312364743c9c9"
+        ],
+        "inner80": [
+          "03333646c7939393",
+          "1353132361e9e8e8",
+          "0393331647d1c9c9",
+          "9393333346d1d9d9",
+          "c39333334741c9c9"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 12.031667,
+      "bytes": 4986950,
+      "acquired_at": 1796915279
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "81943",
+      "url": "https://cdn.pixabay.com/video/2021/07/18/81943-577442911_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-81943/",
+      "author": "NickyPe",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: NickyPe / Pixabay — https://pixabay.com/videos/id-81943/",
+      "category": "lavanderia",
+      "query": "clothesline",
+      "selection_reason": "Provider tags: cherry, fruit, clothespin, clothesline, wire, hanging, ripe, red, water-drop, moisture, colorful, yellow, blue, green, close-up, macro, garden, outdoor, still-life, arrangement",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2021/07/18/81943-577442911_large.mp4",
+      "sha256": "28812ae0692ee7156b973d664f86e97900b9d89d0006c7fd433f18c1e28a7808",
+      "dhash": [
+        "893d0d49494d4503",
+        "893d0d49494d4503",
+        "893d0d49494d4503",
+        "893d0d49494d5503",
+        "893d0d49494d4503"
+      ],
+      "crop_dhash": {
+        "full": [
+          "893d0d49494d4503",
+          "893d0d49494d4503",
+          "893d0d49494d4503",
+          "893d0d49494d5503",
+          "893d0d49494d4503"
+        ],
+        "inner90": [
+          "0d3c0d4d4d4d4c13",
+          "0c3c0d4d4d4d4c13",
+          "8c3c0d4d4d4d4c17",
+          "0d3c0d4d4d4d4c17",
+          "8d3c0d4d4d4d4c17"
+        ],
+        "inner80": [
+          "0c2d2dadacaccc17",
+          "0c2d2dadacaccc17",
+          "0c2d2dadacaccc17",
+          "0c2d2dadacaccc17",
+          "0c2d2dadacaccc17"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 3840,
+      "height": 2160,
+      "duration": 32.618333,
+      "bytes": 42207698,
+      "acquired_at": 1796915288
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796898821,
-    "acquired": 1,
+    "at": 1796915275,
+    "acquired": 2,
     "rejected": 0,
-    "download_attempts": 1,
+    "download_attempts": 2,
     "skipped_known": 2,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 0,
+    "skipped_semantic_nomination": 1,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "cozinha",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "cozinha",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
         "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
-          "raw_hits": 5,
-          "total_hits": 5,
-          "context_rejected": 5,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "manutencao",
-        "status": "search_ok",
-        "eligible_candidates": 3,
-        "response_source": "live_api",
-        "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 137,
+          "total_hits": 313,
           "context_rejected": 12,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
+          "incompatible_style_rejected": 3
         }
       },
       {
         "provider": "wikimedia",
-        "category": "manutencao",
+        "category": "armario",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
         "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "lavanderia",
+        "status": "search_ok",
+        "eligible_candidates": 12,
+        "response_source": "live_api",
+        "filters": {
+          "page": 1,
+          "raw_hits": 15,
+          "total_hits": 19,
+          "context_rejected": 0,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 3
+        }
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "cleaning plates",
-      "cleaning faucet",
-      "hangers",
-      "wiping faucet"
+      "organizing hangers",
+      "clothesline",
+      "towels",
+      "cleaning countertop"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 98,
+    "unreviewed_media_count": 100,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
