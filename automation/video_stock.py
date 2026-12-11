@@ -266,7 +266,7 @@ def add_video(state, metadata, now):
 
 
 def schedule(state, now, occupied_slots=()):
-    """Reserve future 19h/21h local slots; retain past reservations for audit."""
+    """Reserve one future 19h/21h local slot per day; retain past reservations for audit."""
     now = instant(now)
     # Missed local reservations are safe to move only before any external attempt.
     # Preserve history instead of losing an otherwise usable video after cron delay.
@@ -285,11 +285,13 @@ def schedule(state, now, occupied_slots=()):
         if item['status'] == 'READY' and item.get('commercial_content') is True:
             item['hold_reason'] = 'COMMERCIAL_DISCLOSURE_UNSUPPORTED'
 
+    # One publication per Sao Paulo day (owner, 2026-12-11).
+    taken_days = {instant(value).astimezone(BRT).date() for value in occupied}
     for offset in range(366):
         date = day + timedelta(days=offset)
         for hour in PUBLICATION_HOURS:
             slot = datetime(date.year, date.month, date.day, hour, tzinfo=BRT)
-            if slot <= now + timedelta(minutes=10) or stamp(slot) in occupied:
+            if slot <= now + timedelta(minutes=10) or stamp(slot) in occupied or date in taken_days:
                 continue
             if not ready:
                 return
@@ -297,6 +299,7 @@ def schedule(state, now, occupied_slots=()):
             item.update(status='SCHEDULED', scheduled_at=stamp(slot))
             event(item, 'SLOT_RESERVED', now, slot=stamp(slot))
             occupied.add(stamp(slot))
+            taken_days.add(date)
     if ready:
         raise ValueError('Schedule horizon exhausted')
 

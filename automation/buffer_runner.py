@@ -169,6 +169,7 @@ def prepare(post, state, channel_id):
     if not is_publication_slot(when):  # Owner, 2026-12-10: only 19h/21h, never in the morning.
         raise ValueError("PUBLICATION_SLOT_MUST_BE_19H_OR_21H_SAO_PAULO")
     day = when.astimezone(ZoneInfo('America/Sao_Paulo')).date()
+    from mission14_policy import holds_its_day, MAX_PER_DAY
     reserved = set()
     for key, previous in state['posts'].items():
         if previous.get('status') == 'CANCELLED_EDITORIAL' and previous.get('buffer_status') == 'deleted':
@@ -182,17 +183,14 @@ def prepare(post, state, channel_id):
         else:
             prior = common.parse_time(prior)
         if prior and prior.astimezone(ZoneInfo('America/Sao_Paulo')).date() == day:
-            reserved.add(key)
             if prior == when:
                 raise ValueError('Publication slot already reserved')
-    if len(reserved) >= 2:
-        tests = set()
-        if (post.get('approval_scope') == 'mission102_owner_authorized_automated_quality_and_license_checks'
-                or quality.get('wan104_licensed_profile') is True):
-            from daily_coverage import confirmed_live_tests
-            tests = confirmed_live_tests(common.load_json(common.QUEUE_PATH, {'posts': []}), state, day)
-        if len(reserved-tests) >= 2 and not wan_trial:
-            raise ValueError('Daily maximum of two publication reservations reached')
+            if holds_its_day(previous):
+                reserved.add(key)
+    # Owner, 2026-12-11: never two publications on the same Sao Paulo day, with no exception
+    # (owner proofs and Wan trials included). Errors and verified cancellations free the day.
+    if len(reserved) >= MAX_PER_DAY:
+        raise ValueError('DAILY_MAXIMUM_ONE_PUBLICATION_PER_DAY')
     text = post.get("title", "").strip()
     if not text or len(text) > 2200 or len(re.findall(r"(?<!\w)#\w+", text)) > 5:
         raise ValueError("Caption exceeds TikTok limits or is empty")

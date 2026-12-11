@@ -47,17 +47,23 @@ com custo adicional **R$0**. Qualidade acima de quantidade.
 - Workflow verde ≠ geração ≠ aprovação ≠ agendamento ≠ publicação. Publicação só conta
   com `publicly_verified: true` em `automation/state.json`.
 - Envio incerto (`SUBMISSION_UNKNOWN`) nunca é reenviado às cegas: reconciliar primeiro.
-- Cadência: no máximo 3 publicações a cada 7 dias móveis, mínimo 48 h entre elas. É teto, não meta.
+- Cadência (decisão do dono, 11/12/2026; substitui 3 em 7 dias e 48 h): **no máximo 1 publicação por dia**
+  (data de Brasília), nunca duas no mesmo dia, **mínimo de 18 h** entre publicações, só 19h e 21h. É teto, não meta.
+  Fonte única: `mission14_policy.MAX_PER_DAY = 1`, `MIN_SPACING = 18 h`, `allowed_slot`, `publication_day`,
+  `CADENCE_ERROR = CADENCE_ONE_PER_DAY_AND_18H_SPACING_REQUIRED`.
 - Horários (decisão do dono, 10/12/2026): **só 19h e 21h America/Sao_Paulo, nunca de manhã**
   (`mission14_policy.PUBLICATION_HOURS`/`is_publication_slot`; 10h/18h deixaram de valer). Valem para escolha
   de horário, remarcação após erro do Buffer, `slot_recovery` (que também move entradas nunca enviadas presas
   em horário antigo) e para todas as validações (`buffer_runner.prepare`, `require_schedule`, etc.).
   Não há mais teste "fora do horário" (`--soon` usa a próxima janela válida).
-  Desde 10/12/2026 (decisão do dono) os 48 h e o teto contam publicações confirmadas
+  Desde 10/12/2026 (decisão do dono) os 18 h e o limite diário contam publicações confirmadas
   (`publicly_verified: true`) **e posts já agendados no Buffer** (`mission14_policy.cadence_reservations`);
   tentativas, erros do Buffer e envios/remarcações incertos não contam. O planejador (`choose_slot`)
-  também respeita os slots que já deu a episódios aprovados ainda não enviados. Continuam valendo
-  um post por slot e no máximo 2 por dia.
+  também respeita os slots que já deu a episódios aprovados ainda não enviados. Continua valendo um post
+  por slot. Trava física do dia (`mission14_policy.holds_its_day`): qualquer reserva que ainda possa ir ao ar,
+  inclusive envio incerto (`SUBMISSION_UNKNOWN`/`RETRY_UNKNOWN`), ocupa o dia inteiro, então nunca entra um
+  segundo post nesse dia (`DAILY_MAXIMUM_ONE_PUBLICATION_PER_DAY` em `buffer_runner.prepare`); erro do Buffer,
+  falha e cancelamento com exclusão verificada liberam o dia. Prova do dono e teste Wan não têm mais exceção.
 - Arquivados (`automation/archived_episodes.json`, decisão do dono em 10/12/2026): ficam no `queue.json`
   sem alteração, saem das pendências, nunca são publicados (`ARCHIVED_EPISODE_NEVER_PUBLISHED`).
   `release_concept` libera só o tema para um episódio novo com ID novo.

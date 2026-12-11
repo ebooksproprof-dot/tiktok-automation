@@ -87,9 +87,10 @@ class VideoStockTests(unittest.TestCase):
         for n in range(4):
             s.add_video(state, metadata(n), NOW)
         s.schedule(state, NOW, ['2026-10-28T19:00:00-03:00'])
+        # One per Sao Paulo day (owner, 2026-12-11): the legacy 10-28 reservation takes its day.
         self.assertEqual([i['scheduled_at'] for i in state['items']], [
-            '2026-10-29T00:00:00Z', '2026-10-29T22:00:00Z',
-            '2026-10-30T00:00:00Z', '2026-10-30T22:00:00Z'])
+            '2026-10-29T22:00:00Z', '2026-10-30T22:00:00Z',
+            '2026-10-31T22:00:00Z', '2026-11-01T22:00:00Z'])
 
     def test_two_cas_writers_one_wins(self):
         with tempfile.TemporaryDirectory() as folder:

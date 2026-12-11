@@ -48,15 +48,15 @@ class ReviewBatchTests(unittest.TestCase):
         state=dict(posts={'past':{'scheduled_at':{'dateTime':'2026-10-24T19:00:00','timezone':'America/Sao_Paulo'}}})
         m=r.build_preview(dict(posts=posts),state,NOW)
         slots=[x['proposed_scheduled_at'] for x in m['items']]
-        self.assertEqual(slots[1],'2026-10-25T19:00:00-03:00')
+        self.assertEqual(slots[1],'2026-10-26T19:00:00-03:00')  # 24 is taken, 25 goes to post-1.
         self.assertTrue(all(r.stamp(value).date() > NOW.astimezone(r.TZ).date() for value in slots))
         self.assertNotIn('2026-10-24T19:00:00-03:00',slots)
-        self.assertEqual(len(set(slots)),3)
+        self.assertEqual(len({r.stamp(value).date() for value in slots}),3)  # One per day.
         for value in slots:
             stamp=r.stamp(value);self.assertTrue(r.slot_valid(stamp,NOW));self.assertEqual(stamp.utcoffset(),dt.timedelta(hours=-3))
         self.assertTrue(m['items'][0]['schedule_changed'])
 
-    def test_six_kokoro_first_fill_next_three_full_days_without_mutation(self):
+    def test_six_kokoro_first_fill_next_six_days_without_mutation(self):
         posts=[post(n) for n in range(1,8)]
         posts[0]['quality']['voice']='pt_BR-faber-medium'
         for p in posts[1:]:
@@ -66,9 +66,11 @@ class ReviewBatchTests(unittest.TestCase):
         m=r.build_preview(queue,state,NOW)
         self.assertEqual((queue,state),before)
         self.assertEqual([p['id'] for p in m['items']],['post-'+str(n) for n in range(2,8)]+['post-1'])
-        expected=[f'2026-10-{day}T{hour}:00:00-03:00' for day in (24,25,26) for hour in (19, 21)]
+        expected=[f'2026-10-{day}T19:00:00-03:00' for day in range(24,30)]  # One per day.
         self.assertEqual([p['proposed_scheduled_at'] for p in m['items'][:6]],expected)
-        self.assertEqual(m['items'][6]['proposed_scheduled_at'],'2026-10-27T19:00:00-03:00')
+        # The seven-day window ends before 10-30 19h: the seventh item waits instead of sharing a day.
+        self.assertIsNone(m['items'][6]['proposed_scheduled_at'])
+        self.assertFalse(m['items'][6]['selectable'])
         self.assertEqual(m['items'][6]['voice'],'pt_BR-faber-medium')
         self.assertFalse(m['approved']);self.assertIsNone(m['consented_at'])
         self.assertIn('Voz registrada: kokoro-',r.render_html(m))

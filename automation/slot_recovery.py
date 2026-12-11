@@ -2,8 +2,8 @@
 
 Permanent rule (owner, 2026-12-08): an approved episode that missed its time before any
 provider received it is rescheduled, never dropped and never sent late. The new slot comes
-from autonomous_production.choose_slot, so mission14_policy.allowed_slot (<=3 per 7 rolling
-days, >=48 h apart) and the 19h/21h America/Sao_Paulo windows (owner, 2026-12-10) stay the only cadence rules.
+from autonomous_production.choose_slot, so mission14_policy.allowed_slot (one per Sao Paulo
+day, >=18 h apart; owner, 2026-12-11) and the 19h/21h America/Sao_Paulo windows (owner, 2026-12-10) stay the only cadence rules.
 Only the reservation time moves: approval, receipts, media and hashes are untouched. A post
 the provider has (any state.json entry, incl. SUBMISSION_UNKNOWN) is never moved: reconcile.
 A post that would still be blocked by the output contract is left where it is, so a broken

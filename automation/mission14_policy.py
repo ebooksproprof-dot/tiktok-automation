@@ -3,9 +3,13 @@ import datetime as dt
 from pathlib import Path
 import json
 
-# A ceiling, never a production/publication promise. No filler to meet it.
-MAX_WEEKLY = 3
-MIN_SPACING = dt.timedelta(hours=48)
+# Cadence (owner, 2026-12-11): at most 1 publication per Sao Paulo calendar day, never two
+# on the same day, and at least 18 h between one publication and the next. Replaces the old
+# "<=3 per 7 rolling days, >=48 h, <=2 per day". One per day is the goal and the ceiling, never
+# a promise: without an approved episode the day passes with no publication.
+MAX_PER_DAY = 1
+MIN_SPACING = dt.timedelta(hours=18)
+CADENCE_ERROR = 'CADENCE_ONE_PER_DAY_AND_18H_SPACING_REQUIRED'
 
 # Publication windows (owner, 2026-12-10): 19h and 21h America/Sao_Paulo, the highest
 # engagement window in Brazil. Never in the morning. Replaces 10h/18h everywhere: slot
@@ -36,14 +40,27 @@ def slot_number(when):
     return PUBLICATION_HOURS.index(_local(when).hour) + 1
 
 
+def publication_day(when):
+    """Calendar day in Sao Paulo: what "one per day" counts."""
+    return _local(when).date()
+
+
 def allowed_slot(when, reservations):
-    if not all(abs(when-other) >= MIN_SPACING for other in reservations):
+    """>=18 h from every counted reservation and none on the same Sao Paulo day."""
+    day = publication_day(when)
+    return all(abs(when-other) >= MIN_SPACING and publication_day(other) != day for other in reservations)
+
+
+# A reservation that may still air holds its whole Sao Paulo day ("never two on the same day"),
+# even when it does not count for cadence: an uncertain send (SUBMISSION_UNKNOWN/RETRY_UNKNOWN)
+# might be live. Only errors and verified cancellations free their day.
+def holds_its_day(entry):
+    status = str(entry.get('status') or '')
+    if status in ('BUFFER_ERROR', 'FAILED') or status.startswith('BLOCKED_BUFFER'):
         return False
-    times=[when,*reservations]
-    # Inserting before existing future reservations must also respect their
-    # rolling windows, not only the seven days preceding the candidate.
-    return all(sum(end-dt.timedelta(days=7)<other<=end for other in times)<=MAX_WEEKLY
-               for end in times if when<=end<when+dt.timedelta(days=7))
+    if status == 'CANCELLED_EDITORIAL' and entry.get('buffer_status') == 'deleted':
+        return False
+    return entry.get('buffer_status') not in ('error', 'deleted')
 
 
 FLOW_ORIGIN = 'google_flow_veo'
@@ -137,7 +154,7 @@ def effective_publications(queue, state, exclude=None):
 
 
 def cadence_reservations(queue, state, exclude=None):
-    """What the 48 h spacing and the 3-per-7-days ceiling count (owner, 2026-12-10):
+    """What the 18 h spacing and the one-per-day rule count (owner, 2026-12-10/11):
     confirmed publications plus posts already scheduled in Buffer. Attempts, Buffer errors
     and uncertain submissions/retries (NOT_COUNTED) never count."""
     out=effective_publications(queue,state,exclude)
@@ -155,4 +172,4 @@ def require_schedule(post, queue, state):
     if not is_publication_slot(when):
         raise ValueError('PUBLICATION_SLOT_MUST_BE_19H_OR_21H_SAO_PAULO')
     if not allowed_slot(when,reservations):
-        raise ValueError('MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')
+        raise ValueError(CADENCE_ERROR)

@@ -56,13 +56,13 @@ def schedule(queue, state, now, soon=False):
     local = now.astimezone(brt)
     # Owner, 2026-12-10: only 19h/21h Sao Paulo are valid, never off-slot or in the
     # morning, so `soon` takes the nearest valid window like any other run.
-    from mission14_policy import PUBLICATION_HOURS
+    from mission14_policy import MAX_PER_DAY, PUBLICATION_HOURS
     for day in (0, 1):
         for hour in PUBLICATION_HOURS:
             chosen = (local + dt.timedelta(days=day)).replace(hour=hour, minute=0, second=0, microsecond=0)
             if (dt.timedelta(minutes=20) < chosen-local < dt.timedelta(hours=26)
                     and chosen not in reservations
-                    and len({x for x in reservations if x.date() == chosen.date()}) < 2):
+                    and len({x for x in reservations if x.date() == chosen.date()}) < MAX_PER_DAY):
                 return chosen
     raise ValueError('NO_FREE_SLOT')
 

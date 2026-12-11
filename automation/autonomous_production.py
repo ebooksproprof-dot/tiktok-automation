@@ -236,11 +236,12 @@ def choose_slot(queue, state, now, soon=False):
                          and state['posts'][p['id']].get('buffer_status') == 'deleted'))}
     reservations = {key: stamp(p['scheduled_at']).astimezone(BRT)
                     for key, p in entries.items() if p.get('scheduled_at') and key not in rejected}
-    from mission14_policy import allowed_slot, cadence_reservations, PUBLICATION_HOURS, slot_number
+    from mission14_policy import (allowed_slot, cadence_reservations, holds_its_day, MAX_PER_DAY,
+                                  PUBLICATION_HOURS, slot_number)
     from flow_supersede import is_superseded
     import archive
-    # 48 h / 3-per-7 count confirmed publications and posts already scheduled in Buffer
-    # (owner, 2026-12-10), never errors or uncertain attempts. The planner also respects the
+    # 18 h / one-per-day count confirmed publications and posts already scheduled in Buffer
+    # (owner, 2026-12-10/11), never errors or uncertain attempts. The planner also respects the
     # slots it already handed to approved, never-sent queue episodes: otherwise several
     # episodes ready at once would get slots that break the cadence once they air.
     registry = archive.load()
@@ -251,6 +252,11 @@ def choose_slot(queue, state, now, soon=False):
         and not str(p.get('publishing_status', '')).startswith('EDITORIALLY_REJECTED')
         and not is_superseded(p, state) and not archive.is_archived(p, registry)
         and stamp(p['scheduled_at']) > now]
+    # Never two on the same Sao Paulo day: any reservation that may still air holds its day
+    # (uncertain sends included); errors, verified cancellations, superseded and archived do not.
+    day_holders = [x for key, x in reservations.items()
+                   if holds_its_day(entries[key]) and not is_superseded(entries[key], state)
+                   and not archive.is_archived(entries[key], registry)]
     local = now.astimezone(BRT)
     for day in range(31):
         # Only 19h/21h Sao Paulo (owner, 2026-12-10); never in the morning. `soon` no longer
@@ -261,7 +267,7 @@ def choose_slot(queue, state, now, soon=False):
                 continue
             completed_tests = confirmed_live_tests(queue, state, when.date())
             if (when < local+dt.timedelta(minutes=15) or when in reservations.values()
-                    or sum(x.date() == when.date() for key, x in reservations.items() if key not in completed_tests) >= 2):
+                    or sum(x.date() == when.date() for x in day_holders) >= MAX_PER_DAY):
                 continue
             occupied = {p.get('id') for p in queue['posts']} | set(state['posts'])
             numbers = (1, 2, 3) if completed_tests else (1, 2)

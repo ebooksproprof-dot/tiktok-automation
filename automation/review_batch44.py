@@ -106,16 +106,19 @@ def build_preview(queue, state, now=None, archived=None, audit=None):
         due = due_of(post)
         proposed = None
         if not blocks:
-            # Retain a future slot only if no *other* item also reserves it.
+            # Retain a future slot only if no *other* item also reserves its day
+            # (one publication per Sao Paulo day, owner 2026-12-11).
             others = [p for p in posts if p['id'] != post['id']] + list(submitted.values())
-            if slot_valid(due, now) and not any(due_of(p) == due for p in others):
+            taken_days = {d.astimezone(TZ).date() for d in occupied}
+            if (slot_valid(due, now) and not any(due_of(p) and due_of(p).astimezone(TZ).date() == due.astimezone(TZ).date()
+                                                 for p in others) and due.astimezone(TZ).date() not in taken_days):
                 proposed = due
             else:
                 for day in range(8):
                     date = now.astimezone(TZ).date() + dt.timedelta(days=day)
                     for hour in PUBLICATION_HOURS:
                         candidate = dt.datetime.combine(date, dt.time(hour), TZ)
-                        if slot_valid(candidate, now) and candidate not in occupied:
+                        if slot_valid(candidate, now) and candidate.date() not in taken_days:
                             proposed = candidate
                             break
                     if proposed:

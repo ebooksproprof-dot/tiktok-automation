@@ -18,18 +18,18 @@ class RecoveryProofTests(unittest.TestCase):
         self.assertEqual(when.hour, 19)
         self.assertEqual(when.utcoffset(), dt.timedelta(hours=-3))
 
-    def test_live_proof_consumes_existing_two_per_day_capacity(self):
-        self.state['posts'] = {str(n): {'scheduled_at': f'2026-11-06T{hour}:00:00-03:00'}
-                               for n, hour in enumerate(('19', '21'))}
+    def test_live_proof_consumes_the_one_per_day_capacity(self):
+        self.state['posts'] = {'0': {'scheduled_at': '2026-11-06T21:00:00-03:00'}}
         with self.assertRaisesRegex(ValueError, 'NO_FREE_SLOT'):
             proof.schedule(self.queue, self.state, self.now, soon=True)
         # `soon` never creates an off-slot (or morning) time since 2026-12-10.
         self.assertEqual(proof.schedule(self.queue, {'posts': {}}, self.now, soon=True).hour, 19)
 
-    def test_unknown_reservation_still_occupies_slot(self):
+    def test_unknown_reservation_still_occupies_its_day(self):
         self.state['posts']['unknown'] = {'scheduled_at': '2026-11-06T19:00:00-03:00',
                                           'status': 'SUBMISSION_UNKNOWN'}
-        self.assertEqual(proof.schedule(self.queue, self.state, self.now).hour, 21)
+        with self.assertRaisesRegex(ValueError, 'NO_FREE_SLOT'):
+            proof.schedule(self.queue, self.state, self.now)
 
     def test_rerun_cannot_restage_after_partial_handoff(self):
         self.queue['posts'].append({'concept': proof.CONCEPT})

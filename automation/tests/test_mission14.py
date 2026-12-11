@@ -103,10 +103,11 @@ class Continuity14(unittest.TestCase):
         self.assertGreater(len(times),12)
         self.assertEqual(len({p['id'] for p in queue['posts']}),len(queue['posts']))
         # The planner keeps the slots it already handed out apart (owner, 2026-12-10), so the
-        # schedule would respect 48 h / 3-per-7 once every simulated episode aired.
+        # schedule respects one per Sao Paulo day and >=18 h (owner, 2026-12-11).
+        days=[policy.publication_day(t) for t in times]
+        self.assertEqual(len(days),len(set(days)))
         for i,t in enumerate(times):
-            self.assertLessEqual(sum(t-dt.timedelta(days=7)<x<=t for x in times),3)
-            if i:self.assertGreaterEqual(t-times[i-1],dt.timedelta(hours=48))
+            if i:self.assertGreaterEqual(t-times[i-1],policy.MIN_SPACING)
         self.assertFalse(any(r.get('publicly_verified') for r in state['posts'].values()))
 
 
@@ -130,11 +131,12 @@ class AudioContent14(unittest.TestCase):
 
 
 class FutureCadence14(unittest.TestCase):
-    def test_cannot_insert_fourth_post_before_three_future_reservations(self):
-        now=dt.datetime(2027,1,1,13,tzinfo=dt.timezone.utc)
+    def test_new_post_needs_its_own_day_and_18h_from_future_reservations(self):
+        now=dt.datetime(2027,1,1,22,tzinfo=dt.timezone.utc)  # 19h BRT
         future=[now+dt.timedelta(days=n) for n in (2,4,6)]
-        self.assertFalse(policy.allowed_slot(now,future))
-        self.assertTrue(policy.allowed_slot(now+dt.timedelta(days=9),future))
+        self.assertTrue(policy.allowed_slot(now,future))  # Three future posts no longer cap the week.
+        self.assertTrue(policy.allowed_slot(now+dt.timedelta(days=1),future))
+        self.assertFalse(policy.allowed_slot(now+dt.timedelta(days=2,hours=2),future))  # Same day, 21h.
 
 
 class LegacyDirectRoute14(unittest.TestCase):

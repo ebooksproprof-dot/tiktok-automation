@@ -216,7 +216,7 @@ class SlotRecovery(unittest.TestCase):
         self.assertIs(post['approved'], True)
         self.assertEqual((skipped, slot_recovery.recover(queue, state, NOW)), ([], ([], [])))  # Stable once moved.
 
-    def test_new_slot_respects_48h_and_three_per_seven_days(self):
+    def test_new_slot_respects_one_per_day_and_18h(self):
         from mission14_policy import allowed_slot
         published = {'casasem-2026-12-07-1': {'provider': 'buffer', 'status': 'SCHEDULED', 'publicly_verified': True,
                                               'scheduled_at': '2026-12-07T19:00:00-03:00'}}
@@ -224,11 +224,11 @@ class SlotRecovery(unittest.TestCase):
                            flow_post('casasem-2026-12-12-1', when='2026-12-12T19:00:00-03:00', sha='b' * 64)]}
         moved, _ = slot_recovery.recover(queue, {'posts': published}, NOW)
         new = dt.datetime.fromisoformat(queue['posts'][0]['scheduled_at'])
-        self.assertEqual(new.isoformat(), '2026-12-09T19:00:00-03:00')  # Exactly 48 h after 12-07, 3 days before 12-12.
+        self.assertEqual(new.isoformat(), '2026-12-08T19:00:00-03:00')  # Next free day, 24 h after 12-07.
         self.assertIn(new.hour, (19, 21))
         others = [dt.datetime.fromisoformat(x) for x in ('2026-12-07T19:00:00-03:00', '2026-12-12T19:00:00-03:00')]
         self.assertTrue(allowed_slot(new, others))
-        self.assertTrue(all(abs((new - o).total_seconds()) >= 48 * 3600 for o in others))
+        self.assertTrue(all(abs((new - o).total_seconds()) >= 18 * 3600 and new.date() != o.date() for o in others))
 
     def test_sent_superseded_or_unpublishable_posts_are_not_moved(self):
         past = '2026-12-06T19:00:00-03:00'

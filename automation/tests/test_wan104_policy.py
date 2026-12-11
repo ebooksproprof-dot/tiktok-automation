@@ -73,17 +73,19 @@ class WanPublishingPolicyTests(unittest.TestCase):
                       {'posts': {'other': {'provider': 'buffer', 'status': 'UNKNOWN'}}}):
             with self.assertRaises(ValueError): policy.require_trial_available(post, {'posts': [post]}, state)
 
-    def test_extra_trial_preserves_regular_occupied_slots_and_ai_label(self):
+    def test_trial_keeps_ai_label_and_has_no_extra_daily_slot(self):
         post = post_fixture()
-        # A legacy morning record (before 2026-12-10) and the 19h slot already hold the day.
-        state = {'posts': {'legacy-morning': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'scheduled_at': '2026-11-07T08:00:00-03:00'},
-                           'evening': {'provider': 'buffer', 'status': 'SCHEDULED', 'scheduled_at': '2026-11-07T19:00:00-03:00'}}}
+        # The previous day is fully used; the trial's own day (11-07 21h) is free.
+        state = {'posts': {'legacy-morning': {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE', 'scheduled_at': '2026-11-06T08:00:00-03:00'}}}
         date = dt.datetime(2026, 11, 7, 13, 30, tzinfo=dt.timezone.utc)
         with patch.object(buffer.common, 'utc_now', return_value=date), patch.object(buffer.common, 'load_json', return_value={'posts': [post]}), patch.object(buffer, 'require_evidence'):
             result = buffer.prepare(post, state, 'channel')
             self.assertTrue(result['metadata']['tiktok']['isAiGenerated'])
-            unauthorized = copy.deepcopy(post); unauthorized['wan104_first_public_test'] = False
-            with self.assertRaisesRegex(ValueError, 'Daily maximum'): buffer.prepare(unauthorized, state, 'channel')
+            # Since 2026-12-11 a Wan trial is no exemption: one post per Sao Paulo day.
+            for when in ('2026-11-07T08:00:00-03:00', '2026-11-07T19:00:00-03:00'):
+                busy = {'posts': {'other': {'provider': 'buffer', 'status': 'SCHEDULED', 'scheduled_at': when}}}
+                with self.subTest(when=when), self.assertRaisesRegex(ValueError, 'DAILY_MAXIMUM_ONE'):
+                    buffer.prepare(post, busy, 'channel')
             morning = copy.deepcopy(post); morning['scheduled_at'] = '2026-11-07T11:00:00-03:00'
             with self.assertRaisesRegex(ValueError, '19H_OR_21H'): buffer.prepare(morning, {'posts': {}}, 'channel')
 
