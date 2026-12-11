@@ -4461,125 +4461,219 @@
       "duration": 21.688333,
       "bytes": 15182281,
       "acquired_at": 1796941474
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "256699",
+      "url": "https://cdn.pixabay.com/video/2025/02/05/256699_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-256699/",
+      "author": "Media_Hopper_Studio",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: Media_Hopper_Studio / Pixabay — https://pixabay.com/videos/id-256699/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: university, college, library, school, education, architecture, building, students, books, graduate, campus, people, study, city, women, learning, steps, stairs, slow",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2025/02/05/256699_large.mp4",
+      "sha256": "e43a0509aabb2ecc25e582eb00e1f06188eba111c04a6b23ae925c5e884841fc",
+      "dhash": [
+        "0d8c84c30e8f9f5b",
+        "0d8c88c9389999d9",
+        "0d8c84c30e8b8f87",
+        "0d8c84c10e8f9f99",
+        "0d8c84c30e8f9f9b"
+      ],
+      "crop_dhash": {
+        "full": [
+          "0d8c84c30e8f9f5b",
+          "0d8c88c9389999d9",
+          "0d8c84c30e8b8f87",
+          "0d8c84c10e8f9f99",
+          "0d8c84c30e8f9f9b"
+        ],
+        "inner90": [
+          "0c8d84c14f8f8d91",
+          "0c8989e969999998",
+          "0c8d84c10f9b8f87",
+          "0c8d84c10f8f8f93",
+          "0c8d84c10f8f8d91"
+        ],
+        "inner80": [
+          "0d8284e14f8f8f9d",
+          "0f88aded48381818",
+          "0d0684e14f1b8b06",
+          "0d8684a14f0d8f19",
+          "0d8684a14f0f8f1d"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 14.6,
+      "bytes": 5517626,
+      "acquired_at": 1796991062
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "329308",
+      "url": "https://cdn.pixabay.com/video/2026/01/21/329308_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-329308/",
+      "author": "u_8gsy6544ad",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: u_8gsy6544ad / Pixabay — https://pixabay.com/videos/id-329308/",
+      "category": "livros2",
+      "query": "library books",
+      "selection_reason": "Provider tags: books, library, knowledge",
+      "requires_crop_review": true,
+      "frame_mode": "reviewed_portrait",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2026/01/21/329308_large.mp4",
+      "sha256": "d283bb7e4c988f1b011a54e749c96f9f30a819f7408d09e0077e0fb0eb7ad0bc",
+      "dhash": [
+        "1d2a12b333616121",
+        "3b3e1616a64b5919",
+        "283a26af2f49090f",
+        "3c3226af8f49590f",
+        "3c3a36afaf69290f"
+      ],
+      "crop_dhash": {
+        "full": [
+          "1d2a12b333616121",
+          "3b3e1616a64b5919",
+          "283a26af2f49090f",
+          "3c3226af8f49590f",
+          "3c3a36afaf69290f"
+        ],
+        "inner90": [
+          "6c2a3ab333a16161",
+          "7d3a161727c95959",
+          "2a3a2aabaf4d590b",
+          "6a322e2b8f495959",
+          "2a3a2aafaf6d490b"
+        ],
+        "inner80": [
+          "6a2b2a2323a16048",
+          "7a3b1b574749d959",
+          "2b3b2a2baf4d584a",
+          "6b332a2b4f4d5858",
+          "2b3b2a2f2fcd484a"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 4096,
+      "height": 2160,
+      "duration": 31.04,
+      "bytes": 32695587,
+      "acquired_at": 1796991084
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796976230,
-    "acquired": 0,
+    "at": 1796991057,
+    "acquired": 2,
     "rejected": 0,
-    "download_attempts": 0,
+    "download_attempts": 2,
     "skipped_known": 0,
     "skipped_cooldown": 0,
     "skipped_semantic_nomination": 30,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "organizacao",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 15,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 0,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "cache",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 15,
+        "response_source": "live_api",
+        "filters": {
+          "page": 6,
+          "raw_hits": 15,
+          "total_hits": 174,
+          "context_rejected": 0,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "livros2",
+        "status": "search_ok",
+        "eligible_candidates": 2,
         "response_source": "live_api",
         "filters": {
           "page": 5,
           "raw_hits": 15,
-          "total_hits": 97,
-          "context_rejected": 0,
+          "total_hits": 346,
+          "context_rejected": 13,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 418,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "armario",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 15,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "lavanderia",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 15,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
-          "context_rejected": 0,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "limpeza",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "basket",
-      "storage clothes",
-      "drying clothes",
-      "window"
+      "wiping window",
+      "mirror",
+      "library books",
+      "microfiber"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 101,
+    "unreviewed_media_count": 103,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
