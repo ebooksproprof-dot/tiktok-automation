@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:36:53.625391+00:00",
+        "reviewed_at": "2026-12-11T03:50:49.983400+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8953,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:36:19.341571+00:00",
+        "reviewed_at": "2026-12-11T03:50:19.391495+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9091,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:36:26.542408+00:00",
+        "reviewed_at": "2026-12-11T03:50:25.761041+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:36:47.362359+00:00",
+        "reviewed_at": "2026-12-11T03:50:44.105519+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9659,7 +9659,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:36:42.401423+00:00",
+        "reviewed_at": "2026-12-11T03:50:39.534765+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9748,6 +9748,48 @@
           "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
           "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
           "terms_evidence_age_days": 20.75
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "error": "SOURCE_FROZEN_OR_UNDECODABLE",
+      "error_type": "ValueError",
+      "error_stage": "semantic_review",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2021/07/18/81943-577442911_large.mp4": {
+      "status": "REJECTED",
+      "source_sha256": "28812ae0692ee7156b973d664f86e97900b9d89d0006c7fd433f18c1e28a7808",
+      "license": {
+        "source_sha256": "28812ae0692ee7156b973d664f86e97900b9d89d0006c7fd433f18c1e28a7808",
+        "source_url": "https://cdn.pixabay.com/video/2021/07/18/81943-577442911_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-81943/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "1e8953532a503a96f53818becab62f6add1205c22ea425780444946f958cd902",
+        "author": "NickyPe",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-11T03:50:00.838219+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "1e8953532a503a96f53818becab62f6add1205c22ea425780444946f958cd902",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 24.09
         },
         "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
       },
