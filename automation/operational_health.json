@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "at": "2026-12-11T16:43:40.255774+00:00",
+  "at": "2026-12-11T16:59:07.235319+00:00",
   "stock": {
     "ready": 1,
     "held_uncertain": 0,
@@ -66,7 +66,7 @@
   "incidents": {
     "STOCK_BELOW_TARGET": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 584,
+      "occurrences": 585,
       "code": "STOCK_BELOW_TARGET",
       "details": {
         "ready": 1,
@@ -74,7 +74,7 @@
         "held_uncertain": 0
       },
       "active": true,
-      "last_seen": "2026-12-11T16:43:40.255774+00:00"
+      "last_seen": "2026-12-11T16:59:07.235319+00:00"
     },
     "SIMILAR_FUTURE_CONTENT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
@@ -96,7 +96,7 @@
     },
     "PRODUCTION_SOURCE_HOLDS": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 584,
+      "occurrences": 585,
       "code": "PRODUCTION_SOURCE_HOLDS",
       "details": {
         "SOURCE_FROZEN_OR_UNDECODABLE": 26,
@@ -107,11 +107,11 @@
         "HANDWASH_CONTEXT_NOT_ESTABLISHED": 2
       },
       "active": true,
-      "last_seen": "2026-12-11T16:43:40.255774+00:00"
+      "last_seen": "2026-12-11T16:59:07.235319+00:00"
     },
     "NO_APPROVED_PRODUCTION_OUTPUT": {
       "first_seen": "2026-11-20T23:41:31.788320+00:00",
-      "occurrences": 457,
+      "occurrences": 458,
       "code": "NO_APPROVED_PRODUCTION_OUTPUT",
       "details": {
         "status": "NO_VALID_OUTPUT",
@@ -125,7 +125,7 @@
         "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
       },
       "active": true,
-      "last_seen": "2026-12-11T16:43:40.255774+00:00",
+      "last_seen": "2026-12-11T16:59:07.235319+00:00",
       "resolution_history": [
         {
           "resolved_at": "2026-12-08T17:46:31.946474+00:00",
