@@ -3245,21 +3245,213 @@
         "authenticated": false,
         "method": "public browser video + matching caption + playback progression"
       }
+    },
+    "casasem-2026-12-11-1": {
+      "provider": "buffer",
+      "status": "SUBMISSION_UNKNOWN",
+      "submitted_at": "2026-12-11T15:13:53Z",
+      "sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-11-1-af20b36c6deada2e.mp4",
+      "concept": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+      "script_sha256": "a0160a1eb3bdfe4d170a31d59ba7458b8b77860e7a8ba3fe8e93b361262fea37",
+      "script_lines": [
+        "Micro-ondas cheio de gordura grudada? Larga a esponja, que isso aqui limpa sozinho.",
+        "Coloque uma tigela com água e meio limão espremido, e ligue por três minutos.",
+        "O segredo: deixa a porta fechada mais dois minutos, o vapor amolece tudo.",
+        "Agora é só passar um pano! Testa hoje e me conta nos comentários!"
+      ],
+      "editorial": {
+        "topic_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "problem_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "solution_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "narrative_id": "hook-problem-demonstration-solution-cta",
+        "hook_id": "micro ondas cheio de gordura grudada larga a esponja que isso aqui limpa sozinho",
+        "environment": "unknown",
+        "objects": [],
+        "instruction_ids": []
+      },
+      "source_urls": [
+        "flow:0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+        "flow:d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+        "flow:d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+        "flow:f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b"
+      ],
+      "visual_sources": [
+        {
+          "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena1:f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+          "sha256": "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+          "dhash": [
+            "1c1f9b23a7a11104",
+            "0faf0090f27033b3",
+            "03ce8e8c4c2efebe",
+            "49cf8796463eeeff",
+            "03ce869484aeff8e"
+          ],
+          "crop_dhash": {
+            "full": [
+              "1c1f9b23a7a11104",
+              "0faf0090f27033b3",
+              "03ce8e8c4c2efebe",
+              "49cf8796463eeeff",
+              "03ce869484aeff8e"
+            ],
+            "inner90": [
+              "1cbf9b2366e10121",
+              "3fae0090f0f033f3",
+              "090f2f840c2eeeff",
+              "cb0f85164616eeff",
+              "0bcf859606aeeebf"
+            ],
+            "inner80": [
+              "1efd9b2367660178",
+              "af060858f1f030b1",
+              "8b0f25a69e26eedf",
+              "cf0f268a9607efca",
+              "498785964606eeff"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena2:d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+          "sha256": "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+          "dhash": [
+            "0dc1c549cf3535cf",
+            "0dc7c547e73d27c7",
+            "0dc1c1c1f1bf36d0",
+            "4dc1c0c9cf8009c9",
+            "4dc1c1dbc7e609c1"
+          ],
+          "crop_dhash": {
+            "full": [
+              "0dc1c549cf3535cf",
+              "0dc7c547e73d27c7",
+              "0dc1c1c1f1bf36d0",
+              "4dc1c0c9cf8009c9",
+              "4dc1c1dbc7e609c1"
+            ],
+            "inner90": [
+              "4dc1c4c8c7b5358f",
+              "4dc3cdc6c6bd3587",
+              "6dc0c1d2f23937d4",
+              "4dc0c0c9cfc20889",
+              "4dc1c1db83c60889"
+            ],
+            "inner80": [
+              "c5c1dcc8c7a63407",
+              "c7c3dcc6c4ba3407",
+              "c5c0c1d2d2b937b7",
+              "c480c0898fc74a29",
+              "c481c29b83c34888"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena3:d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+          "sha256": "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+          "dhash": [
+            "43de99c2cfcdde00",
+            "cecf88928fc4ecee",
+            "df199093878784ef",
+            "dd1d10150787846f",
+            "bd34903417078007"
+          ],
+          "crop_dhash": {
+            "full": [
+              "43de99c2cfcdde00",
+              "cecf88928fc4ecee",
+              "df199093878784ef",
+              "dd1d10150787846f",
+              "bd34903417078007"
+            ],
+            "inner90": [
+              "c3bf88828f859e0c",
+              "df8d82938f8786ef",
+              "9d283493878f96ef",
+              "ad34103415079217",
+              "2c34b03415079206"
+            ],
+            "inner80": [
+              "9b3d28838f879e9f",
+              "9d2c11938f8f96ef",
+              "2d203014050f9217",
+              "2434103515079306",
+              "a4b23032170713c0"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        },
+        {
+          "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena4:0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+          "sha256": "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+          "dhash": [
+            "5f4f5e5e4f7fb00b",
+            "5f43474f4f7c8128",
+            "1f40606479438123",
+            "1f4740424f7cf008",
+            "5f47404277798103"
+          ],
+          "crop_dhash": {
+            "full": [
+              "5f4f5e5e4f7fb00b",
+              "5f43474f4f7c8128",
+              "1f40606479438123",
+              "1f4740424f7cf008",
+              "5f47404277798103"
+            ],
+            "inner90": [
+              "dfc7dfdecefff008",
+              "dfc3c7cdcffe8008",
+              "dfc0c0f4f9e30108",
+              "dfc5c0c3cffcf008",
+              "dfc2c0c3d7f8c100"
+            ],
+            "inner80": [
+              "8f8f9fdeceff7210",
+              "8f8387decfff4001",
+              "8ce0c4e4f9e34301",
+              "8f8080c1cffcf810",
+              "8f8080c3c7fcf801"
+            ]
+          },
+          "sampling_fractions": [
+            0.1,
+            0.3,
+            0.5,
+            0.7,
+            0.9
+          ],
+          "fingerprint_method": "grayscale-gradient-multicrop-v2"
+        }
+      ],
+      "scheduled_at": "2026-12-11T19:00:00-03:00",
+      "publicly_verified": false,
+      "recovery": "Reconcile Buffer planner by timestamp, media and caption before retrying"
     }
   },
   "buffer_api_usage": [
-    "2026-11-10T23:50:14.680311Z",
-    "2026-11-10T23:50:15.095298Z",
-    "2026-11-10T23:50:19.183142Z",
-    "2026-11-10T23:50:21.241805Z",
-    "2026-11-11T00:07:07.809593Z",
-    "2026-11-11T00:07:08.075718Z",
-    "2026-11-11T00:07:11.789659Z",
-    "2026-11-11T00:07:13.902159Z",
-    "2026-11-11T00:36:31.604303Z",
-    "2026-11-11T00:36:31.877493Z",
-    "2026-11-11T00:36:36.004891Z",
-    "2026-11-11T00:36:38.594631Z",
     "2026-11-11T18:00:40.662113Z",
     "2026-11-11T19:30:59.262922Z",
     "2026-11-11T19:30:59.516056Z",
@@ -3388,7 +3580,9 @@
     "2026-12-09T15:27:54.575081Z",
     "2026-12-09T19:40:31.115391Z",
     "2026-12-09T21:14:03.684053Z",
-    "2026-12-10T22:16:51.164088Z"
+    "2026-12-10T22:16:51.164088Z",
+    "2026-12-11T15:13:48.694279Z",
+    "2026-12-11T15:13:48.875433Z"
   ],
   "buffer_quota": {
     "windows": {
@@ -3396,25 +3590,25 @@
         "policy": "15m",
         "window_seconds": 900,
         "quota": 150,
-        "remaining": 149,
-        "reset_at": "2026-12-10T22:31:52.555752Z",
-        "observed_at": "2026-12-10T22:16:52.555752Z"
+        "remaining": 147,
+        "reset_at": "2026-12-11T15:24:23.975514Z",
+        "observed_at": "2026-12-11T15:13:48.975514Z"
       },
       "86400": {
         "policy": "24h",
         "window_seconds": 86400,
         "quota": 600,
-        "remaining": 599,
-        "reset_at": "2026-12-11T22:16:52.555752Z",
-        "observed_at": "2026-12-10T22:16:52.555752Z"
+        "remaining": 594,
+        "reset_at": "2026-12-11T22:16:52.975514Z",
+        "observed_at": "2026-12-11T15:13:48.975514Z"
       },
       "2592000": {
         "policy": "30d",
         "window_seconds": 2592000,
         "quota": 1000,
-        "remaining": 868,
-        "reset_at": "2026-12-17T01:30:14.555752Z",
-        "observed_at": "2026-12-10T22:16:52.555752Z"
+        "remaining": 863,
+        "reset_at": "2026-12-17T01:30:14.975514Z",
+        "observed_at": "2026-12-11T15:13:48.975514Z"
       }
     },
     "consecutive_errors": 0,
