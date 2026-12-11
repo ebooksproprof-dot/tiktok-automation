@@ -210,11 +210,212 @@
     },
     "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt": {
       "folder": "casasem-2026-12-07-microondas-limao",
-      "status": "AWAITING_COMPLETE",
-      "checked_at": "2026-12-11T07:52:24.370695+00:00",
-      "missing": [
-        "episodio.txt: status ainda nao e completo"
-      ]
+      "drive_folder_id": "18hj_rwuNev6k-EeTTEqoH6N_aKQ4bfDt",
+      "checked_at": "2026-12-11T15:05:05.926708+00:00",
+      "drive_files": {
+        "episodio.txt": {
+          "id": "1E4G0wYXuCu7infwS-x25XzQEK-kFsAAE",
+          "md5": "d1525226365b61b0244f7599785d5a1e"
+        }
+      },
+      "scene_sources": [
+        {
+          "scene": 1,
+          "source": "folder",
+          "drive_file_id": "19EuwXmSYj4s6LjKGKQVsE8G2xG2Q7PDa",
+          "name": "cena1.mp4",
+          "md5": "24fe3cd83edeb0ba083a4389578db965"
+        },
+        {
+          "scene": 2,
+          "source": "folder",
+          "drive_file_id": "1EE3NJt9olV4-wSQNbpPVrfk4PB7f4SYu",
+          "name": "cena2.mp4",
+          "md5": "3738dd509f3eab3c86367cb185a686e5"
+        },
+        {
+          "scene": 3,
+          "source": "folder",
+          "drive_file_id": "1hN7j8SPpLjUH65DSYCK5GFC0GJsjutRR",
+          "name": "cena3.mp4",
+          "md5": "bbd33ed606e0265132d6543e118a6c23"
+        },
+        {
+          "scene": 4,
+          "source": "folder",
+          "drive_file_id": "1bYsab9zlbiS0OiWv3rGQGnQY61Gx6VyG",
+          "name": "cena4.mp4",
+          "md5": "64cb8bebdd075ef76230ddcd9396a43b"
+        }
+      ],
+      "episodio_txt_sha256": "e1cd10fabca5b354b906a54c815d1f9f326ca628212a530e16d3483a14a9ddeb",
+      "status": "QUEUED",
+      "post_id": "casasem-2026-12-11-1",
+      "scheduled_at": "2026-12-11T19:00:00-03:00",
+      "video_sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+      "scenes": [
+        {
+          "scene": 1,
+          "sha256": "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+          "bytes": 2337724,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 8.0,
+          "audio_mean_db": -22.6,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, one single continuous shot with no cuts, filmed handheld in a real, lived-in Brazilian home kitchen with a plain white microwave on a granite counter. The microwave door, frame and control panel are completely plain white, with no markings, no numbers, no labels, no stickers and no printed words anywhere. From the very first frame, an adult hand opens the microwave door and the camera moves closer to reveal the inside walls and ceiling splattered with dried brown and orange food stains and grease spots. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of dried grease and food splatter. Soft natural morning light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No children anywhere in the frame, no on-screen text, no captions, no words, letters or numbers anywhere, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. After a one-second silent pause at the start, she says in Brazilian Portuguese: \"Micro-ondas cheio de gordura grudada? Larga a esponja, que isso aqui limpa sozinho.\" Audio: the narrator's voice clearly in front, subtle ambient kitchen sound underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 1.0,
+            "word_precision": 1.0,
+            "language": "pt",
+            "language_probability": 0.9989504218101501,
+            "reasons": [],
+            "mismatches": []
+          },
+          "transcript": "Micro-ondas cheio de gordura grudada? Larga a esponja, que isso aqui limpa sozinho!"
+        },
+        {
+          "scene": 2,
+          "sha256": "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+          "bytes": 2060578,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 8.0,
+          "audio_mean_db": -21.3,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, one single continuous shot with no cuts, filmed handheld in a real, lived-in Brazilian home kitchen with blue wall tiles and a granite counter. A clear glass bowl filled with water stands on the counter in front of the open door of a plain white microwave whose inside walls are stained with brown grease splatter. From the very first frame, one adult hand squeezes one single lemon half over the bowl so the juice drips into the water, then drops that same lemon half into the bowl, then both hands lift the bowl and place it inside the microwave on the turntable. Only one lemon half exists in the whole scene, no other lemons. The camera stays framed on the bowl and the open microwave cavity; the microwave control panel stays out of frame. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of lemon juice, water and glass. Soft natural afternoon light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No children anywhere in the frame, no on-screen text, no captions, no words or letters anywhere, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. After a one-second silent pause at the start, she says in Brazilian Portuguese: \"Coloque uma tigela com água e meio limão espremido, e ligue por três minutos.\" Audio: the narrator's voice clearly in front, subtle sound of squeezing lemon and water underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 0.9285714285714286,
+            "word_precision": 0.9285714285714286,
+            "language": "pt",
+            "language_probability": 0.9989990592002869,
+            "reasons": [],
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": [
+                  "tres"
+                ],
+                "recognized": [
+                  "3"
+                ]
+              }
+            ]
+          },
+          "transcript": "Coloque uma tigela com água e meio limão espremido e ligue por 3 minutos."
+        },
+        {
+          "scene": 3,
+          "sha256": "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+          "bytes": 3504838,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -24.1,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, one single continuous shot with no cuts, filmed handheld in a real, lived-in Brazilian home kitchen with a plain white microwave on a wooden counter. The microwave door and its frame are completely plain white, with no markings, no labels, no stickers and no printed words anywhere. Close-up through the closed microwave glass door: thick steam fogs the inside, water droplets run down the stained inner walls, and a clear glass bowl of water with one lemon half floating in it sits steaming on the turntable. An adult hand rests on the closed door, waiting, while the camera slowly pushes in as the steam swirls. Constant gentle movement of steam and droplets throughout, no static moments. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of steam, condensation and softened grease. Warm natural light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No children anywhere in the frame, no on-screen text, no captions, no words or letters anywhere, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. After a one-second silent pause at the start, she says in Brazilian Portuguese: \"O segredo: deixa a porta fechada mais dois minutos, o vapor amolece tudo.\" Audio: the narrator's voice clearly in front, subtle ambient kitchen sound underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 1.0,
+            "word_precision": 1.0,
+            "language": "pt",
+            "language_probability": 0.9963178634643555,
+            "reasons": [],
+            "mismatches": []
+          },
+          "transcript": "O segredo, deixa a porta fechada mais dois minutos, o vapor amolece tudo."
+        },
+        {
+          "scene": 4,
+          "sha256": "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+          "bytes": 2275323,
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration": 7.93,
+          "audio_mean_db": -23.7,
+          "prompt": "Vertical 9:16 photorealistic smartphone video, one single continuous shot with no cuts, filmed handheld in a real, lived-in Brazilian home kitchen with a plain white microwave with blank unmarked buttons on a light granite counter. The microwave door is open and the inside walls have light brown softened stains. From the very first frame, one adult hand with five normal fingers holding a damp light blue cloth wipes the back wall in wide continuous strokes, and every stroke removes the stains completely, leaving a clean bright white surface behind; by the second half of the clip the whole interior is spotless white and shiny, and the hand finishes with one last wipe while the camera gently pushes in to reveal the fully clean inside. The hand keeps moving the entire time, no static moments. Close-up on hands and objects, natural realistic movements, real-world physics, believable textures of damp cloth, water droplets and clean plastic. Bright natural late-morning light, slight handheld motion, shallow depth of field, authentic TikTok home-tips UGC style. No faces, no one on screen speaking, no on-screen text, no captions, no words or letters anywhere, no button labels, no logos, no readable brand labels, no music. VOICE: off-screen female narrator, warm and upbeat adult Brazilian woman, neutral Brazilian Portuguese accent, clear diction, medium-fast natural pace, friendly and confident tone, same voice throughout. She says in Brazilian Portuguese: \"Agora é só passar um pano. Testa hoje e me conta nos comentários!\" Audio: the narrator's voice clearly in front, subtle sound of cloth wiping underneath, no music.",
+          "ocr": {
+            "status": "CHECKED",
+            "words": [],
+            "watermark": []
+          },
+          "speech": {
+            "word_coverage": 1.0,
+            "word_precision": 1.0,
+            "language": "pt",
+            "language_probability": 0.9980423450469971,
+            "reasons": [],
+            "mismatches": []
+          },
+          "transcript": "Agora é só passar um pano! Testa hoje e me conta nos comentários!"
+        }
+      ],
+      "rights": {
+        "status": "VERIFIED",
+        "evidence_sha256": "9ce8d0129cb1c4ad03090e1e7e75f8d1690e6731c44245d2e7ca2c00a9141185",
+        "commercial_basis": "owner_confirmation",
+        "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
+        "pages": {
+          "flow_help_get_started": "https://support.google.com/flow/answer/16353333?hl=en",
+          "flow_faq": "https://labs.google/fx/tools/flow/faq",
+          "google_terms": "https://policies.google.com/terms?hl=en",
+          "generative_ai_additional_terms": "https://policies.google.com/terms/generative-ai?hl=en",
+          "generative_ai_prohibited_use": "https://policies.google.com/terms/generative-ai/use-policy?hl=en"
+        },
+        "scene_sha256": [
+          "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+          "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+          "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+          "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1"
+        ],
+        "missing": []
+      },
+      "native_min": [
+        720,
+        1280
+      ],
+      "cuts": [
+        [
+          0.0,
+          7.63
+        ],
+        [
+          0.0,
+          7.57
+        ],
+        [
+          0.0,
+          7.455
+        ],
+        [
+          0.0,
+          7.345
+        ]
+      ],
+      "publication_confirmed": false,
+      "scene_file_moves": {},
+      "drive_move": {
+        "moved": true,
+        "parents": [
+          "1WJL32_h8TVIXszjwv5zDCEnsF9pyncoA"
+        ]
+      },
+      "drive_moved": true
     },
     "1SabKPS1aIYYVEA5jKV-XZzSQZbJF8KAm": {
       "folder": "casasem-2026-12-08-panela-queimada-v2",
@@ -664,14 +865,18 @@
     }
   },
   "last_run": {
-    "at": "2026-12-11T07:52:24.370695+00:00",
+    "at": "2026-12-11T15:05:05.926708+00:00",
     "status": "OK",
-    "queued": [],
+    "queued": [
+      {
+        "folder": "casasem-2026-12-07-microondas-limao",
+        "post_id": "casasem-2026-12-11-1",
+        "scheduled_at": "2026-12-11T19:00:00-03:00"
+      }
+    ],
     "held": [],
     "rejected": [],
-    "waiting": [
-      "casasem-2026-12-07-microondas-limao"
-    ],
+    "waiting": [],
     "rights_status": "VERIFIED",
     "rights_missing": [],
     "rights_evidence_sha256": "9ce8d0129cb1c4ad03090e1e7e75f8d1690e6731c44245d2e7ca2c00a9141185"
