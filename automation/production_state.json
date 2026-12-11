@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T03:50:49.983400+00:00",
+        "reviewed_at": "2026-12-11T16:39:37.697441+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8953,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T03:50:19.391495+00:00",
+        "reviewed_at": "2026-12-11T16:39:02.433385+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9091,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T03:50:25.761041+00:00",
+        "reviewed_at": "2026-12-11T16:39:09.476738+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T03:50:44.105519+00:00",
+        "reviewed_at": "2026-12-11T16:39:31.785525+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9659,7 +9659,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T03:50:39.534765+00:00",
+        "reviewed_at": "2026-12-11T16:39:27.218297+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9794,6 +9794,76 @@
         "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
       },
       "error": "SOURCE_FROZEN_OR_UNDECODABLE",
+      "error_type": "ValueError",
+      "error_stage": "semantic_review",
+      "http_status": null,
+      "retry_after": 0
+    },
+    "https://cdn.pixabay.com/video/2026/01/21/329308_large.mp4": {
+      "status": "REJECTED",
+      "source_sha256": "d283bb7e4c988f1b011a54e749c96f9f30a819f7408d09e0077e0fb0eb7ad0bc",
+      "license": {
+        "source_sha256": "d283bb7e4c988f1b011a54e749c96f9f30a819f7408d09e0077e0fb0eb7ad0bc",
+        "source_url": "https://cdn.pixabay.com/video/2026/01/21/329308_large.mp4",
+        "source_page": "https://pixabay.com/videos/id-329308/",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "binding_terms": "https://pixabay.com/service/terms/",
+        "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+        "page_sha256": "c71fad06e60cfac1a25f4289b6d63a8de38a3ee800e49dcc99ca995919903fee",
+        "author": "u_8gsy6544ad",
+        "commercial_use": true,
+        "reviewed_at": "2026-12-11T16:37:04.255410+00:00",
+        "verification_method": "authenticated_official_API_exact_asset_and_current_global_Content_License",
+        "api_endpoint": "https://pixabay.com/api/videos/",
+        "api_response_sha256": "c71fad06e60cfac1a25f4289b6d63a8de38a3ee800e49dcc99ca995919903fee",
+        "license_policy": {
+          "version": 1,
+          "retrieved_at": "2026-11-17T01:45:47.245316+00:00",
+          "terms_url": "https://pixabay.com/service/terms/",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "terms_sha256": "503ef86ff4bec166b72cacd50896b875be04432ca1160ab799bf461fb10daa41",
+          "commercial_grant_excerpt": "nt or Pixabay. 5. Content License granted to you for Content (other than CC0 Content). Subject to the Prohibited Uses described below (which you agree and acknowledge you are not entitled to engage in), when you download any Content that is not CC0 Content from the Service, we grant you an irrevocable, worldwide, perpetual (or as long as allowed by law), non-exclusive and royalty-free right to download, use, copy, modify or adapt the Content for commercial or non-commercial purposes ( 'Content License' ). The rights granted are non-exclusive, meaning that we may also grant other users the same rights in the same Content. For the avoidance of doubt, you do not ob",
+          "grant_scope": "Pixabay Content other than CC0, subject to prohibited uses; authenticated official API identifies the exact asset",
+          "max_policy_age_days": 7,
+          "api_docs_url": "https://pixabay.com/api/docs/",
+          "api_license_excerpt": "rt Pixabay API Welcome to the Pixabay API documentation. Our API is a RESTful interface for searching and retrieving royalty-free images and videos released by Pixabay under the Content License . Free Images If you make use of the API, show your users where the images and videos are from, whenever search resu",
+          "api_docs_text_sha256": "7a47982ea69f609d172cfd2c60a8913e91186b3fcad0030e615b1218305ee709",
+          "terms_response_sha256": "9e9763df383e269189c7988ef38b796a838dc8ecea1ace17628e730ab2e349ec",
+          "verification_method": "current_official_public_HTTPS_terms_and_API_documentation",
+          "terms_refresh": "UNREACHABLE_FROM_RUNNER_LAST_VERIFIED_TERMS_USED",
+          "terms_evidence_age_days": 24.62
+        },
+        "use_scope": "adapted illustrative educational video; no endorsement or standalone redistribution"
+      },
+      "visual_review": {
+        "method": "automated_cpu_portrait_frame_semantics",
+        "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+        "revision": "a7da5b986cb59b408707209984f360a5f4ad7e47",
+        "model_license": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/a7da5b986cb59b408707209984f360a5f4ad7e47/README.md",
+        "model_license_id": "Apache-2.0",
+        "family": "books",
+        "captions": [
+          "The image shows a wooden bookshelf filled with books. The books are arranged in a way that suggests they are neatly stacked, with some books placed horizontally and others vertically. The bookshelf is made of dark wood, and the shelves are evenly",
+          "The image features a young person sitting on a brown, wooden staircase. The individual is wearing a white long-sleeved shirt, a green sweater vest, and blue jeans. The person has curly brown hair and is wearing white socks",
+          "The image features a young woman sitting on a staircase. She is wearing a white long-sleeved shirt and blue jeans. Her hair is dark and curly, and she has a thoughtful expression on her face. She is resting her head"
+        ],
+        "frame_sha256": [
+          "875624210adedc9ded4cc2464e74649ff0907d60d31ad156c95114fec55c24ae",
+          "6077030a8f268a8a3302efa2baacdc2368694a2813e469f79614a9e42612a26b",
+          "16de9f32a0ddd382b8548f70116921e49df55f4bb42a7484d8530e2892f60e4f"
+        ],
+        "source_sha256": "d283bb7e4c988f1b011a54e749c96f9f30a819f7408d09e0077e0fb0eb7ad0bc",
+        "frame_mode": "reviewed_portrait",
+        "editorial_id": null,
+        "accepted": false,
+        "review_seconds": 98.026,
+        "human_review": false,
+        "hosted_inference_calls": 0,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50
+      },
+      "error": "PORTRAIT_VISUAL_CONTEXT_REJECTED",
       "error_type": "ValueError",
       "error_stage": "semantic_review",
       "http_status": null,
@@ -10214,17 +10284,25 @@
       ]
     },
     "casasem-2026-12-11-1": {
-      "status": "QUEUED",
+      "status": "SCHEDULED",
       "sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
       "scheduled_at": "2026-12-11T19:00:00-03:00",
       "origin_draft_id": "casasem-2026-12-07-microondas-limao",
-      "publicly_verified": false
+      "publicly_verified": false,
+      "provider_id": "6b1c13335bf857259f131fec",
+      "public_urls": []
     }
   },
   "last_run": {
-    "status": "REVIEWED_PHOTOREAL_EPISODE_QUEUED",
-    "created": 1,
-    "publication_confirmed": false
+    "status": "NO_VALID_OUTPUT",
+    "created": 0,
+    "ready_before": 1,
+    "ready_after": 1,
+    "target": 4,
+    "source": "licensed_stock_fallback",
+    "new_generative_ai_calls": 0,
+    "paid_services_enabled": false,
+    "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
   },
   "refill_events": {
     "casasem-2026-11-07-1": {
