@@ -10212,18 +10212,19 @@
       "public_urls": [
         "https://www.tiktok.com/@.casasemesforo/video/7717412541386984724"
       ]
+    },
+    "casasem-2026-12-11-1": {
+      "status": "QUEUED",
+      "sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+      "scheduled_at": "2026-12-11T19:00:00-03:00",
+      "origin_draft_id": "casasem-2026-12-07-microondas-limao",
+      "publicly_verified": false
     }
   },
   "last_run": {
-    "status": "NO_VALID_OUTPUT",
-    "created": 0,
-    "ready_before": 0,
-    "ready_after": 0,
-    "target": 4,
-    "source": "licensed_stock_fallback",
-    "new_generative_ai_calls": 0,
-    "paid_services_enabled": false,
-    "generative_ai_status": "Existing independent Wan collector retains commercial clearance gates"
+    "status": "REVIEWED_PHOTOREAL_EPISODE_QUEUED",
+    "created": 1,
+    "publication_confirmed": false
   },
   "refill_events": {
     "casasem-2026-11-07-1": {
