@@ -1,7 +1,7 @@
 """Owner request of 2026-12-08, second part: casasem-2026-12-08-2 missed 18:00 BRT.
 
 1. Cadence: require_schedule counted the superseded casasem-2026-12-08-1 (same 18:00 slot),
-   so the replacement failed MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED (run #1158).
+   so the replacement failed the cadence check (then MISSION14_48H_..., run #1158).
 2. Trigger: no runner started between 16:06 BRT and the slot; a cheap watcher now wakes the
    runner whenever work is due, without changing schedules or gates.
 3. The Flow editorial receipt keeps the December entry out of EDITORIAL_REVIEW_REQUIRED.
@@ -49,21 +49,22 @@ class CadenceIgnoresSupersededEntries(unittest.TestCase):
 
     def test_the_cadence_rule_itself_still_blocks_real_conflicts(self):
         queue, state, new = december_queue()
+        state['posts']['casasem-2026-12-08-0'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
+                                                  'publicly_verified': True,
+                                                  'scheduled_at': '2026-12-08T19:00:00-03:00'}
+        with self.assertRaisesRegex(ValueError, 'CADENCE_ONE_PER_DAY'):
+            require_schedule(new, queue, state)  # Same Sao Paulo day as a verified publication.
+        queue, state, new = december_queue()
+        state['posts']['casasem-2026-12-09-0'] = {'provider': 'buffer', 'status': 'SCHEDULED',
+                                                  'buffer_post_id': 'r9', 'buffer_status': 'scheduled',
+                                                  'scheduled_at': '2026-12-09T10:00:00-03:00'}
+        with self.assertRaisesRegex(ValueError, 'CADENCE_ONE_PER_DAY'):
+            require_schedule(new, queue, state)  # Next day, but only 13 h apart (old 10h record).
+        queue, state, new = december_queue()
         state['posts']['casasem-2026-12-07-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                                   'publicly_verified': True,
                                                   'scheduled_at': '2026-12-07T19:00:00-03:00'}
-        with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
-            require_schedule(new, queue, state)  # 32 h after a verified publication.
-        queue, state, new = december_queue()
-        state['posts']['casasem-2026-12-05-1'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
-                                                  'publicly_verified': True,
-                                                  'scheduled_at': '2026-12-05T19:00:00-03:00'}
-        new['scheduled_at'] = '2026-12-07T19:00:00-03:00'  # Would be the 4th in 7 days.
-        state['posts']['casasem-2026-12-01-0'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
-                                                  'publicly_verified': True,
-                                                  'scheduled_at': '2026-11-30T21:00:00-03:00'}
-        with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
-            require_schedule(new, queue, state)
+        require_schedule(new, queue, state)  # One per day on consecutive days is allowed (26 h).
 
     def test_a_superseded_id_the_provider_has_keeps_its_slot_but_not_cadence(self):
         queue, state, new = december_queue()
@@ -76,12 +77,12 @@ class CadenceIgnoresSupersededEntries(unittest.TestCase):
 
 
 class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
-    """Owner rule (2026-12-10): 48 h and 3-per-7 count confirmed publications AND posts already
-    scheduled in Buffer; never attempts, Buffer errors or uncertain submissions/retries."""
+    """Owner rule (2026-12-10/11): 18 h and one-per-day count confirmed publications AND posts
+    already scheduled in Buffer; never attempts, Buffer errors or uncertain submissions/retries."""
     NEW = {'id': 'casasem-2026-12-11-1', 'scheduled_at': '2026-12-11T19:00:00-03:00'}
 
-    def state_with(self, **entry):
-        base = {'provider': 'buffer', 'scheduled_at': '2026-12-10T19:00:00-03:00', 'buffer_post_id': 'x'}
+    def state_with(self, when='2026-12-11T21:00:00-03:00', **entry):  # Same day as NEW.
+        base = {'provider': 'buffer', 'scheduled_at': when, 'buffer_post_id': 'x'}
         return {'posts': {'casasem-2026-12-10-1': dict(base, **entry)}}
 
     def test_attempts_errors_and_uncertain_never_count(self):
@@ -103,23 +104,24 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
                       {'status': 'SENDING', 'buffer_status': 'sending'},
                       {'status': 'PUBLISH_COMPLETE', 'buffer_status': 'sent', 'publicly_verified': False},
                       {'status': 'PUBLISH_COMPLETE', 'publicly_verified': True, 'buffer_post_id': None}):
-            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
+            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'CADENCE_ONE_PER_DAY'):
                 require_schedule(dict(self.NEW), {'posts': []}, self.state_with(**entry))
 
     def test_queue_only_entries_do_not_count_at_submission(self):
-        queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-10T19:00:00-03:00',
+        queue = {'posts': [{'id': 'casasem-2026-12-10-1', 'scheduled_at': '2026-12-11T21:00:00-03:00',
                             'approved': True}]}
         require_schedule(dict(self.NEW), queue, {'posts': {}})  # Not in Buffer yet.
 
     def test_choose_slot_skips_errors_but_spaces_from_buffer_schedules(self):
         from autonomous_production import choose_slot
         now = dt.datetime(2026, 12, 9, 15, tzinfo=dt.timezone.utc)  # 12:00 BRT
-        errored = self.state_with(status='BUFFER_ERROR', publicly_verified=False, buffer_status='error')
+        tonight = '2026-12-09T21:00:00-03:00'
+        errored = self.state_with(tonight, status='BUFFER_ERROR', publicly_verified=False, buffer_status='error')
         _, when = choose_slot({'posts': []}, errored, now)
         self.assertEqual(when.isoformat(), '2026-12-09T19:00:00-03:00')  # The error holds no cadence.
-        scheduled = self.state_with(status='SCHEDULED', buffer_status='scheduled', publicly_verified=False)
+        scheduled = self.state_with(tonight, status='SCHEDULED', buffer_status='scheduled', publicly_verified=False)
         _, when = choose_slot({'posts': []}, scheduled, now)
-        self.assertEqual(when.isoformat(), '2026-12-12T19:00:00-03:00')  # 48 h after the Buffer slot.
+        self.assertEqual(when.isoformat(), '2026-12-10T19:00:00-03:00')  # Next day, 22 h after the Buffer slot.
 
     def test_three_episodes_ready_at_once_never_break_cadence_after_airing(self):
         """Three Flow episodes arrive together; each is queued through choose_slot (as
@@ -142,10 +144,13 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
         for entry in state['posts'].values():  # Every one of them airs.
             entry.update(status='PUBLISH_COMPLETE', publicly_verified=True)
         aired = sorted(dt.datetime.fromisoformat(e['scheduled_at']) for e in state['posts'].values())
+        days = [t.astimezone(BRT).date() for t in aired]
+        self.assertEqual(len(days), len(set(days)))  # Never two on the same Sao Paulo day.
         for i, t in enumerate(aired):
-            self.assertLessEqual(sum(t - dt.timedelta(days=7) < x <= t for x in aired), 3)
             if i:
-                self.assertGreaterEqual(t - aired[i - 1], dt.timedelta(hours=48))
+                self.assertGreaterEqual(t - aired[i - 1], dt.timedelta(hours=18))
+        new_days = sorted(dt.datetime.fromisoformat(p['scheduled_at']).astimezone(BRT).date() for p in queue['posts'])
+        self.assertEqual(new_days, [dt.date(2026, 12, 10), dt.date(2026, 12, 11), dt.date(2026, 12, 12)])
         self.assertTrue(all(dt.datetime.fromisoformat(p['scheduled_at']).astimezone(BRT).hour in (19, 21)
                             for p in queue['posts']))
 
@@ -159,7 +164,7 @@ class CadenceCountsPublicationsAndBufferSchedules(unittest.TestCase):
         require_schedule(a, queue, state)
         state['posts'][a['id']] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'ra',
                                    'buffer_status': 'scheduled', 'scheduled_at': a['scheduled_at']}
-        with self.assertRaisesRegex(ValueError, 'MISSION14_48H'):
+        with self.assertRaisesRegex(ValueError, 'CADENCE_ONE_PER_DAY'):
             require_schedule(b, queue, state)
 
 

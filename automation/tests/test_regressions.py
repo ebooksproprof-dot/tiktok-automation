@@ -109,7 +109,8 @@ class RegressionTests(unittest.TestCase):
             queue.write_text('{"posts": []}')
             (root/'automation/state.json').write_text('{"posts": {}}')
             quality = dict(duration=20, technical_pass=True, editorial_approved=False)
-            with patch.object(render, 'ROOT', root), patch.object(render, 'QUEUE', queue), patch.object(render, 'ASSETS', root/'tmp'), patch.object(render, 'OUT', root/'public/rendered'), patch.object(render, 'IDEAS', [('first', [], ['First']), ('second', [], ['Second'])]), patch.object(render, 'load_voice', return_value=object()), patch.object(render, 'render', side_effect=[(Path('first.mp4'), quality), ValueError('invalid audio')]):
+            with patch.object(render, 'ROOT', root), patch.object(render, 'QUEUE', queue), patch.object(render, 'ASSETS', root/'tmp'), patch.object(render, 'OUT', root/'public/rendered'), patch.object(render, 'IDEAS', [('first', [], ['First']), ('second', [], ['Second'])]), patch.object(render, 'load_voice', return_value=object()), patch.object(render, 'render', side_effect=[(Path('first.mp4'), quality), ValueError('invalid audio')]), \
+                 patch.dict(os.environ, {'EDITORIAL_RESERVE_DAYS': '2'}):  # One slot per day: the second day fails.
                 with self.assertRaisesRegex(RuntimeError, 'no validated output'):
                     render.main()
             posts = json.loads(queue.read_text())['posts']
@@ -135,7 +136,8 @@ class RegressionTests(unittest.TestCase):
         occupied = planned + render.dt.timedelta(days=1)
         queue = {'posts': [{'id': 'other', 'scheduled_at': occupied.isoformat()}]}
         result = render.future_slot(planned, queue, {'posts': {}}, 'new', now)
-        self.assertEqual(result, occupied.replace(hour=21))
+        # One publication per Sao Paulo day: the occupied day is skipped entirely.
+        self.assertEqual(result, planned + render.dt.timedelta(days=2))
 
     def test_future_slot_preserves_free_plan(self):
         planned = render.dt.datetime(2026, 10, 17, 19, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
@@ -147,4 +149,5 @@ class RegressionTests(unittest.TestCase):
     def test_future_slot_understands_metricool_history_timezone(self):
         planned = render.dt.datetime(2026, 10, 17, 19, tzinfo=render.ZoneInfo('America/Sao_Paulo'))
         state = {'posts': {'metricool': {'scheduled_at': {'dateTime': '2026-10-17T19:00:00', 'timezone': 'America/Sao_Paulo'}}}}
-        self.assertEqual(render.future_slot(planned, {'posts': []}, state, 'new', planned.replace(hour=8)), planned.replace(hour=21))
+        self.assertEqual(render.future_slot(planned, {'posts': []}, state, 'new', planned.replace(hour=8)),
+                         planned + render.dt.timedelta(days=1))  # The 17th is taken: next day 19h.

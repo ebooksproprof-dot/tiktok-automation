@@ -222,9 +222,12 @@ def future_slot(planned, queue, state, post_id, now=None):
         occupied.add(stamp)
     from mission14_policy import PUBLICATION_HOURS, is_publication_slot
     candidate = planned
+    # One publication per Sao Paulo day (owner, 2026-12-11): any reservation takes its whole day.
+    taken_days = {value.astimezone(ZoneInfo('America/Sao_Paulo')).date() for value in occupied}
     for _ in range(62):
         if (is_publication_slot(candidate) and candidate >= now + dt.timedelta(minutes=10)
-                and candidate not in occupied):
+                and candidate not in occupied
+                and candidate.astimezone(ZoneInfo('America/Sao_Paulo')).date() not in taken_days):
             return candidate
         later = [hour for hour in PUBLICATION_HOURS if hour > candidate.hour]
         if later:
@@ -236,12 +239,13 @@ def future_slot(planned, queue, state, post_id, now=None):
 
 
 def planned_reserve_slots(today, horizon):
-    """Bound future production without changing existing posts or consent."""
+    """Bound future production without changing existing posts or consent.
+
+    One reservation per day (owner, 2026-12-11), in the first window (19h)."""
     from mission14_policy import PUBLICATION_HOURS
     if type(horizon) is not int or not 1 <= horizon <= 7:
         raise ValueError('EDITORIAL_RESERVE_DAYS must be between 1 and 7')
-    return [(today + dt.timedelta(days=offset), slot, hour)
-            for offset in range(horizon) for slot, hour in enumerate(PUBLICATION_HOURS, 1)]
+    return [(today + dt.timedelta(days=offset), 1, PUBLICATION_HOURS[0]) for offset in range(horizon)]
 
 
 

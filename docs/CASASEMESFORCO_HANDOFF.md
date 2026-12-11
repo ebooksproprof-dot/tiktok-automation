@@ -1,6 +1,6 @@
 # CasaSemEsforço — transferência operacional
 
-Atualizado em **01/12/2026** (sessão Claude Code, branch `claude/casasemesforco-handoff-5rh67i`).
+Atualizado em **11/12/2026** (seção 1.1); início em **01/12/2026** (sessão Claude Code, branch `claude/casasemesforco-handoff-5rh67i`).
 Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
 
 ## 0. Atualização — 01/12/2026, depois do handoff inicial
@@ -60,6 +60,36 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   13:17/14:17 UTC não rodaram até 15h). Confirmações podem exigir `workflow_dispatch` manual
   com `confirm_post_id` (somente leitura).
 
+## 1.1 Cadência: 1 publicação por dia e mínimo de 18 h (11/12/2026, decisão do dono)
+
+- Decisão escrita do dono no chat: "1 publicação por dia, nunca duas no mesmo dia (data de Brasília), mínimo de
+  18 h entre publicações, só 19h e 21h. Substitui a regra antiga de 3 em 7 dias e 48 h." Continua contando
+  publicações confirmadas e posts agendados no Buffer; tentativas, erros e envios incertos não contam.
+- Fonte única: `mission14_policy.MAX_PER_DAY = 1`, `MIN_SPACING = 18 h`, `publication_day`, `allowed_slot`
+  (≥18 h de toda reserva contada e nenhuma reserva contada no mesmo dia de Brasília), `CADENCE_ERROR =
+  CADENCE_ONE_PER_DAY_AND_18H_SPACING_REQUIRED`. `MAX_WEEKLY` deixou de existir.
+- Trava física do dia, `holds_its_day`: toda reserva que ainda pode ir ao ar ocupa o dia, inclusive
+  `SUBMISSION_UNKNOWN`/`RETRY_UNKNOWN` (não contam para os 18 h, mas impedem um segundo post no mesmo dia, para
+  nunca sair dois num dia se o envio incerto tiver dado certo). Erro do Buffer, `FAILED`, `BLOCKED_BUFFER*`,
+  `buffer_status` error/deleted e cancelamento com exclusão verificada liberam o dia. Prova do dono e teste Wan
+  perderam a exceção que tinham ao limite diário.
+- Aplicado em: `choose_slot`, `buffer_retry` (via `choose_slot` + `require_schedule`), `slot_recovery`,
+  `buffer_runner.prepare` (`DAILY_MAXIMUM_ONE_PUBLICATION_PER_DAY`), `require_schedule`, `batch_approval`
+  (`DAILY_PUBLICATION_ALREADY_RESERVED`), `render_daily` (`future_slot` pula dias ocupados;
+  `planned_reserve_slots` gera uma reserva por dia, 19h), `video_stock.schedule`, `review_batch44`,
+  `stage_requested_proofs`, `mission91_proof`, `daily_coverage` (`quality_first_max_1_per_day_min_18h_spacing`).
+- Não mexido: `casasem-2026-12-11-1` (micro-ondas com limão), agendado no Buffer para 11/12 19:00 BRT
+  (post `6b1c13335bf857259f131fec`). Depois dele, o próximo horário possível é 12/12 19h.
+- Testes: `tests/test_daily_cadence.py` (novo) e os testes antigos de 48 h / 3 em 7 / 2 por dia reescritos
+  para a regra nova.
+- Estado verificado em `main` a0c89bd (11/12): 43 publicações com `publicly_verified=true`; estoque pronto = 1
+  (o post de hoje); incidentes ativos `STOCK_BELOW_TARGET`, `PRODUCTION_SOURCE_HOLDS`,
+  `NO_APPROVED_PRODUCTION_OUTPUT` (Daily Video Creation #313–315 saem com código 2, `NO_VALID_OUTPUT`, por
+  falta de fonte utilizável). Sem episódio pronto para 12/12 em diante até o Flow voltar a entregar.
+- Pendente: o texto da tarefa agendada de produção no Flow (`trig_011nJcC1CRea1MJQHtxszoVH`) não foi trocado:
+  o arquivo `texto-tarefa-producao-flow.txt` não está no repositório nem no Drive, e a tarefa está presa ao
+  computador do dono (mudança de prompt exige aprovação numa conversa do Cowork nesse computador).
+
 ## 1.0 Horários de publicação: 19h e 21h de Brasília (10/12/2026, decisão do dono)
 
 - Motivo: 19h–21h é a janela de maior engajamento no Brasil; o dono quer sair da manhã. Nunca publicar de manhã.
@@ -73,7 +103,7 @@ Só fatos verificados nesta data. Reconfira antes de repetir qualquer número.
   `mission91_proof`, `daily_coverage`, `confirm_near_due`, `symphony.json`.
 - Crons: runner prepara às 18:07/20:07 BRT e verifica às 19:17/20:17/21:17/22:17; `video-stock` confere às
   19:37/21:37; produção de reserva às 03:20/08:20/16:20/22:20 BRT.
-- Cadência inalterada: ≤3 em 7 dias móveis, ≥48 h, um post por slot, ≤2 por dia.
+- Cadência na época: ≤3 em 7 dias móveis, ≥48 h, um post por slot, ≤2 por dia (substituída em 11/12, ver 1.1).
 - Estado conferido na troca: nenhum post futuro agendado no Buffer nem na fila (estoque zero), então nada foi
   remarcado. Registros antigos às 10h/18h continuam como histórico.
 - Teste: `tests/test_publication_windows.py` (nenhum horário de manhã é escolhido; 19h e 21h são as únicas janelas).

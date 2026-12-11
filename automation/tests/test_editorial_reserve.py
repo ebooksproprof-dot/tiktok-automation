@@ -16,10 +16,10 @@ class ReserveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.planned_reserve_slots(dt.date(2026, 12, 31), horizon)
 
-    def test_year_boundary_has_unique_two_slots_per_day(self):
+    def test_year_boundary_has_one_slot_per_day(self):
         plans = r.planned_reserve_slots(dt.date(2026, 12, 31), 3)
-        self.assertEqual(len(set(plans)), 6)
-        self.assertEqual(plans[-1], (dt.date(2027, 1, 2), 2, 21))
+        self.assertEqual(len({day for day, _, _ in plans}), 3)  # One per day (owner, 2026-12-11).
+        self.assertEqual(plans[-1], (dt.date(2027, 1, 2), 1, 19))
 
     def test_existing_today_is_preserved_future_reserve_stays_unapproved(self):
         today = dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
@@ -37,8 +37,8 @@ class ReserveTests(unittest.TestCase):
             self.assertEqual(posts[:2],existing)
             self.assertEqual(render.call_count,2)
             self.assertEqual(len(posts),4)
-            for post in posts[2:]:
+            for offset, post in enumerate(posts[2:], start=1):
                 self.assertFalse(post['approved']);self.assertIsNone(post['consented_at'])
                 self.assertFalse(post['quality']['editorial_approved'])
                 self.assertNotIn('route',post)
-                self.assertIn(str(today+dt.timedelta(days=1)),post['id'])
+                self.assertEqual(f'casasem-{today+dt.timedelta(days=offset)}-1',post['id'])

@@ -1,7 +1,7 @@
 """Owner decision 2026-12-10: publish only at 19h and 21h America/Sao_Paulo, never in the morning.
 
 Covers slot choice, the Buffer-error reschedule, missed-slot recovery (slot_recovery) and every
-validation that checks a valid window. The cadence (<=3 per 7 rolling days, >=48 h) is unchanged.
+validation that checks a valid window. Cadence: one per day, >=18 h (test_daily_cadence).
 """
 import datetime as dt
 from pathlib import Path
@@ -32,9 +32,9 @@ class OnlyTheTwoEveningWindows(unittest.TestCase):
     def test_policy_constants(self):
         self.assertEqual(policy.PUBLICATION_HOURS, (19, 21))
         self.assertEqual(policy.PUBLICATION_TZ, 'America/Sao_Paulo')
-        # Cadence rule unchanged.
-        self.assertEqual(policy.MAX_WEEKLY, 3)
-        self.assertEqual(policy.MIN_SPACING, dt.timedelta(hours=48))
+        # Cadence (owner, 2026-12-11): one per day, >= 18 h; see test_daily_cadence.
+        self.assertEqual(policy.MAX_PER_DAY, 1)
+        self.assertEqual(policy.MIN_SPACING, dt.timedelta(hours=18))
 
     def test_19h_and_21h_are_the_only_valid_windows(self):
         valid = {when.hour for when in every_half_hour(1) if policy.is_publication_slot(when)}
@@ -66,7 +66,7 @@ class OnlyTheTwoEveningWindows(unittest.TestCase):
             'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'r', 'buffer_status': 'scheduled',
             'scheduled_at': at(2, 21).isoformat()}}}
         _, when = choose_slot({'posts': []}, state, at(2, 8).astimezone(dt.timezone.utc))
-        self.assertEqual(when, at(4, 21))  # 48 h after the Buffer slot, still a 21h window.
+        self.assertEqual(when, at(3, 19))  # Day 2 is taken; next day 19h, 22 h later.
 
     def test_buffer_error_reschedule_uses_only_the_windows(self):
         import buffer_retry
@@ -108,7 +108,7 @@ class OnlyTheTwoEveningWindows(unittest.TestCase):
         import review_batch44
         import video_stock
         self.assertEqual({hour for _, _, hour in render_daily.planned_reserve_slots(dt.date(2027, 3, 1), 3)},
-                         {19, 21})
+                         {19})  # One reservation per day, in the first window.
         self.assertEqual(render_daily.future_slot(at(1, 10), {'posts': []}, {'posts': {}}, 'new',
                                                   at(1, 8).astimezone(dt.timezone.utc)), at(1, 19))
         now = at(1, 8).astimezone(dt.timezone.utc)
@@ -120,7 +120,7 @@ class OnlyTheTwoEveningWindows(unittest.TestCase):
             video_stock.schedule(state, now)
         hours = [dt.datetime.fromisoformat(i['scheduled_at'].replace('Z', '+00:00')).astimezone(BRT).hour
                  for i in state['items']]
-        self.assertEqual(hours, [19, 21, 19, 21])
+        self.assertEqual(hours, [19, 19, 19, 19])  # One per day.
 
 
 class MissedSlotRecovery(unittest.TestCase):

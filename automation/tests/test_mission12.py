@@ -130,7 +130,9 @@ class Continuity12(unittest.TestCase):
             queue,state=json.loads(json.dumps([queue,state]))
         self.assertEqual(len(consumed),len(set(consumed)))
         self.assertIn('wan',origins);self.assertIn('licensed',origins);self.assertEqual(set(shortage),{3,4})
-        self.assertGreater(len(consumed),18)
+        # One publication per Sao Paulo day (owner, 2026-12-11): 14 days hold at most 14.
+        from mission14_policy import publication_day; days=[publication_day(policy.date(state['posts'][x])) for x in consumed]
+        self.assertEqual(len(days),len(set(days)));self.assertGreaterEqual(len(consumed),12)
         self.assertTrue(all(v['simulation'] for v in state['posts'].values()))
 
     def test_incidents_deduplicate_and_resolve(self):
@@ -244,8 +246,8 @@ class Replan12(unittest.TestCase):
                     self.assertNotIn(p['id'],state['posts']);published.append(p['id'])
                     state['posts'][p['id']]=dict(p,status='PUBLISH_COMPLETE',simulation=True)
             queue,state=json.loads(json.dumps([queue,state]))
-        self.assertEqual(len(published),28)
-        self.assertEqual(len(set(published)),28)
+        self.assertEqual(len(published),14)  # One per day (owner, 2026-12-11).
+        self.assertEqual(len(set(published)),14)
 
 class SubjectEvidence12(unittest.TestCase):
     def test_wooden_shelf_does_not_establish_wooden_spoons(self):

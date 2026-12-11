@@ -18,7 +18,7 @@ def post(index=1):
     return dict(id=f'casasem-2026-10-22-{index}',
                 video_url=f'https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-10/proof{index}.mp4',
                 script_lines=lines, script_sha256=b.fingerprint(lines),
-                title='Um roteiro original.', scheduled_at=f'2026-10-22T{19 if index==1 else 21}:00:00-03:00',
+                title='Um roteiro original.', scheduled_at=f'2026-10-{22 if index==1 else 23}T19:00:00-03:00',  # One per day.
                 approved=False, consented_at=None,
                 quality=dict(technical_pass=True, editorial_approved=False, sha256=sha,
                              visual_policy_version=1, visual_distinct=True,
@@ -73,6 +73,15 @@ class BatchApprovalTests(unittest.TestCase):
     def test_expired_slot_is_not_silently_rescheduled(self):
         with self.assertRaisesRegex(ValueError,'SLOT_EXPIRED'):
             b.approve(self.queue,self.state,self.manifest,NOW+dt.timedelta(hours=10))
+
+    def test_two_items_on_the_same_sao_paulo_day_are_rejected(self):
+        q=copy.deepcopy(self.queue)
+        q['posts'][1]['scheduled_at']='2026-10-22T21:00:00-03:00'
+        m=b.export_manifest(q,self.state)
+        m.update(approved=True,consented_at='2026-10-22T11:59:00Z')
+        for x in m['items']:x.update(editorial_approved=True,review='Exact MP4 and all editorial content reviewed.')
+        with self.assertRaisesRegex(ValueError,'DAILY_PUBLICATION_ALREADY_RESERVED'):
+            b.approve(q,self.state,m,NOW)
 
     def test_duplicate_item_rejected(self):
         self.manifest['items'].append(copy.deepcopy(self.manifest['items'][0]))

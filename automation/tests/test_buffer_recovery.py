@@ -23,19 +23,23 @@ class BufferRecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '52 hours'):
             b.prepare(self.post, self.state, 'channel')
 
-    def test_extra_confirmed_owner_proof_does_not_displace_regular_schedule(self):
+    def test_owner_proof_counts_toward_one_publication_per_day(self):
         scope = 'mission102_owner_authorized_automated_quality_and_license_checks'
-        proof = dict(id='proof', approval_scope=scope, scheduled_at='2026-10-21T02:00:00-03:00', quality={'sha256': 'c'*64})
+        proof = dict(id='proof', approval_scope=scope, scheduled_at='2026-10-20T21:00:00-03:00', quality={'sha256': 'c'*64})
         entry = dict(status='PUBLISH_COMPLETE', publicly_verified=True, sha256='c'*64, buffer_post_id='known',
                      public_urls=['https://www.tiktok.com/@.casasemesforo/video/123'], scheduled_at=proof['scheduled_at'],
                      public_visibility_evidence={'public_playback_verified': True})
-        self.state['posts'] = {'proof': entry, 'evening': {'scheduled_at': '2026-10-21T21:00:00-03:00'}}
+        self.state['posts'] = {'proof': entry}
         self.post['approval_scope'] = scope
         with patch.object(b.common, 'load_json', return_value={'posts': [proof]}):
+            # A proof on the previous day leaves this day free...
             self.assertEqual(b.prepare(self.post, self.state, 'channel')['channelId'], 'channel')
-            entry['status'] = 'SUBMISSION_UNKNOWN'
-            with self.assertRaisesRegex(ValueError, 'Daily maximum'):
-                b.prepare(self.post, self.state, 'channel')
+            # ...but a proof on the same Sao Paulo day is no exemption anymore, confirmed or uncertain.
+            entry['scheduled_at'] = proof['scheduled_at'] = '2026-10-21T02:00:00-03:00'
+            for status in ('PUBLISH_COMPLETE', 'SUBMISSION_UNKNOWN'):
+                entry['status'] = status
+                with self.subTest(status=status), self.assertRaisesRegex(ValueError, 'DAILY_MAXIMUM_ONE'):
+                    b.prepare(self.post, self.state, 'channel')
     def setUp(self):
         contract = patch("mission14_policy.require_output")
         contract.start(); self.addCleanup(contract.stop)
@@ -162,12 +166,16 @@ class BufferRecoveryTests(unittest.TestCase):
                 b.confirm_post('not-in-state')
             client.assert_not_called()
 
-    def test_two_other_reservations_block_third_same_local_day(self):
-        self.state['posts'] = {
-            'confirmed': dict(status='PUBLISH_COMPLETE', scheduled_at='2026-10-21T08:00:00-03:00'),
-            'ambiguous': dict(status='SUBMISSION_UNKNOWN', scheduled_at='2026-10-21T21:00:00-03:00')}
-        with self.assertRaisesRegex(ValueError, 'Daily maximum'):
-            b.prepare(self.post, self.state, 'channel')
+    def test_any_other_reservation_blocks_the_same_local_day(self):
+        for key, entry in (('confirmed', dict(status='PUBLISH_COMPLETE', scheduled_at='2026-10-21T08:00:00-03:00')),
+                           ('ambiguous', dict(status='SUBMISSION_UNKNOWN', scheduled_at='2026-10-21T21:00:00-03:00'))):
+            self.state['posts'] = {key: entry}
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'DAILY_MAXIMUM_ONE'):
+                b.prepare(self.post, self.state, 'channel')
+        # A Buffer error or a verified deletion frees its day.
+        self.state['posts'] = {'error': dict(status='BUFFER_ERROR', buffer_status='error', scheduled_at='2026-10-21T21:00:00-03:00'),
+                               'deleted': dict(status='CANCELLED_EDITORIAL', buffer_status='deleted', scheduled_at='2026-10-21T08:00:00-03:00')}
+        self.assertEqual(b.prepare(self.post, self.state, 'channel')['channelId'], 'channel')
 
     def test_same_slot_blocks_even_foreign_provider(self):
         self.state['posts']['metricool'] = dict(provider='metricool',
@@ -176,10 +184,13 @@ class BufferRecoveryTests(unittest.TestCase):
             b.prepare(self.post, self.state, 'channel')
 
     def test_utc_day_does_not_replace_fortaleza_day(self):
-        self.state['posts'] = {
-            'previous-night': dict(scheduled_at='2026-10-21T01:00:00Z'),
-            'today': dict(scheduled_at='2026-10-21T08:00:00-03:00')}
+        # 2026-10-21T01:00Z shares the UTC date but is 22h on 10-20 in Sao Paulo.
+        self.state['posts'] = {'previous-night': dict(scheduled_at='2026-10-21T01:00:00Z')}
         self.assertEqual(b.prepare(self.post, self.state, 'channel')['channelId'], 'channel')
+        # 2026-10-22T02:30Z is another UTC date but the same Sao Paulo day (10-21 23:30).
+        self.state['posts'] = {'late-night': dict(scheduled_at='2026-10-22T02:30:00Z')}
+        with self.assertRaisesRegex(ValueError, 'DAILY_MAXIMUM_ONE'):
+            b.prepare(self.post, self.state, 'channel')
 
     def test_timeout_after_acceptance_keeps_remote_id_and_never_recreates(self):
         client = Mock()

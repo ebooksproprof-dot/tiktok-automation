@@ -117,8 +117,9 @@ def approve(queue, state, manifest, now=None, legacy=None):
                 raise ValueError('SLOT_ALREADY_RESERVED')
             if prior.astimezone(TZ).date() == local.date():
                 occupied.add(prior)
-        if len(occupied) >= 2:
-            raise ValueError('TWO_DAILY_SLOTS_ALREADY_RESERVED')
+        from mission14_policy import MAX_PER_DAY
+        if len(occupied) >= MAX_PER_DAY:  # Owner, 2026-12-11: one publication per day.
+            raise ValueError('DAILY_PUBLICATION_ALREADY_RESERVED')
         previous = history(queue, state, exclude_id=post['id'])
         if legacy:
             previous.append(legacy)

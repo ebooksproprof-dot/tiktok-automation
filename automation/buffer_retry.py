@@ -8,7 +8,7 @@ the post by hand. Rules implemented here:
 1. An "error" read from Buffer is recorded as BUFFER_ERROR with the provider message.
 2. A BUFFER_ERROR post is rescheduled in place (same Buffer post ID, never createPost) to
    the next valid 19h/21h BRT slot from autonomous_production.choose_slot, so
-   mission14_policy.allowed_slot (<=3 per 7 rolling days, >=48 h) is unchanged. At most
+   mission14_policy.allowed_slot (one per Sao Paulo day, >=18 h) is unchanged. At most
    MAX_RETRIES reschedules; then BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED, never a blind resend.
    A durable RETRY_UNKNOWN intent is checkpointed before the edit, like SUBMISSION_UNKNOWN.
 3. A schedule changed in Buffer outside the automation (e.g. the owner's manual retry) is

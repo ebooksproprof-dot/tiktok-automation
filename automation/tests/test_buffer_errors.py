@@ -227,28 +227,30 @@ class ReschedulesInPlace(unittest.TestCase):
         self.assertEqual(state['posts'][POST_ID]['status'], 'BLOCKED_BUFFER_ERROR_RETRIES_EXHAUSTED')
         self.assertEqual(len(fake.updates), buffer_retry.MAX_RETRIES)
 
-    def test_retry_slot_respects_48h_and_weekly_limit(self):
+    def test_retry_slot_respects_one_per_day_and_18h(self):
         now = dt.datetime.now(dt.timezone.utc)
         queue, state = fixture()
         published = slot(-1, 21)  # An effective publication yesterday evening.
         state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
                                           'publicly_verified': True, 'scheduled_at': published.isoformat()}
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
-        self.assertGreaterEqual(when - published, dt.timedelta(hours=48))
+        self.assertGreaterEqual(when - published, dt.timedelta(hours=18))
+        self.assertNotEqual(when.astimezone(BRT).date(), published.date())
         self.assertTrue(buffer_retry.preferred(when))
 
     def test_retry_slot_counts_buffer_schedules_but_not_errors(self):
-        now = dt.datetime.now(dt.timezone.utc)
+        now = utc(slot(1, 8))  # Fixed clock: tomorrow 08:00 BRT.
         queue, state = fixture()
         first = buffer_retry.next_slot(queue, state, POST_ID, now)
+        self.assertEqual(first, slot(1, 19))
         state['posts']['casasem-near'] = {'provider': 'buffer', 'status': 'SCHEDULED', 'buffer_post_id': 'rn',
                                           'buffer_status': 'scheduled', 'publicly_verified': False,
                                           'scheduled_at': first.isoformat()}
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
-        self.assertGreaterEqual(when - first, dt.timedelta(hours=48))  # Scheduled in Buffer: counts.
+        self.assertEqual(when, slot(2, 19))  # Scheduled in Buffer: its whole day is taken.
         state['posts']['casasem-near'].update(status='BUFFER_ERROR', buffer_status='error')
         when = buffer_retry.next_slot(queue, state, POST_ID, now)
-        self.assertLess(when - first, dt.timedelta(hours=48))  # An error holds no cadence...
+        self.assertEqual(when, slot(1, 21))  # An error holds no day or cadence...
         self.assertNotEqual(when, first)  # ...though its own slot stays taken (one post per slot).
 
     def test_retry_limit_blocks_with_reason_and_never_resends(self):
@@ -356,13 +358,13 @@ class ReconcilesBufferSideReschedule(unittest.TestCase):
 
     def test_remote_schedule_off_hours_or_breaking_cadence_stays_blocked(self):
         for remote_due, reason in ((slot(1, 15), 'REMOTE_SCHEDULE_NOT_A_FUTURE_PREFERRED_SLOT'),
-                                   (slot(1, 21), 'MISSION14_48H_SPACING_AND_WEEKLY_LIMIT_REQUIRED')):
+                                   (slot(1, 21), 'CADENCE_ONE_PER_DAY_AND_18H_SPACING_REQUIRED')):
             with self.subTest(reason=reason):
                 queue, state = fixture()
-                if 'MISSION14' in reason:
-                    state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'PUBLISH_COMPLETE',
-                                                      'publicly_verified': True,
-                                                      'scheduled_at': slot(0, 19).isoformat()}
+                if 'CADENCE' in reason:  # Another post already scheduled in Buffer that same day.
+                    state['posts']['casasem-live'] = {'provider': 'buffer', 'status': 'SCHEDULED',
+                                                      'buffer_post_id': 'rl', 'buffer_status': 'scheduled',
+                                                      'scheduled_at': slot(1, 19).isoformat()}
                 entry = state['posts'][POST_ID]
                 adopted = buffer_retry.adopt_remote_schedule(entry, POST_ID, remote_due, queue, state,
                                                              dt.datetime.now(dt.timezone.utc))

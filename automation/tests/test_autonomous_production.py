@@ -62,7 +62,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result['status'], 'HOLD_UNCERTAIN_WORKFLOW_DISPATCH')
         self.assertEqual(send.call_count, 1)
 
-    def test_completed_extra_proof_keeps_both_regular_slots_without_freeing_unknown_attempt(self):
+    def test_completed_extra_proof_holds_its_day_without_freeing_unknown_attempt(self):
         now = dt.datetime(2026, 11, 7, 6, tzinfo=dt.timezone.utc)
         proof = {'id': 'casasem-2026-11-07-1', 'scheduled_at': '2026-11-07T02:03:51-03:00',
                  'approval_scope': 'mission102_owner_authorized_automated_quality_and_license_checks',
@@ -75,8 +75,9 @@ class PolicyTests(unittest.TestCase):
                  'public_visibility_evidence': {'public_playback_verified': True}}
         state = {'posts': {proof['id']: entry}}
         post_id, when = production.choose_slot(queue, state, now)
-        self.assertEqual(post_id, 'casasem-2026-11-09-1')
-        self.assertEqual((when.day, when.hour), (9, 19))
+        # One per Sao Paulo day and >=18 h: day 7 is taken, 11-08 19h is 24 h after the 19h slot.
+        self.assertEqual(post_id, 'casasem-2026-11-08-1')
+        self.assertEqual((when.day, when.hour), (8, 19))
         entry['status'] = 'SUBMISSION_UNKNOWN'
         self.assertNotEqual(production.choose_slot(queue, state, now)[1].day, 7)
 
