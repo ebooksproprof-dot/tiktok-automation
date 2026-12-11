@@ -11208,6 +11208,685 @@
       "original_scheduled_at": "2026-12-08T18:00:00-03:00",
       "schedule_recovery": "MISSED_SLOT_MOVED_BEFORE_ANY_PROVIDER_WRITE",
       "schedule_recovered_at": "2026-12-08T21:42:04.939245+00:00"
+    },
+    {
+      "id": "casasem-2026-12-11-1",
+      "origin_draft_id": "casasem-2026-12-07-microondas-limao",
+      "concept": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+      "video_origin": "google_flow_veo",
+      "publication_provider": "buffer",
+      "owner_mission": "flow-1",
+      "title": "Micro-ondas sujo sem esfregar: agua, meio limao e o vapor faz o trabalho. Voce limpa o seu de outro jeito? #CasaSemEsforco #DicasDeCasa #Limpeza #Cozinha",
+      "scheduled_at": "2026-12-11T19:00:00-03:00",
+      "approved": true,
+      "consented_at": "2026-12-11T15:05:05.926708+00:00",
+      "approval_scope": "owner_authorized_flow_automated_checks_2026_12_01",
+      "script_lines": [
+        "Micro-ondas cheio de gordura grudada? Larga a esponja, que isso aqui limpa sozinho.",
+        "Coloque uma tigela com água e meio limão espremido, e ligue por três minutos.",
+        "O segredo: deixa a porta fechada mais dois minutos, o vapor amolece tudo.",
+        "Agora é só passar um pano! Testa hoje e me conta nos comentários!"
+      ],
+      "script_sha256": "a0160a1eb3bdfe4d170a31d59ba7458b8b77860e7a8ba3fe8e93b361262fea37",
+      "quality": {
+        "technical_pass": true,
+        "editorial_approved": true,
+        "sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+        "duration": 30.1,
+        "size": 14620761,
+        "width": 1080,
+        "height": 1920,
+        "audio_mean_db": -18.9,
+        "black_intervals_over_300ms": 0,
+        "silence_intervals_over_800ms": 0,
+        "av_start_delta_seconds": 0.0,
+        "av_end_delta_seconds": 0.0,
+        "lip_sync_verified": false,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "fps": 30,
+        "rotation": 0,
+        "faststart": true,
+        "black_border_samples": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "embedded_border_check_pass": true,
+        "decoder_pass": true,
+        "freeze_intervals_over_1s": 0,
+        "freeze_threshold_db": -50,
+        "visual_policy_version": 1,
+        "visual_distinct": true,
+        "visual_sources": [
+          {
+            "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena1:f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+            "sha256": "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+            "dhash": [
+              "1c1f9b23a7a11104",
+              "0faf0090f27033b3",
+              "03ce8e8c4c2efebe",
+              "49cf8796463eeeff",
+              "03ce869484aeff8e"
+            ],
+            "crop_dhash": {
+              "full": [
+                "1c1f9b23a7a11104",
+                "0faf0090f27033b3",
+                "03ce8e8c4c2efebe",
+                "49cf8796463eeeff",
+                "03ce869484aeff8e"
+              ],
+              "inner90": [
+                "1cbf9b2366e10121",
+                "3fae0090f0f033f3",
+                "090f2f840c2eeeff",
+                "cb0f85164616eeff",
+                "0bcf859606aeeebf"
+              ],
+              "inner80": [
+                "1efd9b2367660178",
+                "af060858f1f030b1",
+                "8b0f25a69e26eedf",
+                "cf0f268a9607efca",
+                "498785964606eeff"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena2:d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+            "sha256": "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+            "dhash": [
+              "0dc1c549cf3535cf",
+              "0dc7c547e73d27c7",
+              "0dc1c1c1f1bf36d0",
+              "4dc1c0c9cf8009c9",
+              "4dc1c1dbc7e609c1"
+            ],
+            "crop_dhash": {
+              "full": [
+                "0dc1c549cf3535cf",
+                "0dc7c547e73d27c7",
+                "0dc1c1c1f1bf36d0",
+                "4dc1c0c9cf8009c9",
+                "4dc1c1dbc7e609c1"
+              ],
+              "inner90": [
+                "4dc1c4c8c7b5358f",
+                "4dc3cdc6c6bd3587",
+                "6dc0c1d2f23937d4",
+                "4dc0c0c9cfc20889",
+                "4dc1c1db83c60889"
+              ],
+              "inner80": [
+                "c5c1dcc8c7a63407",
+                "c7c3dcc6c4ba3407",
+                "c5c0c1d2d2b937b7",
+                "c480c0898fc74a29",
+                "c481c29b83c34888"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena3:d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+            "sha256": "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+            "dhash": [
+              "43de99c2cfcdde00",
+              "cecf88928fc4ecee",
+              "df199093878784ef",
+              "dd1d10150787846f",
+              "bd34903417078007"
+            ],
+            "crop_dhash": {
+              "full": [
+                "43de99c2cfcdde00",
+                "cecf88928fc4ecee",
+                "df199093878784ef",
+                "dd1d10150787846f",
+                "bd34903417078007"
+              ],
+              "inner90": [
+                "c3bf88828f859e0c",
+                "df8d82938f8786ef",
+                "9d283493878f96ef",
+                "ad34103415079217",
+                "2c34b03415079206"
+              ],
+              "inner80": [
+                "9b3d28838f879e9f",
+                "9d2c11938f8f96ef",
+                "2d203014050f9217",
+                "2434103515079306",
+                "a4b23032170713c0"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          },
+          {
+            "source_id": "flow:micro-ondas-engordurado-limpo-com-vapor-de-limao:cena4:0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+            "sha256": "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+            "dhash": [
+              "5f4f5e5e4f7fb00b",
+              "5f43474f4f7c8128",
+              "1f40606479438123",
+              "1f4740424f7cf008",
+              "5f47404277798103"
+            ],
+            "crop_dhash": {
+              "full": [
+                "5f4f5e5e4f7fb00b",
+                "5f43474f4f7c8128",
+                "1f40606479438123",
+                "1f4740424f7cf008",
+                "5f47404277798103"
+              ],
+              "inner90": [
+                "dfc7dfdecefff008",
+                "dfc3c7cdcffe8008",
+                "dfc0c0f4f9e30108",
+                "dfc5c0c3cffcf008",
+                "dfc2c0c3d7f8c100"
+              ],
+              "inner80": [
+                "8f8f9fdeceff7210",
+                "8f8387decfff4001",
+                "8ce0c4e4f9e34301",
+                "8f8080c1cffcf810",
+                "8f8080c3c7fcf801"
+              ]
+            },
+            "sampling_fractions": [
+              0.1,
+              0.3,
+              0.5,
+              0.7,
+              0.9
+            ],
+            "fingerprint_method": "grayscale-gradient-multicrop-v2"
+          }
+        ],
+        "mission": "flow-1",
+        "video_origin": "google_flow_veo",
+        "voice": "google-flow-veo",
+        "visual_style": "photorealistic",
+        "scene_reuse_policy": "sequential_no_loop",
+        "audio_content_verified": true,
+        "audio_review": {
+          "method": "per-scene faster-whisper vs scripted line (coverage/precision/language)",
+          "scenes": [
+            {
+              "expected_words": 14,
+              "recognized_words": 14,
+              "word_coverage": 1.0,
+              "word_precision": 1.0,
+              "mismatches": [],
+              "audio_content_verified": true,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9989504218101501,
+              "speech_start": 0.0,
+              "speech_end": 5.68
+            },
+            {
+              "expected_words": 14,
+              "recognized_words": 14,
+              "word_coverage": 0.9285714285714286,
+              "word_precision": 0.9285714285714286,
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": [
+                    "tres"
+                  ],
+                  "recognized": [
+                    "3"
+                  ]
+                }
+              ],
+              "audio_content_verified": false,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9989990592002869,
+              "speech_start": 0.0,
+              "speech_end": 5.34
+            },
+            {
+              "expected_words": 13,
+              "recognized_words": 13,
+              "word_coverage": 1.0,
+              "word_precision": 1.0,
+              "mismatches": [],
+              "audio_content_verified": true,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9963178634643555,
+              "speech_start": 0.0,
+              "speech_end": 5.02
+            },
+            {
+              "expected_words": 13,
+              "recognized_words": 13,
+              "word_coverage": 1.0,
+              "word_precision": 1.0,
+              "mismatches": [],
+              "audio_content_verified": true,
+              "reasons": [],
+              "language": "pt",
+              "language_probability": 0.9980423450469971,
+              "speech_start": 0.0,
+              "speech_end": 4.4
+            }
+          ]
+        },
+        "captions_reviewed": true,
+        "caption_review_method": "script text timed by observed words; measured glyph bounds",
+        "full_frame_reviewed": true,
+        "framing_review_method": "native vertical scenes, proportional 9:16 crop",
+        "flow_native_min": [
+          720,
+          1280
+        ],
+        "flow_rights": {
+          "status": "VERIFIED",
+          "evidence_sha256": "9ce8d0129cb1c4ad03090e1e7e75f8d1690e6731c44245d2e7ca2c00a9141185",
+          "commercial_basis": "owner_confirmation",
+          "retrieved_at": "2026-12-08T19:05:45.608111+00:00",
+          "pages": {
+            "flow_help_get_started": "https://support.google.com/flow/answer/16353333?hl=en",
+            "flow_faq": "https://labs.google/fx/tools/flow/faq",
+            "google_terms": "https://policies.google.com/terms?hl=en",
+            "generative_ai_additional_terms": "https://policies.google.com/terms/generative-ai?hl=en",
+            "generative_ai_prohibited_use": "https://policies.google.com/terms/generative-ai/use-policy?hl=en"
+          },
+          "scene_sha256": [
+            "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+            "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+            "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+            "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1"
+          ],
+          "missing": []
+        },
+        "flow_cuts": [
+          [
+            0.0,
+            7.63
+          ],
+          [
+            0.0,
+            7.57
+          ],
+          [
+            0.0,
+            7.455
+          ],
+          [
+            0.0,
+            7.345
+          ]
+        ],
+        "flow_model": "Veo 3.1 - Lite",
+        "human_perceptual_review": false,
+        "source_urls": [
+          "flow:0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+          "flow:d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+          "flow:d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+          "flow:f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b"
+        ],
+        "automated_photoreal_review": {
+          "id": "auto-af20b36c6deada2e",
+          "video_sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+          "status": "APPROVED",
+          "policy_version": 16,
+          "method": "automated_cpu_policy_review",
+          "automated": true,
+          "human_review": false,
+          "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+          "reviewed_at": "2026-12-11T15:06:29.260235+00:00",
+          "criteria": {
+            "photorealism": true,
+            "clarity": true,
+            "physical_coherence": true,
+            "motion": true,
+            "narrative": true,
+            "editing": true,
+            "variety": true,
+            "framing": true
+          },
+          "source_sha256": [
+            "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+            "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+            "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+            "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b"
+          ],
+          "source_receipts": [
+            {
+              "source_sha256": "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-11T15:06:29.258618+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "6ca92ae91974a2d169318a9933a11b7e67e8355b3ce4dd0d6753e2aeaff1cac2",
+                  "1937bfe1255213f473b975d1aa1d9bd8afc1982a6459d10ad0e2b02c0832431b",
+                  "70239dbb5461328bc835e0709cfa577c537598762c492085148fffe679654501"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-11T15:06:29.258362+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "6113b33c604eced2c1a8bbaf38b52f10dac8322274cec156de999687e8f50ae0",
+                  "f70906a336ba973def56e22dac581592a9bbb4205c1bdee5dadc6c7da0820b4c",
+                  "5fda19514f1c486f50fbe053093dae1f0d3a217eed0b2092053c4905d2f16ccf"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 7.93,
+                "sha256": "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-11T15:06:29.258097+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "c4df78e7313c00c66d61e5a975f420c111041f2949662f3f3fa618021b19ecbf",
+                  "7eed8fb278cb67d28709ea2ea6efdcfad9803fc60dbf4cdadad8938fc99fdf34",
+                  "ae491194eb98bb43bde1bf5abd10d6f98a83892f79433118724cd6dcb47903cb"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 8.0,
+                "sha256": "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            },
+            {
+              "source_sha256": "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+              "status": "APPROVED",
+              "style": "photorealistic",
+              "method": "automated_cpu_policy_review",
+              "scope": "flow_generated",
+              "automated": true,
+              "human_review": false,
+              "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
+              "reviewed_at": "2026-12-11T15:06:29.257803+00:00",
+              "commercial_rights_verified": true,
+              "license_url": "https://policies.google.com/terms/generative-ai?hl=en",
+              "native_dimensions": [
+                720,
+                1280
+              ],
+              "portrait_crop": [
+                0,
+                0,
+                720,
+                1280
+              ],
+              "definition": {
+                "native_crop_width": 720,
+                "native_crop_height": 1280,
+                "upscale_factor": 1.5,
+                "native_full_hd": false
+              },
+              "sequence_artifact": {
+                "kind": "semantic_review_frames",
+                "frame_sha256": [
+                  "3d6a3c7923ec1f095d97e080ffaad92251b3bccb97d047b729283ed3349ad885",
+                  "f6dc335fe08656c4dbb14cc7dffc819ad67c4db86965230e775e93fe67a76840",
+                  "e69d59dbd2d74bf087374104892e73340453e50137597c114f2350345b1afa47"
+                ],
+                "model": null,
+                "revision": null
+              },
+              "native_probe_artifact": {
+                "width": 720,
+                "height": 1280,
+                "duration": 8.0,
+                "sha256": "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b"
+              },
+              "criteria": {
+                "photorealism": true,
+                "clarity": true,
+                "physical_coherence": true,
+                "motion": true
+              },
+              "criteria_basis": {
+                "photorealism": "photorealistic generation profile; owner accepted automated risk",
+                "clarity": "native portrait crop at least 720x1280, no upscale exemption",
+                "physical_coherence": "not machine-verifiable; owner accepted automated risk on 2026-12-01",
+                "motion": "full decode, no freeze over 1s at -50dB"
+              },
+              "semantic_family": "flow",
+              "semantic_captions": []
+            }
+          ]
+        },
+        "photorealistic_review_id": "auto-af20b36c6deada2e",
+        "visual_editorial_approved": true,
+        "flow_editorial_review": {
+          "method": "automated_flow_editorial_checks",
+          "human_review": false,
+          "status": "APPROVED",
+          "episode_id": "casasem-2026-12-07-microondas-limao",
+          "video_sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
+          "scene_sha256": [
+            "f856c14ed3e40417dd2a6e5416b5a183ec1dad7592b0c91a7bf244caf569185b",
+            "d7e70724446b67442725c95d454921dc330fff0e94fe3165bf1d7a69210419e1",
+            "d106593931a8327319b61c14df2a4d87bbc66f65a05e454b2259a23f0c1d869d",
+            "0bcf705634f60a9e32090956376d4842035d502e3415a70033e5443ecfd33aa1"
+          ],
+          "checks": {
+            "photoreal_receipt": true,
+            "rights_verified": true,
+            "speech_matches_script": true,
+            "captions_and_framing": true,
+            "technical": true
+          },
+          "originality": "editorial_policy.reason passed at ingestion; re-checked by the Buffer runner",
+          "reviewed_at": "2026-12-11T15:06:29.261416+00:00",
+          "authorized_by": "owner_review_policy.json > google_flow.automatic_publication"
+        },
+        "editorial_review_status": "AUTOMATED_CHECKS_PASSED"
+      },
+      "media_storage": "release",
+      "publishing_status": "READY_FOR_EXISTING_BUFFER_RUNNER",
+      "editorial": {
+        "topic_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "problem_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "solution_id": "flow-micro-ondas-engordurado-limpo-com-vapor-de-limao",
+        "narrative_id": "hook-problem-demonstration-solution-cta",
+        "hook_id": "micro ondas cheio de gordura grudada larga a esponja que isso aqui limpa sozinho",
+        "environment": "unknown",
+        "objects": [],
+        "instruction_ids": []
+      },
+      "video_url": "https://github.com/ebooksproprof-dot/tiktok-automation/releases/download/media-2026-12/casasem-2026-12-11-1-af20b36c6deada2e.mp4"
     }
   ]
 }
