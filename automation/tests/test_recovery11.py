@@ -184,7 +184,10 @@ class ContinuitySimulationTests(unittest.TestCase):
             self.assertLessEqual(production.stock_status(queue, state, now)['ready'], 5)
             self.assertLessEqual(len(budget['window_claim_ids']), 4)
         self.assertIn('wan', origins); self.assertIn('licensed', origins)
-        self.assertGreater(len(consumed), 12)
+        # One publication per Sao Paulo day (owner, 2026-12-11): ten days hold at most ten.
+        from mission14_policy import publication_day
+        days = [publication_day(dt.datetime.fromisoformat(p['scheduled_at'])) for p in queue['posts'] if p['id'] in consumed]
+        self.assertEqual(len(days), len(set(days))); self.assertGreaterEqual(len(consumed), 8)
         self.assertEqual(len(queue['posts']), len({p['id'] for p in queue['posts']}))
         self.assertEqual(len(queue['posts']), len(slots))
 
@@ -314,7 +317,9 @@ class CancelledSlotRecoveryTests(unittest.TestCase):
         now = dt.datetime(2026, 11, 18, 6, tzinfo=dt.timezone.utc)
         bad = {'id': 'casasem-2026-11-18-1', 'scheduled_at': '2026-11-18T19:00:00-03:00',
                'approved': False, 'publishing_status': 'EDITORIALLY_REJECTED_CONTEXT'}
-        evening = {'id': 'casasem-2026-11-18-2', 'scheduled_at': '2026-11-18T21:00:00-03:00', 'approved': True}
+        # The -2 ID is taken by an approved episode moved to the next day (one per day since 2026-12-11),
+        # so the replacement still needs a fresh -r1 ID.
+        evening = {'id': 'casasem-2026-11-18-2', 'scheduled_at': '2026-11-19T21:00:00-03:00', 'approved': True}
         queue = {'posts': [bad, evening]}
         state = {'posts': {bad['id']: {'status': 'SCHEDULED', 'scheduled_at': bad['scheduled_at']}}}
         self.assertNotEqual(choose_slot(queue, state, now)[1].date(), now.date())
