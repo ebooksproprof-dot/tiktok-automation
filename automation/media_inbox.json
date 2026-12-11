@@ -4586,29 +4586,93 @@
       "height": 2160,
       "duration": 31.04,
       "bytes": 32695587,
-      "acquired_at": 1796991084
+      "acquired_at": 1796991084,
+      "automatic_review_status": "REJECTED"
+    },
+    {
+      "provider": "pixabay",
+      "provider_id": "112651",
+      "url": "https://cdn.pixabay.com/video/2022/04/02/112651-695204705_large.mp4",
+      "source_page": "https://pixabay.com/videos/id-112651/",
+      "author": "TobiEvans",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "attribution": "Video: TobiEvans / Pixabay — https://pixabay.com/videos/id-112651/",
+      "category": "ferro",
+      "query": "ironing",
+      "selection_reason": "Provider tags: electric iron, clothes iron, ironing board, ironing, laundry, household appliance, garment care, housework, home, cord, soleplate, fabric, textile, clothing, window, sunlight, interior, product shot, warm light, beige",
+      "requires_crop_review": true,
+      "frame_mode": "preserve_full",
+      "semantic_verified": false,
+      "editorial_approved": false,
+      "status": "pending_visual_review",
+      "source_id": "https://cdn.pixabay.com/video/2022/04/02/112651-695204705_large.mp4",
+      "sha256": "d60e2693dda3d6b2f598ad655793e31256093f6105f64de89b1da15527a2aff9",
+      "dhash": [
+        "5b5b7371736a1a1a",
+        "581b1b3363672a9a",
+        "b3b3b3e3e3e67b33",
+        "6773737333636373",
+        "b3b3e3e3e67a3315"
+      ],
+      "crop_dhash": {
+        "full": [
+          "5b5b7371736a1a1a",
+          "581b1b3363672a9a",
+          "b3b3b3e3e3e67b33",
+          "6773737333636373",
+          "b3b3e3e3e67a3315"
+        ],
+        "inner90": [
+          "595172717369191a",
+          "585b587361636e1b",
+          "333331e3e3e7fa32",
+          "6573737373e36375",
+          "b3b3e3e3e6da3236"
+        ],
+        "inner80": [
+          "99b1f1f1f36d7919",
+          "5959597161616f59",
+          "72737363e1e3ca5b",
+          "6173f3f363e7e1e5",
+          "b3e3e3e1e7dbbb32"
+        ]
+      },
+      "sampling_fractions": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "fingerprint_method": "grayscale-gradient-multicrop-v2",
+      "width": 1920,
+      "height": 1080,
+      "duration": 41.001667,
+      "bytes": 11740755,
+      "acquired_at": 1797014866
     }
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1796991057,
-    "acquired": 2,
+    "at": 1797014862,
+    "acquired": 1,
     "rejected": 0,
-    "download_attempts": 2,
+    "download_attempts": 1,
     "skipped_known": 0,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 30,
+    "skipped_semantic_nomination": 1,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "limpeza",
+        "category": "panos3",
         "status": "search_ok",
-        "eligible_candidates": 15,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 500,
+          "page": 1,
+          "raw_hits": 0,
+          "total_hits": 0,
           "context_rejected": 0,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4617,31 +4681,31 @@
       },
       {
         "provider": "wikimedia",
-        "category": "limpeza",
+        "category": "panos3",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "cache",
+        "response_source": "live_api",
         "filters": {}
       },
       {
         "provider": "pixabay",
-        "category": "limpeza",
+        "category": "roupas3",
         "status": "search_ok",
-        "eligible_candidates": 15,
+        "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 6,
+          "page": 7,
           "raw_hits": 15,
-          "total_hits": 174,
-          "context_rejected": 0,
+          "total_hits": 386,
+          "context_rejected": 14,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
+          "incompatible_style_rejected": 1
         }
       },
       {
         "provider": "wikimedia",
-        "category": "limpeza",
+        "category": "roupas3",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -4649,31 +4713,63 @@
       },
       {
         "provider": "pixabay",
-        "category": "livros2",
+        "category": "ferro",
         "status": "search_ok",
         "eligible_candidates": 2,
         "response_source": "live_api",
         "filters": {
-          "page": 5,
+          "page": 6,
           "raw_hits": 15,
-          "total_hits": 346,
+          "total_hits": 142,
           "context_rejected": 13,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
         }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "ferro",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "janelas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 7,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "janelas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
       }
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "wiping window",
-      "mirror",
-      "library books",
-      "microfiber"
+      "microfiber",
+      "clothes folding",
+      "ironing",
+      "cleaning window"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
-    "unreviewed_media_count": 103,
+    "unreviewed_media_count": 104,
     "approved_reserve_days": null,
     "reserve_note": "Pending media is not approved stock; rights, visual CPU review and final quality gates remain required."
   }
