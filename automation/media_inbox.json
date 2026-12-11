@@ -4655,96 +4655,24 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1797014862,
-    "acquired": 1,
+    "at": 1797031822,
+    "acquired": 0,
     "rejected": 0,
-    "download_attempts": 1,
+    "download_attempts": 0,
     "skipped_known": 0,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 1,
+    "skipped_semantic_nomination": 0,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "panos3",
+        "category": "roupas",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 1,
-          "raw_hits": 0,
-          "total_hits": 0,
-          "context_rejected": 0,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "panos3",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "roupas3",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 7,
+          "page": 9,
           "raw_hits": 15,
-          "total_hits": 386,
-          "context_rejected": 14,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "roupas3",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "ferro",
-        "status": "search_ok",
-        "eligible_candidates": 2,
-        "response_source": "live_api",
-        "filters": {
-          "page": 6,
-          "raw_hits": 15,
-          "total_hits": 142,
-          "context_rejected": 13,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 0
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "ferro",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "janelas",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "live_api",
-        "filters": {
-          "page": 7,
-          "raw_hits": 15,
-          "total_hits": 500,
+          "total_hits": 396,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4753,7 +4681,79 @@
       },
       {
         "provider": "wikimedia",
-        "category": "janelas",
+        "category": "roupas",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "louca",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 9,
+          "raw_hits": 15,
+          "total_hits": 379,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "louca",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "cabides",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 8,
+          "raw_hits": 15,
+          "total_hits": 369,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "cabides",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "livros",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {
+          "page": 9,
+          "raw_hits": 15,
+          "total_hits": 354,
+          "context_rejected": 15,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "livros",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -4762,10 +4762,10 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "microfiber",
-      "clothes folding",
-      "ironing",
-      "cleaning window"
+      "folding clothes",
+      "washing dishes",
+      "clothes hangers",
+      "books shelf"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
