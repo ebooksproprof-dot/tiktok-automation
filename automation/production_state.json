@@ -245,7 +245,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-10T01:37:00.452821+00:00",
+        "reviewed_at": "2026-12-12T03:43:04.945630+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -6527,7 +6527,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T16:39:37.697441+00:00",
+        "reviewed_at": "2026-12-12T03:42:55.902029+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -8953,7 +8953,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T16:39:02.433385+00:00",
+        "reviewed_at": "2026-12-12T03:42:08.756911+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9091,7 +9091,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T16:39:09.476738+00:00",
+        "reviewed_at": "2026-12-12T03:42:18.381133+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9322,7 +9322,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T16:39:31.785525+00:00",
+        "reviewed_at": "2026-12-12T03:42:46.989232+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -9659,7 +9659,7 @@
         "automated": true,
         "human_review": false,
         "reviewer": "automated CPU policy review authorized by the owner on 2026-12-01",
-        "reviewed_at": "2026-12-11T16:39:27.218297+00:00",
+        "reviewed_at": "2026-12-12T03:42:39.966667+00:00",
         "commercial_rights_verified": true,
         "license_url": "https://pixabay.com/service/license-summary/",
         "native_dimensions": [
@@ -10284,20 +10284,22 @@
       ]
     },
     "casasem-2026-12-11-1": {
-      "status": "SCHEDULED",
+      "status": "PUBLISH_COMPLETE",
       "sha256": "af20b36c6deada2e280cc38de6621fa6e35088157d00e590e5cca1d186dda2f2",
       "scheduled_at": "2026-12-11T19:00:00-03:00",
       "origin_draft_id": "casasem-2026-12-07-microondas-limao",
-      "publicly_verified": false,
+      "publicly_verified": true,
       "provider_id": "6b1c13335bf857259f131fec",
-      "public_urls": []
+      "public_urls": [
+        "https://www.tiktok.com/@.casasemesforo/video/7718169864849870101"
+      ]
     }
   },
   "last_run": {
     "status": "NO_VALID_OUTPUT",
     "created": 0,
-    "ready_before": 1,
-    "ready_after": 1,
+    "ready_before": 0,
+    "ready_after": 0,
     "target": 4,
     "source": "licensed_stock_fallback",
     "new_generative_ai_calls": 0,
