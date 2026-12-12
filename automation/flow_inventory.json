@@ -865,15 +865,9 @@
     }
   },
   "last_run": {
-    "at": "2026-12-11T15:05:05.926708+00:00",
+    "at": "2026-12-12T02:52:54.448822+00:00",
     "status": "OK",
-    "queued": [
-      {
-        "folder": "casasem-2026-12-07-microondas-limao",
-        "post_id": "casasem-2026-12-11-1",
-        "scheduled_at": "2026-12-11T19:00:00-03:00"
-      }
-    ],
+    "queued": [],
     "held": [],
     "rejected": [],
     "waiting": [],
