@@ -4655,57 +4655,57 @@
   ],
   "rejected_until": {},
   "last_run": {
-    "at": 1797044618,
+    "at": 1797046522,
     "acquired": 0,
     "rejected": 0,
     "download_attempts": 0,
-    "skipped_known": 0,
+    "skipped_known": 2,
     "skipped_cooldown": 0,
-    "skipped_semantic_nomination": 4,
+    "skipped_semantic_nomination": 14,
     "diagnostics": [
       {
         "provider": "pixabay",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 4,
-        "response_source": "live_api",
-        "filters": {
-          "page": 7,
-          "raw_hits": 15,
-          "total_hits": 399,
-          "context_rejected": 9,
-          "duration_rejected": 0,
-          "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 2
-        }
-      },
-      {
-        "provider": "wikimedia",
-        "category": "organizacao",
-        "status": "search_ok",
-        "eligible_candidates": 0,
-        "response_source": "cache",
-        "filters": {}
-      },
-      {
-        "provider": "pixabay",
-        "category": "organizacao",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
           "page": 6,
           "raw_hits": 15,
-          "total_hits": 187,
-          "context_rejected": 14,
+          "total_hits": 223,
+          "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
-          "incompatible_style_rejected": 1
+          "incompatible_style_rejected": 0
         }
       },
       {
         "provider": "wikimedia",
-        "category": "organizacao",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 0,
+        "response_source": "live_api",
+        "filters": {}
+      },
+      {
+        "provider": "pixabay",
+        "category": "limpeza",
+        "status": "search_ok",
+        "eligible_candidates": 2,
+        "response_source": "live_api",
+        "filters": {
+          "page": 7,
+          "raw_hits": 15,
+          "total_hits": 500,
+          "context_rejected": 13,
+          "duration_rejected": 0,
+          "geometry_or_origin_rejected": 0,
+          "incompatible_style_rejected": 0
+        }
+      },
+      {
+        "provider": "wikimedia",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "cache",
@@ -4713,14 +4713,14 @@
       },
       {
         "provider": "pixabay",
-        "category": "ferro3",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
         "filters": {
-          "page": 9,
+          "page": 6,
           "raw_hits": 15,
-          "total_hits": 500,
+          "total_hits": 231,
           "context_rejected": 15,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
@@ -4729,23 +4729,23 @@
       },
       {
         "provider": "wikimedia",
-        "category": "ferro3",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
-        "response_source": "live_api",
+        "response_source": "cache",
         "filters": {}
       },
       {
         "provider": "pixabay",
-        "category": "armario2",
+        "category": "limpeza",
         "status": "search_ok",
-        "eligible_candidates": 0,
+        "eligible_candidates": 14,
         "response_source": "live_api",
         "filters": {
-          "page": 8,
+          "page": 2,
           "raw_hits": 15,
-          "total_hits": 373,
-          "context_rejected": 15,
+          "total_hits": 42,
+          "context_rejected": 1,
           "duration_rejected": 0,
           "geometry_or_origin_rejected": 0,
           "incompatible_style_rejected": 0
@@ -4753,7 +4753,7 @@
       },
       {
         "provider": "wikimedia",
-        "category": "armario2",
+        "category": "limpeza",
         "status": "search_ok",
         "eligible_candidates": 0,
         "response_source": "live_api",
@@ -4762,10 +4762,10 @@
     ],
     "editorial_approved": 0,
     "query_plan": [
-      "organizing basket",
-      "arranging basket",
-      "ironing clothes",
-      "closet clothes"
+      "cloth",
+      "cleaning cloth",
+      "wiping cloth",
+      "sponge"
     ],
     "query_bank_size": 126,
     "query_budget_per_provider": 4,
